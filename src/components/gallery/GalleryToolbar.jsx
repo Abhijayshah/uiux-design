@@ -37,9 +37,9 @@ export default function GalleryToolbar({
                 type="button"
                 onClick={() => onDeviceChange(d.id)}
                 aria-pressed={active}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                   active
-                    ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                    ? 'btn-studio-primary'
                     : 'text-(--text-secondary) hover:text-(--text-primary)'
                 }`}
               >
@@ -69,9 +69,9 @@ export default function GalleryToolbar({
             type="button"
             onClick={() => onPreviewThemeChange('light')}
             aria-pressed={previewTheme === 'light'}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
               previewTheme === 'light'
-                ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                ? 'btn-studio-primary'
                 : 'text-(--text-secondary) hover:text-(--text-primary)'
             }`}
           >
@@ -82,9 +82,9 @@ export default function GalleryToolbar({
             type="button"
             onClick={() => onPreviewThemeChange('dark')}
             aria-pressed={previewTheme === 'dark'}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
               previewTheme === 'dark'
-                ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                ? 'btn-studio-primary'
                 : 'text-(--text-secondary) hover:text-(--text-primary)'
             }`}
           >

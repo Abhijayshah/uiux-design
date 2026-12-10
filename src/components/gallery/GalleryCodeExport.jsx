@@ -144,7 +144,9 @@ export default function GalleryCodeExport({ item, activeScreen }) {
       >
         <div>
           <h2 className="text-sm font-bold flex items-center gap-2 text-(--text-primary)">
-            <Code2 className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+            <span className="w-7 h-7 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+              <Code2 className="w-4 h-4" aria-hidden="true" />
+            </span>
             Export Tokens &amp; Screen Code
           </h2>
           <p className="text-xs text-(--text-muted) mt-0.5">
@@ -180,7 +182,7 @@ export default function GalleryCodeExport({ item, activeScreen }) {
                   </>
                 ) : (
                   <>
-                    <Clipboard className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                    <Clipboard className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                     <span>{action.label}</span>
                   </>
                 )}
@@ -213,9 +215,9 @@ export default function GalleryCodeExport({ item, activeScreen }) {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium cursor-pointer whitespace-nowrap transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap transition-all ${
                 active
-                  ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                  ? 'btn-studio-primary'
                   : 'text-(--text-secondary) hover:text-(--text-primary) bg-(--surface-primary)'
               }`}
             >

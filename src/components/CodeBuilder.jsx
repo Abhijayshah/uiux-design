@@ -12,25 +12,26 @@ import { copyTextToClipboard } from '../utils/clipboard';
 
 const DEFAULTS = {
   borderRadius: 16,
-  blurAmount: 12,
+  blurAmount: 14,
   shadowBlur: 24,
-  glowIntensity: 8,
-  accentColor: 'gold'
+  glowIntensity: 10,
+  accentColor: 'indigo'
 };
 
 const ACCENT_OPTIONS = [
-  { id: 'gold', label: 'Warm Gold', hex: '#dfc399', rgb: '223, 195, 153' },
-  { id: 'terracotta', label: 'Terracotta', hex: '#c97a53', rgb: '201, 122, 83' },
-  { id: 'bronze', label: 'Bronze', hex: '#a17a4a', rgb: '161, 122, 74' },
-  { id: 'sand', label: 'Warm Sand', hex: '#e5dfd9', rgb: '229, 223, 217' }
+  { id: 'indigo', label: 'Electric Indigo', hex: '#6366f1', rgb: '99, 102, 241' },
+  { id: 'violet', label: 'Studio Violet', hex: '#a855f7', rgb: '168, 85, 247' },
+  { id: 'fuchsia', label: 'Vibrant Rose', hex: '#ec4899', rgb: '236, 72, 153' },
+  { id: 'cyan', label: 'Electric Cyan', hex: '#06b6d4', rgb: '6, 182, 212' },
+  { id: 'emerald', label: 'Mint Emerald', hex: '#10b981', rgb: '16, 185, 129' }
 ];
 
 function renderHighlightedLine(line, mode, isLightTheme) {
   const trimmed = line.trim();
-  const commentColor = isLightTheme ? '#8d7f74' : '#7b6f64';
-  const keyColor = isLightTheme ? '#8a6539' : '#dfc399';
-  const valueColor = isLightTheme ? '#26201c' : '#f2ece4';
-  const accentColor = isLightTheme ? '#a34f2c' : '#e08d67';
+  const commentColor = isLightTheme ? '#64748b' : '#64748b';
+  const keyColor = isLightTheme ? '#4338ca' : '#a5b4fc';
+  const valueColor = isLightTheme ? '#0f172a' : '#f1f5f9';
+  const accentColor = isLightTheme ? '#be185d' : '#f472b6';
 
   if (trimmed.startsWith('<!--') || trimmed.startsWith('/*')) {
     return <span style={{ color: commentColor }}>{line}</span>;
@@ -117,27 +118,27 @@ export default function CodeBuilder({ theme }) {
 
   // Single source of truth used by both the live preview card and the exported code strings
   const styleSpec = useMemo(() => {
-    const bgRgba = isLightPreview ? 'rgba(255, 255, 255, 0.76)' : 'rgba(255, 255, 255, 0.06)';
+    const bgRgba = isLightPreview ? 'rgba(255, 255, 255, 0.78)' : 'rgba(15, 23, 42, 0.62)';
     const borderRgba = isLightPreview
-      ? 'rgba(161, 122, 74, 0.22)'
-      : 'rgba(255, 255, 255, 0.14)';
+      ? 'rgba(99, 102, 241, 0.24)'
+      : 'rgba(255, 255, 255, 0.16)';
     const dropShadow = isLightPreview
-      ? `0 10px ${shadowBlur}px rgba(120, 88, 52, 0.12)`
-      : `0 10px ${shadowBlur}px rgba(0, 0, 0, 0.42)`;
-    const glowAlpha = isLightPreview ? '0.28' : '0.36';
+      ? `0 12px ${shadowBlur}px rgba(79, 70, 229, 0.14)`
+      : `0 12px ${shadowBlur}px rgba(0, 0, 0, 0.45)`;
+    const glowAlpha = isLightPreview ? '0.28' : '0.42';
     const glowShadow = `0 0 ${glowIntensity}px rgba(${activeAccent.rgb}, ${glowAlpha})`;
 
     return {
       bgRgba,
       borderRgba,
       boxShadow: `${dropShadow}, ${glowShadow}`,
-      twBg: isLightPreview ? 'bg-white/75' : 'bg-white/6',
-      twBorder: isLightPreview ? 'border-[#a17a4a]/22' : 'border-white/14',
-      twTitle: isLightPreview ? 'text-[#26201c]' : 'text-white',
-      twBody: isLightPreview ? 'text-[#5c5048]' : 'text-[#c2b6aa]',
+      twBg: isLightPreview ? 'bg-white/78' : 'bg-slate-900/62',
+      twBorder: isLightPreview ? 'border-indigo-500/24' : 'border-white/16',
+      twTitle: isLightPreview ? 'text-slate-900' : 'text-white',
+      twBody: isLightPreview ? 'text-slate-600' : 'text-slate-300',
       twShadow: isLightPreview
-        ? `shadow-[0_10px_${shadowBlur}px_rgba(120,88,52,0.12),0_0_${glowIntensity}px_rgba(${activeAccent.rgb.replace(/,\s*/g, ',')},0.28)]`
-        : `shadow-[0_10px_${shadowBlur}px_rgba(0,0,0,0.42),0_0_${glowIntensity}px_rgba(${activeAccent.rgb.replace(/,\s*/g, ',')},0.36)]`
+        ? `shadow-[0_12px_${shadowBlur}px_rgba(79,70,229,0.14),0_0_${glowIntensity}px_rgba(${activeAccent.rgb.replace(/,\s*/g, ',')},0.28)]`
+        : `shadow-[0_12px_${shadowBlur}px_rgba(0,0,0,0.45),0_0_${glowIntensity}px_rgba(${activeAccent.rgb.replace(/,\s*/g, ',')},0.42)]`
     };
   }, [activeAccent.rgb, glowIntensity, isLightPreview, shadowBlur]);
 
@@ -205,8 +206,10 @@ export default function CodeBuilder({ theme }) {
       <aside aria-label="CSS Style Controls" className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
         <div className="studio-panel p-5 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <h1 className="flex items-center gap-2 font-semibold text-sm text-[#a17a4a] dark:text-[#dfc399]">
-              <Sliders className="w-4 h-4" aria-hidden="true" />
+            <h1 className="flex items-center gap-2 font-bold text-sm text-(--text-primary)">
+              <span className="w-7 h-7 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+                <Sliders className="w-4 h-4" aria-hidden="true" />
+              </span>
               <span>CSS Variables Studio</span>
             </h1>
             <button
@@ -278,7 +281,7 @@ export default function CodeBuilder({ theme }) {
                 max={ctrl.max}
                 value={ctrl.value}
                 onChange={(e) => ctrl.setter(Number(e.target.value))}
-                className="w-full accent-[#c5a880] cursor-pointer"
+                className="w-full accent-indigo-600 dark:accent-indigo-400 cursor-pointer"
               />
             </div>
           ))}
@@ -308,7 +311,7 @@ export default function CodeBuilder({ theme }) {
                     onClick={() => setAccentColor(color.id)}
                     className={`w-7 h-7 rounded-full border-2 cursor-pointer transition-transform ${
                       selected
-                        ? 'scale-110 border-[#a17a4a] dark:border-white ring-2 ring-[#c5a880]/40'
+                        ? 'scale-110 border-slate-900 dark:border-white ring-2 ring-indigo-500/45'
                         : 'border-black/15 dark:border-white/15 hover:scale-105'
                     }`}
                     style={{ backgroundColor: color.hex }}
@@ -348,9 +351,9 @@ export default function CodeBuilder({ theme }) {
                   type="button"
                   onClick={() => setPreviewSurface(opt.id)}
                   aria-pressed={previewSurface === opt.id}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-medium cursor-pointer transition-colors ${
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-all ${
                     previewSurface === opt.id
-                      ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                      ? 'btn-studio-primary'
                       : 'text-(--text-secondary) hover:text-(--text-primary)'
                   }`}
                 >
@@ -361,22 +364,22 @@ export default function CodeBuilder({ theme }) {
           </div>
 
           <div
-            className="flex flex-col items-center justify-center min-h-[290px] rounded-2xl border p-6 sm:p-10 relative overflow-hidden transition-colors"
+            className="flex flex-col items-center justify-center min-h-[300px] rounded-2xl border p-6 sm:p-10 relative overflow-hidden transition-colors"
             style={{
-              backgroundColor: isLightPreview ? '#efeae1' : '#0b0908',
+              backgroundColor: isLightPreview ? '#eef2ff' : '#090d16',
               borderColor: 'var(--border-color)'
             }}
           >
-            {/* Subtle mesh blobs behind frosted card so backdrop-blur is clearly visible */}
+            {/* Mesh blobs behind frosted card so backdrop-blur & neon glow pop */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-1/4 left-1/4 w-48 h-48 rounded-full blur-3xl opacity-35"
+              className="pointer-events-none absolute top-1/4 left-1/4 w-52 h-52 rounded-full blur-3xl opacity-45"
               style={{ backgroundColor: activeAccent.hex }}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1/4 right-1/4 w-44 h-44 rounded-full blur-3xl opacity-25"
-              style={{ backgroundColor: '#c97a53' }}
+              className="pointer-events-none absolute bottom-1/4 right-1/4 w-48 h-48 rounded-full blur-3xl opacity-35"
+              style={{ backgroundColor: '#ec4899' }}
             />
 
             {/* Live Preview Card */}
@@ -395,44 +398,44 @@ export default function CodeBuilder({ theme }) {
                 <span
                   className="text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full border"
                   style={{
-                    color: isLightPreview ? '#8a6539' : activeAccent.hex,
+                    color: isLightPreview ? '#4338ca' : activeAccent.hex,
                     backgroundColor: isLightPreview
-                      ? 'rgba(161, 122, 74, 0.08)'
-                      : 'rgba(255, 255, 255, 0.06)',
+                      ? 'rgba(99, 102, 241, 0.1)'
+                      : 'rgba(255, 255, 255, 0.08)',
                     borderColor: isLightPreview
-                      ? 'rgba(161, 122, 74, 0.2)'
-                      : 'rgba(255, 255, 255, 0.14)'
+                      ? 'rgba(99, 102, 241, 0.25)'
+                      : 'rgba(255, 255, 255, 0.16)'
                   }}
                 >
                   Interactive Code Sandbox
                 </span>
                 <Sparkles
-                  className="w-4 h-4 opacity-80"
-                  style={{ color: isLightPreview ? '#a17a4a' : activeAccent.hex }}
+                  className="w-4 h-4"
+                  style={{ color: activeAccent.hex }}
                   aria-hidden="true"
                 />
               </div>
 
               <h2
                 className="text-lg font-bold"
-                style={{ color: isLightPreview ? '#26201c' : '#ffffff' }}
+                style={{ color: isLightPreview ? '#0f172a' : '#ffffff' }}
               >
                 Refracted Mesh Card
               </h2>
               <p
                 className="text-xs leading-relaxed mt-2"
-                style={{ color: isLightPreview ? '#5c5048' : '#c2b6aa' }}
+                style={{ color: isLightPreview ? '#475569' : '#cbd5e1' }}
               >
                 AbhijayShah &middot; VIT Bhopal University. Shadow blur is{' '}
-                <strong style={{ color: isLightPreview ? '#26201c' : '#ffffff' }}>
+                <strong style={{ color: isLightPreview ? '#0f172a' : '#ffffff' }}>
                   {shadowBlur}px
                 </strong>
                 , backdrop blur is{' '}
-                <strong style={{ color: isLightPreview ? '#26201c' : '#ffffff' }}>
+                <strong style={{ color: isLightPreview ? '#0f172a' : '#ffffff' }}>
                   {blurAmount}px
                 </strong>
                 , and border radius is{' '}
-                <strong style={{ color: isLightPreview ? '#26201c' : '#ffffff' }}>
+                <strong style={{ color: isLightPreview ? '#0f172a' : '#ffffff' }}>
                   {borderRadius}px
                 </strong>
                 .
@@ -442,9 +445,9 @@ export default function CodeBuilder({ theme }) {
                 className="mt-4 pt-3 border-t flex justify-between items-center text-[11px]"
                 style={{
                   borderColor: isLightPreview
-                    ? 'rgba(161, 122, 74, 0.14)'
-                    : 'rgba(255, 255, 255, 0.1)',
-                  color: isLightPreview ? '#786a60' : '#9c9087'
+                    ? 'rgba(99, 102, 241, 0.16)'
+                    : 'rgba(255, 255, 255, 0.12)',
+                  color: isLightPreview ? '#64748b' : '#94a3b8'
                 }}
               >
                 <span>VIT Bhopal University</span>
@@ -461,7 +464,9 @@ export default function CodeBuilder({ theme }) {
             style={{ borderColor: 'var(--border-color)' }}
           >
             <span className="text-xs sm:text-sm font-bold flex items-center gap-2 text-(--text-primary)">
-              <Code className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+              <span className="w-6 h-6 rounded-lg bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
+                <Code className="w-3.5 h-3.5" aria-hidden="true" />
+              </span>
               Export Configurations
             </span>
             <span className="text-[11px] text-(--text-muted)">
@@ -502,7 +507,7 @@ export default function CodeBuilder({ theme }) {
                     </>
                   ) : (
                     <>
-                      <Clipboard className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                      <Clipboard className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                       <span>Copy Tailwind</span>
                     </>
                   )}
@@ -537,7 +542,7 @@ export default function CodeBuilder({ theme }) {
                     </>
                   ) : (
                     <>
-                      <Clipboard className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                      <Clipboard className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                       <span>Copy CSS</span>
                     </>
                   )}

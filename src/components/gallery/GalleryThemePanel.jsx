@@ -35,7 +35,9 @@ export default function GalleryThemePanel({ item }) {
     <aside aria-label="Theme Design Tokens and Guidance" className="studio-panel p-5 flex flex-col gap-5">
       <div className="flex items-center justify-between border-b pb-3" style={{ borderColor: 'var(--border-color)' }}>
         <h2 className="text-sm font-bold flex items-center gap-2 text-(--text-primary)">
-          <Palette className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+          <span className="w-7 h-7 rounded-lg bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-300 flex items-center justify-center">
+            <Palette className="w-4 h-4" aria-hidden="true" />
+          </span>
           Theme Tokens &amp; Architecture
         </h2>
       </div>
@@ -101,10 +103,10 @@ export default function GalleryThemePanel({ item }) {
           }}
         >
           <div className="font-semibold text-(--text-primary) flex items-center gap-1.5">
-            <Type className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+            <Type className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             Font Family &amp; Typography
           </div>
-          <div className="font-mono text-[11px] text-[#a17a4a] dark:text-[#dfc399]">{item.fonts}</div>
+          <div className="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">{item.fonts}</div>
           <p className="text-(--text-secondary) leading-relaxed">{item.typographyNotes}</p>
         </div>
 
@@ -116,7 +118,7 @@ export default function GalleryThemePanel({ item }) {
           }}
         >
           <div className="font-semibold text-(--text-primary) flex items-center gap-1.5">
-            <LayoutTemplate className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+            <LayoutTemplate className="w-3.5 h-3.5 text-violet-600 dark:text-violet-400" aria-hidden="true" />
             Layout Notes
           </div>
           <p className="text-(--text-secondary) leading-relaxed">{item.layoutNotes}</p>

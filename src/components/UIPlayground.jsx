@@ -469,11 +469,13 @@ export default function UIPlayground({
       <aside aria-label="Design System Selector" className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
         <div className="studio-panel p-5 flex flex-col gap-2.5">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 font-semibold text-sm text-[#a17a4a] dark:text-[#dfc399]">
-              <Sliders className="w-4 h-4" aria-hidden="true" />
+            <div className="flex items-center gap-2 font-bold text-sm text-(--text-primary)">
+              <span className="w-7 h-7 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                <Sliders className="w-4 h-4" aria-hidden="true" />
+              </span>
               <span>UI Paradigm Selector</span>
             </div>
-            <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-(--surface-muted) text-(--text-secondary)">
+            <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300">
               {UI_STYLES.length} Styles
             </span>
           </div>
@@ -500,8 +502,8 @@ export default function UIPlayground({
                 onClick={() => setActiveStyleId(style.id)}
                 className={`flex items-start justify-between gap-3 text-left p-3 rounded-xl border transition-all min-w-[190px] lg:min-w-0 cursor-pointer ${
                   isSelected
-                    ? 'bg-[#2a221b] border-[#c5a880] text-white shadow-sm'
-                    : 'bg-(--surface-primary) border-(--border-color) text-(--text-primary) hover:bg-(--surface-muted)'
+                    ? 'btn-studio-primary'
+                    : 'bg-(--surface-primary) border-(--border-color) text-(--text-primary) hover:bg-(--surface-muted) hover:border-(--border-strong)'
                 }`}
               >
                 <div className="min-w-0 flex-1">
@@ -510,7 +512,7 @@ export default function UIPlayground({
                     {style.trend && (
                       <Sparkles
                         className={`w-3 h-3 shrink-0 ${
-                          isSelected ? 'text-[#dfc399]' : 'text-[#a17a4a]'
+                          isSelected ? 'text-amber-200' : 'text-fuchsia-500'
                         }`}
                         aria-hidden="true"
                       />
@@ -518,7 +520,7 @@ export default function UIPlayground({
                   </div>
                   <p
                     className={`text-[11px] mt-1 line-clamp-1 lg:line-clamp-2 leading-relaxed ${
-                      isSelected ? 'text-neutral-300' : 'text-(--text-muted)'
+                      isSelected ? 'text-indigo-100' : 'text-(--text-muted)'
                     }`}
                   >
                     {style.desc}
@@ -528,14 +530,14 @@ export default function UIPlayground({
                 {style.swatch && (
                   <span
                     aria-hidden="true"
-                    className="w-5 h-5 rounded-md border shrink-0 mt-0.5 flex items-center justify-center"
+                    className="w-6 h-6 rounded-lg border shrink-0 mt-0.5 flex items-center justify-center shadow-xs"
                     style={{
                       backgroundColor: style.swatch.bg,
-                      borderColor: style.swatch.border
+                      borderColor: isSelected ? 'rgba(255,255,255,0.45)' : style.swatch.border
                     }}
                   >
                     <span
-                      className="w-2 h-2 rounded-full"
+                      className="w-2.5 h-2.5 rounded-full"
                       style={{ backgroundColor: style.swatch.accent }}
                     />
                   </span>
@@ -551,7 +553,7 @@ export default function UIPlayground({
         {/* Sandbox Toolbar: Active Style Badge + Responsive Viewport Switcher */}
         <div className="studio-panel px-4 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className="text-[11px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-[#c5a880]/20 text-[#8a6539] dark:text-[#dfc399]">
+            <span className="text-[11px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20">
               Active Style
             </span>
             <h1 className="text-sm md:text-base font-bold text-(--text-primary) truncate">
@@ -577,9 +579,9 @@ export default function UIPlayground({
                   type="button"
                   onClick={() => setViewportMode(vp.id)}
                   aria-pressed={active}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-all ${
                     active
-                      ? 'bg-[#c5a880] text-[#171412] font-semibold'
+                      ? 'btn-studio-primary'
                       : 'text-(--text-secondary) hover:text-(--text-primary)'
                   }`}
                 >
@@ -606,11 +608,11 @@ export default function UIPlayground({
             <>
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute top-1/4 left-1/4 w-56 h-56 bg-[#a17a4a]/20 rounded-full blur-3xl"
+                className="pointer-events-none absolute top-1/4 left-1/4 w-60 h-60 bg-indigo-500/25 rounded-full blur-3xl"
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute bottom-1/4 right-1/4 w-56 h-56 bg-[#c97a53]/20 rounded-full blur-3xl"
+                className="pointer-events-none absolute bottom-1/4 right-1/4 w-60 h-60 bg-fuchsia-500/20 rounded-full blur-3xl"
               />
             </>
           )}
@@ -1052,9 +1054,11 @@ export default function UIPlayground({
         {/* Active Design System Metadata Card */}
         <div className="studio-panel p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs">
           <div className="flex items-start gap-3">
-            <Info className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399] shrink-0 mt-0.5" aria-hidden="true" />
+            <span className="w-8 h-8 rounded-xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 flex items-center justify-center shrink-0">
+              <Info className="w-4 h-4" aria-hidden="true" />
+            </span>
             <div className="flex flex-col gap-1">
-              <div className="font-semibold text-(--text-primary)">
+              <div className="font-bold text-(--text-primary)">
                 {activeStyleMeta.name} &mdash; System Breakdown
               </div>
               <p className="text-(--text-secondary)">

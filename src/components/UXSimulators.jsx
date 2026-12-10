@@ -114,9 +114,9 @@ const IA_TREE = {
 const FOLDER_IDS = ['root', 'dashboard', 'analytics', 'settings'];
 
 const CONTRAST_PRESETS = [
-  { label: 'WCAG AAA Cream', bg: '#ffffff', fg: '#3a322d' },
-  { label: 'WCAG AA Warm Gold', bg: '#1e1a18', fg: '#dfc399' },
-  { label: 'Low Contrast (Fail)', bg: '#f4efe6', fg: '#c5a880' }
+  { label: 'WCAG AAA Indigo', bg: '#ffffff', fg: '#312e81' },
+  { label: 'WCAG AAA Midnight', bg: '#0f172a', fg: '#a5b4fc' },
+  { label: 'Low Contrast (Fail)', bg: '#eef2ff', fg: '#a5b4fc' }
 ];
 
 const QUICK_PROMPTS = [
@@ -190,8 +190,8 @@ export default function UXSimulators({
   const themeDefaultColors = useMemo(
     () =>
       theme === 'light'
-        ? { bg: '#ffffff', fg: '#5a4226' }
-        : { bg: '#1e1a18', fg: '#f5e6d3' },
+        ? { bg: '#ffffff', fg: '#312e81' }
+        : { bg: '#0f172a', fg: '#c7d2fe' },
     [theme]
   );
 
@@ -321,7 +321,7 @@ export default function UXSimulators({
         <div
           className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 transition-colors ${
             isSelected
-              ? 'bg-[#c5a880]/20 text-(--text-primary)'
+              ? 'bg-indigo-500/15 text-(--text-primary)'
               : 'hover:bg-(--surface-muted) text-(--text-secondary)'
           }`}
         >
@@ -339,9 +339,9 @@ export default function UXSimulators({
                 }}
               >
                 {isExpanded ? (
-                  <Minus className="w-3 h-3 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                  <Minus className="w-3 h-3 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                 ) : (
-                  <Plus className="w-3 h-3 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                  <Plus className="w-3 h-3 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                 )}
               </button>
             ) : (
@@ -357,7 +357,7 @@ export default function UXSimulators({
             >
               {hasChildren && (
                 <FolderOpen
-                  className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399] shrink-0"
+                  className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0"
                   aria-hidden="true"
                 />
               )}
@@ -427,16 +427,16 @@ export default function UXSimulators({
         <div
           role="tablist"
           aria-label="UX Simulators"
-          className="flex p-1 rounded-xl border overflow-x-auto scrollbar-none"
+          className="flex p-1.5 rounded-2xl border overflow-x-auto scrollbar-none shadow-xs"
           style={{
             backgroundColor: 'var(--surface-primary)',
             borderColor: 'var(--border-color)'
           }}
         >
           {[
-            { id: 'ia', label: 'Information Architecture', icon: Network },
-            { id: 'accessibility', label: 'Accessibility Inspector', icon: Eye },
-            { id: 'chat', label: 'Conversational UX', icon: MessageSquare }
+            { id: 'ia', label: 'Information Architecture', icon: Network, tint: 'text-cyan-600 dark:text-cyan-400' },
+            { id: 'accessibility', label: 'Accessibility Inspector', icon: Eye, tint: 'text-emerald-600 dark:text-emerald-400' },
+            { id: 'chat', label: 'Conversational UX', icon: MessageSquare, tint: 'text-violet-600 dark:text-violet-400' }
           ].map((item) => {
             const Icon = item.icon;
             const active = activeSimulator === item.id;
@@ -447,13 +447,13 @@ export default function UXSimulators({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setActiveSimulator(item.id)}
-                className={`flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                   active
-                    ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                    ? 'btn-studio-primary'
                     : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                 }`}
               >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : item.tint}`} aria-hidden="true" />
                 <span>{item.label}</span>
               </button>
             );
@@ -468,8 +468,10 @@ export default function UXSimulators({
           <div className="flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
-                  <Network className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                <h2 className="text-lg font-bold flex items-center gap-2.5 text-(--text-primary)">
+                  <span className="w-8 h-8 rounded-xl bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0">
+                    <Network className="w-4 h-4" aria-hidden="true" />
+                  </span>
                   Web Taxonomy Navigation Tree
                 </h2>
                 <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
@@ -522,7 +524,7 @@ export default function UXSimulators({
                   borderColor: 'var(--border-color)'
                 }}
               >
-                <span className="text-[10px] uppercase font-bold tracking-wider text-[#a17a4a] dark:text-[#dfc399]">
+                <span className="text-[10px] uppercase font-bold tracking-wider text-indigo-600 dark:text-indigo-400">
                   Node Inspector
                 </span>
                 <div className="text-[11px] font-mono text-(--text-muted) break-words">
@@ -562,8 +564,10 @@ export default function UXSimulators({
           <div className="flex flex-col gap-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
-                  <Eye className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                <h2 className="text-lg font-bold flex items-center gap-2.5 text-(--text-primary)">
+                  <span className="w-8 h-8 rounded-xl bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                    <Eye className="w-4 h-4" aria-hidden="true" />
+                  </span>
                   WCAG Color Contrast &amp; Screen Reader Inspector
                 </h2>
                 <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
@@ -661,7 +665,7 @@ export default function UXSimulators({
                       color: 'var(--text-primary)'
                     }}
                   >
-                    <Volume2 className="w-4 h-4 shrink-0 mt-0.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                    <Volume2 className="w-4 h-4 shrink-0 mt-0.5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                     <span>{speakOutput}</span>
                   </div>
                 )}
@@ -764,7 +768,7 @@ export default function UXSimulators({
                       type="text"
                       value={textColor}
                       onChange={(e) => updateTextColor(e.target.value)}
-                      placeholder="#3a322d"
+                      placeholder="#312e81"
                       aria-invalid={!fgValid}
                       className="flex-1 text-xs font-mono px-3 h-9 border rounded-lg text-(--text-primary)"
                       style={{
@@ -775,7 +779,7 @@ export default function UXSimulators({
                   </div>
                   {!fgValid && (
                     <span className="text-[11px] text-red-500">
-                      Enter a valid 3-digit or 6-digit hex color (e.g. #3a322d).
+                      Enter a valid 3-digit or 6-digit hex color (e.g. #312e81).
                     </span>
                   )}
                 </div>
@@ -813,7 +817,7 @@ export default function UXSimulators({
                 <button
                   type="button"
                   onClick={triggerScreenReader}
-                  className="w-full py-2.5 bg-[#c5a880] hover:bg-[#b89a70] text-xs text-[#171412] font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="btn-studio-primary w-full py-2.5 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer"
                 >
                   <Volume2 className="w-4 h-4" aria-hidden="true" />
                   Simulate Screen Reader Announcement
@@ -828,8 +832,10 @@ export default function UXSimulators({
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
-                  <Sparkles className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                <h2 className="text-lg font-bold flex items-center gap-2.5 text-(--text-primary)">
+                  <span className="w-8 h-8 rounded-xl bg-violet-500/12 text-violet-600 dark:text-violet-300 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  </span>
                   Conversational UX Pattern Simulator
                 </h2>
                 <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
@@ -909,23 +915,25 @@ export default function UXSimulators({
                           isAi ? 'self-start' : 'self-end'
                         }`}
                         style={{
-                          backgroundColor: isAi ? 'var(--surface-elevated)' : '#c5a880',
-                          color: isAi ? 'var(--text-primary)' : '#171412',
-                          borderColor: isAi ? 'var(--border-color)' : '#a17a4a'
+                          background: isAi
+                            ? 'var(--surface-elevated)'
+                            : 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%)',
+                          color: isAi ? 'var(--text-primary)' : '#ffffff',
+                          borderColor: isAi ? 'var(--border-color)' : 'rgba(255,255,255,0.2)'
                         }}
                       >
                         <div className="flex items-center justify-between gap-4 mb-1">
                           <span
                             className="font-bold text-[10px] uppercase tracking-wider"
                             style={{
-                              color: isAi ? 'var(--text-muted)' : '#3d2a16'
+                              color: isAi ? 'var(--text-muted)' : 'rgba(255,255,255,0.82)'
                             }}
                           >
                             {isAi ? 'Simulated Assistant' : 'AbhijayShah (User)'}
                           </span>
                           <span
                             className="text-[10px]"
-                            style={{ color: isAi ? 'var(--text-muted)' : '#4d371e' }}
+                            style={{ color: isAi ? 'var(--text-muted)' : 'rgba(255,255,255,0.75)' }}
                           >
                             {msg.time}
                           </span>
@@ -944,7 +952,7 @@ export default function UXSimulators({
                       borderColor: 'var(--border-color)'
                     }}
                   >
-                    <span className="inline-block w-2 h-2 rounded-full bg-[#c5a880] animate-pulse" />
+                    <span className="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
                     <span>Preparing simulated response...</span>
                   </div>
                 )}
@@ -999,7 +1007,7 @@ export default function UXSimulators({
                   type="submit"
                   disabled={!inputVal.trim() || isTyping}
                   aria-label="Send message"
-                  className="px-3 py-2 bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] rounded-xl cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 text-xs font-semibold"
+                  className="btn-studio-primary px-3.5 py-2 rounded-xl cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 text-xs font-semibold"
                 >
                   <Send className="w-3.5 h-3.5" aria-hidden="true" />
                   <span className="hidden sm:inline">Send</span>

@@ -1,7 +1,7 @@
 # Developer Documentation — UI/UX Studio Labs (`ui-ux-showcase`)
 
-> **Version:** `0.3.0` (Docs v4 — All 10 UI Gallery Samples Implemented & Verified)  
-> **Last Updated:** `2026-12-10 23:02:00 +05:30`  
+> **Version:** `0.4.0` (Docs v5 — Colorful UI/UX Studio Design System & Icon Badges)  
+> **Last Updated:** `2026-12-10 23:16:00 +05:30`  
 > **Maintainer Note:** Keep this file synchronized whenever components, design tokens, gallery samples, dependencies, or deployment configurations change.
 
 <!--
@@ -186,8 +186,9 @@ Hash routing in `src/App.jsx` (`parseHashRoute`, `hashchange`, and `popstate`):
 
 ## 8. STYLING SYSTEM
 
-- Global tokens & Tailwind v4 `@custom-variant dark` live in `src/index.css`.
-- Gallery samples isolate their own CSS variables under scoped preview containers (`data-theme` and `data-device`).
+- **Global App Theme (`src/index.css`):** Tokenized `.light-theme` (`#f5f7ff` studio mesh backdrop, pure white elevated cards) and `.dark-theme` (`#090d16` deep midnight slate, `#111827`/`#151e30` surfaces) with `@custom-variant dark (&:where(.dark-theme, .dark-theme *));`, global `:focus-visible` focus rings, and `@media (prefers-reduced-motion: reduce)`.
+- **Colorful UI/UX Studio Palette & Button System:** Primary actions and active tabs use `.btn-studio-primary` (Electric Indigo `#4f46e5` to Vibrant Violet `#7c3aed` gradient with white text and elevation shadow); secondary actions use `.btn-studio-secondary` paired with color-coded icon badges (`indigo` Directory, `fuchsia` UI Gallery, `violet` UI Sandbox, `cyan` UX Simulators, `emerald` Code Builder) and `.studio-gradient-text` hero highlights.
+- **Gallery Preview Isolation:** Gallery samples isolate their own CSS variables under scoped preview containers (`data-theme` and `data-device`).
 
 ---
 
@@ -227,7 +228,7 @@ npm run preview      # Serve ./dist/ locally to preview production output
 
 ### Verification Results (`2026-12-10`)
 - **`npm run lint`:** **Passed** (`0` errors, `0` warnings).
-- **`npm run build`:** **Passed** (`vite build` transformed 2,199 modules in 478ms, emitting separate lazy chunks, scoped CSS chunks, and `?raw` chunks for all 10 gallery samples).
+- **`npm run build`:** **Passed** (`vite build` transformed 2,199 modules in 284ms, emitting separate lazy chunks, scoped CSS chunks, and `?raw` chunks for all 10 gallery samples).
 - **WCAG AA Contrast Audit (`src/utils/contrast.js`):** Checked **69 total foreground/background pairs** across Light and Dark preview themes for all 10 gallery samples (27 initial + 42 added) — **0 AA Normal failures**.
 - **Raw Code Export Markers:** Verified `// [HELPERS_START]`/`[HELPERS_END]` and `// [SCREEN_START]`/`[SCREEN_END]` markers across all **10 samples and 30 screens**.
 - **Live Browser Visual QA:** **Not executed in this environment** because Chrome DevTools remote debugging was unavailable (`DevToolsActivePort` missing). Visual layout checks at `375px`–`1440px` remain pending browser verification.

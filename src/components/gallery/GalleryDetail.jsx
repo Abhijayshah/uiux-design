@@ -37,7 +37,7 @@ export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] text-xs font-semibold cursor-pointer"
+            className="btn-studio-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             Back to Gallery
@@ -145,7 +145,7 @@ export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
       {isPlanned ? (
         <>
           <div className="studio-panel p-8 text-center flex flex-col items-center gap-3">
-            <Clock className="w-8 h-8 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+            <Clock className="w-8 h-8 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             <h2 className="text-lg font-bold text-(--text-primary)">
               {item.name} is Planned for the Next Expansion Phase
             </h2>
@@ -186,9 +186,9 @@ export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setActiveScreen(screen.id)}
-                    className={`px-4 py-2 rounded-xl text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                    className={`px-4 py-2 rounded-xl text-xs md:text-sm font-semibold whitespace-nowrap cursor-pointer transition-all ${
                       active
-                        ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                        ? 'btn-studio-primary'
                         : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                     }`}
                   >

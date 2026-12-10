@@ -67,7 +67,7 @@ export default function GalleryPreview({
             <Suspense
               fallback={
                 <div className="min-h-[340px] flex flex-col items-center justify-center gap-2 text-xs text-(--text-muted)">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#a17a4a]" aria-hidden="true" />
+                  <Loader2 className="w-5 h-5 animate-spin text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
                   <span>Loading {item.name} module...</span>
                 </div>
               }

@@ -8,11 +8,41 @@ import CodeBuilder from './components/CodeBuilder';
 import Gallery from './components/gallery/Gallery';
 
 const NAV_ITEMS = [
-  { id: 'dashboard', label: 'Directory', mobileLabel: 'Directory', icon: LayoutGrid },
-  { id: 'gallery', label: 'UI Gallery', mobileLabel: 'Gallery', icon: PanelsTopLeft },
-  { id: 'ui-playground', label: 'UI Sandbox', mobileLabel: 'Sandbox', icon: Laptop },
-  { id: 'ux-simulators', label: 'UX Simulators', mobileLabel: 'UX Labs', icon: Compass },
-  { id: 'code-builder', label: 'Code Builder', mobileLabel: 'Code', icon: Sliders }
+  {
+    id: 'dashboard',
+    label: 'Directory',
+    mobileLabel: 'Directory',
+    icon: LayoutGrid,
+    iconTint: 'text-indigo-600 dark:text-indigo-400'
+  },
+  {
+    id: 'gallery',
+    label: 'UI Gallery',
+    mobileLabel: 'Gallery',
+    icon: PanelsTopLeft,
+    iconTint: 'text-fuchsia-600 dark:text-fuchsia-400'
+  },
+  {
+    id: 'ui-playground',
+    label: 'UI Sandbox',
+    mobileLabel: 'Sandbox',
+    icon: Laptop,
+    iconTint: 'text-violet-600 dark:text-violet-400'
+  },
+  {
+    id: 'ux-simulators',
+    label: 'UX Simulators',
+    mobileLabel: 'UX Labs',
+    icon: Compass,
+    iconTint: 'text-cyan-600 dark:text-cyan-400'
+  },
+  {
+    id: 'code-builder',
+    label: 'Code Builder',
+    mobileLabel: 'Code',
+    icon: Sliders,
+    iconTint: 'text-emerald-600 dark:text-emerald-400'
+  }
 ];
 
 function parseHashRoute(hash) {
@@ -108,7 +138,6 @@ export default function App() {
       return;
     }
 
-    // Non-gallery tool views keep clean #/ hash while preserving Back history from #/gallery
     if (window.location.hash.startsWith('#/gallery')) {
       window.history.pushState({ view: viewId }, '', '#/');
     } else {
@@ -132,45 +161,58 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div
-        className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-200 ${
+        className={`min-h-screen flex flex-col font-sans antialiased studio-shell-bg transition-colors duration-200 ${
           theme === 'light' ? 'light-theme' : 'dark-theme'
         }`}
-        style={{
-          backgroundColor: 'var(--bg-color)',
-          color: 'var(--text-primary)'
-        }}
+        style={{ color: 'var(--text-primary)' }}
       >
         {/* Global Navigation Header */}
         <header
-          className="sticky top-0 z-50 backdrop-blur-md border-b px-4 md:px-8 py-3.5 transition-colors"
+          className="sticky top-0 z-50 backdrop-blur-md border-b px-4 md:px-8 py-3 transition-colors"
           style={{
             backgroundColor: 'var(--header-bg)',
             borderColor: 'var(--border-color)'
           }}
         >
           <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-            {/* Logo Branding */}
+            {/* Brand Logo */}
             <button
               type="button"
               onClick={() => handleNavigate('dashboard')}
-              className="flex items-center gap-2.5 text-left cursor-pointer rounded-xl pr-2 py-0.5 transition-opacity hover:opacity-90"
+              className="flex items-center gap-2.5 text-left cursor-pointer rounded-xl pr-2 py-0.5 transition-transform hover:scale-[1.01]"
               aria-label="Go to UI/UX Studio Labs Directory"
             >
-              <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-[#a17a4a] to-[#dfc399] flex items-center justify-center text-[#171412] font-bold text-sm shadow-sm">
-                Ω
+              <div className="w-9 h-9 rounded-xl bg-linear-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 shrink-0">
+                <svg
+                  viewBox="0 0 24 24"
+                  className="w-5 h-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="8" height="8" rx="2" />
+                  <rect x="13" y="3" width="8" height="8" rx="4" />
+                  <rect x="3" y="13" width="8" height="8" rx="4" />
+                  <path d="M13 17h8M17 13v8" />
+                </svg>
               </div>
               <div>
                 <span className="font-bold text-sm md:text-base tracking-tight block leading-tight text-(--text-primary)">
                   UI/UX Studio Labs
                 </span>
-                <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] block uppercase tracking-widest font-semibold">
+                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block uppercase tracking-widest font-bold">
                   VIT Bhopal University
                 </span>
               </div>
             </button>
 
             {/* Desktop Navigation */}
-            <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1 p-1 rounded-xl border"
+            <nav
+              aria-label="Primary Navigation"
+              className="hidden md:flex items-center gap-1 p-1 rounded-2xl border shadow-xs"
               style={{
                 backgroundColor: 'var(--surface-primary)',
                 borderColor: 'var(--border-color)'
@@ -185,20 +227,23 @@ export default function App() {
                     type="button"
                     onClick={() => handleNavigate(tab.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-lg transition-all cursor-pointer ${
+                    className={`flex items-center gap-2 px-3.5 py-2 text-xs lg:text-sm font-semibold rounded-xl transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-[#c5a880] text-[#171412] shadow-xs font-semibold'
+                        ? 'btn-studio-primary'
                         : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <Icon
+                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : tab.iconTint}`}
+                      aria-hidden="true"
+                    />
                     <span>{tab.label}</span>
                   </button>
                 );
               })}
             </nav>
 
-            {/* Controls & Profile */}
+            {/* Theme Toggle & Developer Profile */}
             <div className="flex items-center gap-2.5">
               <button
                 type="button"
@@ -206,40 +251,38 @@ export default function App() {
                 aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
                 aria-pressed={theme === 'dark'}
                 title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                className="h-9 px-2.5 rounded-xl border transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-medium"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-color)',
-                  color: theme === 'light' ? '#a17a4a' : '#dfc399'
-                }}
+                className="btn-studio-secondary h-9 px-3 rounded-xl cursor-pointer flex items-center gap-1.5 text-xs font-semibold"
               >
                 {theme === 'light' ? (
                   <>
-                    <Moon className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden lg:inline text-(--text-secondary)">Dark</span>
+                    <Moon className="w-4 h-4 text-indigo-600" aria-hidden="true" />
+                    <span className="hidden lg:inline">Dark</span>
                   </>
                 ) : (
                   <>
-                    <Sun className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden lg:inline text-(--text-secondary)">Light</span>
+                    <Sun className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                    <span className="hidden lg:inline">Light</span>
                   </>
                 )}
               </button>
 
               <div className="flex items-center gap-2 pl-1">
                 <div className="hidden sm:flex flex-col text-right leading-tight">
-                  <span className="text-xs font-semibold text-(--text-primary)">AbhijayShah</span>
-                  <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] font-mono">VIT Bhopal University</span>
+                  <span className="text-xs font-bold text-(--text-primary)">AbhijayShah</span>
+                  <span className="text-[10px] text-indigo-600 dark:text-indigo-400 font-mono font-medium">
+                    VIT Bhopal University
+                  </span>
                 </div>
                 <div
-                  className="w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs text-[#a17a4a] dark:text-[#dfc399]"
-                  style={{
-                    backgroundColor: 'var(--surface-primary)',
-                    borderColor: 'var(--border-color)'
-                  }}
+                  className="w-9 h-9 rounded-full bg-linear-to-tr from-indigo-600 via-violet-600 to-cyan-500 p-[2px] shadow-sm"
                   aria-label="Developer avatar AS"
                 >
-                  AS
+                  <div
+                    className="w-full h-full rounded-full flex items-center justify-center font-bold text-xs text-indigo-600 dark:text-indigo-300"
+                    style={{ backgroundColor: 'var(--surface-primary)' }}
+                  >
+                    AS
+                  </div>
                 </div>
               </div>
             </div>
@@ -300,11 +343,13 @@ export default function App() {
           }}
         >
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--text-muted)">
-            <p>&copy; 2026 UI/UX Studio Labs &mdash; Interactive Design &amp; Prototyping Workbench.</p>
+            <p>&copy; 2026 UI/UX Studio Labs &mdash; Interactive Design &amp; Prototyping Platform.</p>
             <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
-              <span className="text-(--text-secondary)">AbhijayShah</span>
+              <span className="font-semibold text-(--text-primary)">AbhijayShah</span>
               <span aria-hidden="true">&middot;</span>
-              <span className="text-[#a17a4a] dark:text-[#dfc399]">VIT Bhopal University</span>
+              <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
+                VIT Bhopal University
+              </span>
             </div>
           </div>
         </footer>
@@ -323,13 +368,16 @@ export default function App() {
                 type="button"
                 onClick={() => handleNavigate(tab.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl gap-0.5 cursor-pointer transition-colors ${
+                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl gap-0.5 cursor-pointer transition-all ${
                   isActive
-                    ? 'bg-[#c5a880]/20 text-[#a17a4a] dark:text-[#dfc399] font-semibold'
+                    ? 'btn-studio-primary font-semibold'
                     : 'text-(--text-muted) hover:text-(--text-primary)'
                 }`}
               >
-                <Icon className="w-4 h-4" aria-hidden="true" />
+                <Icon
+                  className={`w-4 h-4 ${isActive ? 'text-white' : tab.iconTint}`}
+                  aria-hidden="true"
+                />
                 <span className="text-[10px] tracking-tight">{tab.mobileLabel}</span>
               </button>
             );

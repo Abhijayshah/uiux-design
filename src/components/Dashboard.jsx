@@ -8,7 +8,8 @@ import {
   Laptop,
   Sliders,
   Layers,
-  PanelsTopLeft
+  PanelsTopLeft,
+  Palette
 } from 'lucide-react';
 import { UI_STYLES, UX_TYPES } from '../data/designSystems';
 
@@ -72,98 +73,141 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-25 bg-linear-to-br from-[#dfc399] to-[#a17a4a]"
+          className="pointer-events-none absolute -top-24 -right-20 w-80 h-80 rounded-full blur-3xl opacity-30 bg-linear-to-br from-indigo-500 via-violet-500 to-pink-500"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 -left-20 w-72 h-72 rounded-full blur-3xl opacity-20 bg-linear-to-tr from-cyan-400 to-emerald-400"
         />
 
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-          <div className="flex flex-col gap-3 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a17a4a] dark:text-[#dfc399]">
-              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Interactive UI/UX Experimentation Platform</span>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-7">
+          <div className="flex flex-col gap-3.5 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full w-fit border bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:text-indigo-300 dark:border-indigo-400/30">
+              <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" aria-hidden="true" />
+              <span>Interactive UI/UX Design &amp; Prototyping Studio</span>
             </div>
 
             <h1
               id="hero-heading"
-              className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight text-(--text-primary)"
+              className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.15] text-(--text-primary)"
             >
-              Explore Design Systems, UX Paradigms &amp; Live Tokens
+              Craft Modern <span className="studio-gradient-text">Design Systems</span>, UX Flows &amp; Live Tokens
             </h1>
 
             <p className="text-sm md:text-base leading-relaxed text-(--text-secondary)">
-              Compare {UI_STYLES.length} visual interface aesthetics and {UX_TYPES.length} functional UX
-              disciplines. Launch any card into the interactive sandbox, inspect accessibility contrast,
-              or export production-ready CSS and Tailwind classes.
+              Explore {UI_STYLES.length} visual interface aesthetics, {UX_TYPES.length} UX paradigms,
+              and 10 full-screen product gallery templates. Experiment live, verify WCAG contrast,
+              and export Tailwind CSS v4 tokens.
             </p>
 
+            {/* Primary & Secondary Action Buttons with Professional Icon Badges */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onQuickNavigate?.('gallery')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] transition-colors cursor-pointer shadow-xs"
+                className="btn-studio-primary inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                <PanelsTopLeft className="w-4 h-4" aria-hidden="true" />
-                Explore UI Gallery
+                <span className="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center">
+                  <PanelsTopLeft className="w-3.5 h-3.5 text-white" aria-hidden="true" />
+                </span>
+                <span>Explore UI Gallery</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => onQuickNavigate?.('ui-playground')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-color)'
-                }}
+                className="btn-studio-secondary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                <Laptop className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
-                Open UI Sandbox
+                <span className="w-6 h-6 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-300 flex items-center justify-center">
+                  <Laptop className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>UI Sandbox</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => onQuickNavigate?.('ux-simulators')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-color)'
-                }}
+                className="btn-studio-secondary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                <Compass className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
-                Run UX Simulators
+                <span className="w-6 h-6 rounded-lg bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 flex items-center justify-center">
+                  <Compass className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>UX Simulators</span>
               </button>
+
               <button
                 type="button"
                 onClick={() => onQuickNavigate?.('code-builder')}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-color)'
-                }}
+                className="btn-studio-secondary inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold cursor-pointer"
               >
-                <Sliders className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
-                Code Builder
+                <span className="w-6 h-6 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
+                  <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+                <span>Code Builder</span>
               </button>
             </div>
           </div>
 
-          {/* Compact Platform Stats */}
+          {/* Colorful Platform Metric Tiles */}
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
             {[
-              { label: 'UI Aesthetics', value: UI_STYLES.length, sub: 'Live in Sandbox' },
-              { label: 'UX Paradigms', value: UX_TYPES.length, sub: 'Guided Labs' },
-              { label: 'UI Gallery', value: '10', sub: 'Niche Templates' },
-              { label: 'Code Export', value: 'CSS + TW', sub: 'Live Builders' }
-            ].map((stat) => (
-              <div
-                key={stat.label}
-                className="p-3.5 rounded-xl border min-w-[130px]"
-                style={{
-                  backgroundColor: 'var(--surface-primary)',
-                  borderColor: 'var(--border-color)'
-                }}
-              >
-                <div className="text-lg md:text-xl font-bold text-(--text-primary)">{stat.value}</div>
-                <div className="text-xs font-medium text-(--text-secondary)">{stat.label}</div>
-                <div className="text-[10px] text-(--text-muted) mt-0.5">{stat.sub}</div>
-              </div>
-            ))}
+              {
+                label: 'UI Aesthetics',
+                value: UI_STYLES.length,
+                sub: 'Live in Sandbox',
+                icon: Palette,
+                badge: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-300',
+                bar: 'bg-linear-to-r from-indigo-500 to-violet-500'
+              },
+              {
+                label: 'UX Paradigms',
+                value: UX_TYPES.length,
+                sub: 'Guided Labs',
+                icon: Compass,
+                badge: 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-300',
+                bar: 'bg-linear-to-r from-cyan-500 to-teal-500'
+              },
+              {
+                label: 'UI Gallery',
+                value: '10',
+                sub: '30 Live Screens',
+                icon: PanelsTopLeft,
+                badge: 'bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-300',
+                bar: 'bg-linear-to-r from-fuchsia-500 to-rose-500'
+              },
+              {
+                label: 'Code Export',
+                value: 'CSS + TW',
+                sub: 'Tailwind v4 Ready',
+                icon: Sliders,
+                badge: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
+                bar: 'bg-linear-to-r from-emerald-500 to-teal-500'
+              }
+            ].map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="p-3.5 rounded-2xl border min-w-[140px] relative overflow-hidden"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <div className={`absolute top-0 left-0 right-0 h-1 ${stat.bar}`} />
+                  <div className="flex items-center justify-between gap-2 mb-1.5">
+                    <div className="text-lg md:text-xl font-extrabold text-(--text-primary)">
+                      {stat.value}
+                    </div>
+                    <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${stat.badge}`}>
+                      <Icon className="w-4 h-4" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold text-(--text-primary)">{stat.label}</div>
+                  <div className="text-[11px] text-(--text-muted) mt-0.5">{stat.sub}</div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -173,7 +217,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
         <div
           role="tablist"
           aria-label="Category filter"
-          className="flex gap-1 p-1 rounded-xl border overflow-x-auto scrollbar-none"
+          className="flex gap-1 p-1.5 rounded-2xl border overflow-x-auto scrollbar-none shadow-xs"
           style={{
             backgroundColor: 'var(--surface-primary)',
             borderColor: 'var(--border-color)'
@@ -193,17 +237,17 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl transition-all whitespace-nowrap cursor-pointer ${
                   isActive
-                    ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                    ? 'btn-studio-primary'
                     : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                 }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
                     isActive
-                      ? 'bg-[#171412]/15 text-[#171412]'
+                      ? 'bg-white/20 text-white'
                       : 'bg-(--surface-muted) text-(--text-muted)'
                   }`}
                 >
@@ -217,7 +261,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
         {/* Search Input */}
         <div className="relative w-full md:w-80">
           <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-(--text-muted) pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-500 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -231,7 +275,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 setSearchQuery('');
               }
             }}
-            className="w-full pl-10 pr-9 py-2.5 rounded-xl border text-sm text-(--text-primary) placeholder:text-(--text-muted) transition-colors"
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl border text-sm text-(--text-primary) placeholder:text-(--text-muted) shadow-xs transition-colors"
             style={{
               backgroundColor: 'var(--surface-primary)',
               borderColor: 'var(--border-color)'
@@ -253,7 +297,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
       {/* Active Result Summary */}
       <div className="flex items-center justify-between text-xs text-(--text-muted) px-0.5">
         <span className="flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+          <Layers className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
           Showing <strong className="text-(--text-primary)">{filteredItems.length}</strong> of{' '}
           {allItems.length} items
         </span>
@@ -261,7 +305,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
           <button
             type="button"
             onClick={resetFilters}
-            className="text-[#a17a4a] dark:text-[#dfc399] hover:underline font-medium cursor-pointer"
+            className="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold cursor-pointer"
           >
             Reset filters
           </button>
@@ -278,48 +322,64 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 key={item.id}
                 type="button"
                 onClick={() => onSelectCard(item)}
-                className="group studio-panel studio-panel-interactive p-5 flex flex-col justify-between text-left cursor-pointer min-h-[196px] w-full"
+                className="group studio-panel studio-panel-interactive p-5 flex flex-col justify-between text-left cursor-pointer min-h-[202px] w-full relative overflow-hidden"
               >
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 right-0 h-0.5 opacity-80 ${
+                    isUI
+                      ? 'bg-linear-to-r from-indigo-500 via-violet-500 to-fuchsia-500'
+                      : 'bg-linear-to-r from-cyan-500 to-emerald-500'
+                  }`}
+                />
+
                 <div className="flex flex-col gap-2.5 w-full">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
                       <span
                         className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${
                           isUI
-                            ? 'bg-[#a17a4a]/10 text-[#8a6539] border-[#a17a4a]/25 dark:bg-[#2a221b] dark:text-[#dfc399] dark:border-[#483726]'
-                            : 'bg-teal-600/10 text-teal-700 border-teal-600/25 dark:bg-[#142624] dark:text-teal-300 dark:border-teal-800/60'
+                            ? 'bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:text-indigo-300 dark:border-indigo-500/35'
+                            : 'bg-cyan-500/10 text-cyan-700 border-cyan-500/25 dark:text-cyan-300 dark:border-cyan-500/35'
                         }`}
                       >
                         {isUI ? 'UI Style' : 'UX Paradigm'}
                       </span>
 
                       {item.trend && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300 dark:border-amber-700/40">
+                        <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border bg-fuchsia-500/10 text-fuchsia-700 border-fuchsia-500/25 dark:text-fuchsia-300 dark:border-fuchsia-500/35">
                           <Sparkles className="w-3 h-3" aria-hidden="true" />
                           2026 Trend
                         </span>
                       )}
                     </div>
 
-                    {/* Visual Swatch for UI styles */}
-                    {isUI && item.swatch && (
+                    {/* Visual Icon / Swatch Badge */}
+                    {isUI && item.swatch ? (
                       <span
                         aria-hidden="true"
-                        className="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0"
+                        className="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 shadow-xs"
                         style={{
                           backgroundColor: item.swatch.bg,
                           borderColor: item.swatch.border
                         }}
                       >
                         <span
-                          className="w-2.5 h-2.5 rounded-full"
+                          className="w-3 h-3 rounded-full"
                           style={{ backgroundColor: item.swatch.accent }}
                         />
+                      </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="w-7 h-7 rounded-lg bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 flex items-center justify-center shrink-0"
+                      >
+                        <Compass className="w-3.5 h-3.5" />
                       </span>
                     )}
                   </div>
 
-                  <h2 className="text-base md:text-lg font-bold text-(--text-primary) group-hover:text-[#a17a4a] dark:group-hover:text-[#dfc399] transition-colors mt-1">
+                  <h2 className="text-base md:text-lg font-bold text-(--text-primary) group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mt-0.5">
                     {item.name}
                   </h2>
 
@@ -343,7 +403,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                     {item.features.slice(0, 2).map((feat) => (
                       <span
                         key={feat}
-                        className="text-[10px] px-2 py-0.5 rounded-md border text-(--text-muted)"
+                        className="text-[10px] px-2 py-0.5 rounded-md border text-(--text-secondary)"
                         style={{
                           backgroundColor: 'var(--surface-muted)',
                           borderColor: 'var(--border-color)'
@@ -354,7 +414,13 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                     ))}
                   </div>
 
-                  <span className="text-[11px] font-semibold text-[#a17a4a] dark:text-[#dfc399] inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                  <span
+                    className={`text-[11px] font-bold inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform ${
+                      isUI
+                        ? 'text-indigo-600 dark:text-indigo-400'
+                        : 'text-cyan-700 dark:text-cyan-300'
+                    }`}
+                  >
                     {isUI ? 'Open Sandbox' : 'Open Lab'}
                     <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </span>
@@ -365,9 +431,11 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
         </div>
       ) : (
         <div className="studio-panel text-center py-14 px-6 flex flex-col items-center gap-3">
-          <Compass className="w-8 h-8 text-(--text-muted)" aria-hidden="true" />
+          <span className="w-11 h-11 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
+            <Compass className="w-6 h-6" aria-hidden="true" />
+          </span>
           <div className="flex flex-col gap-1">
-            <h2 className="text-base font-semibold text-(--text-primary)">No matching systems found</h2>
+            <h2 className="text-base font-bold text-(--text-primary)">No matching systems found</h2>
             <p className="text-xs text-(--text-muted) max-w-md">
               No UI aesthetics or UX principles matched &ldquo;{searchQuery}&rdquo; in this category.
             </p>
@@ -375,7 +443,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
           <button
             type="button"
             onClick={resetFilters}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#c5a880] text-[#171412] hover:bg-[#b89a70] transition-colors cursor-pointer"
+            className="btn-studio-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
           >
             Reset search &amp; filters
           </button>

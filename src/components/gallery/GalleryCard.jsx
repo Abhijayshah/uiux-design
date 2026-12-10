@@ -351,7 +351,7 @@ export default function GalleryCard({ item, onSelect }) {
         </div>
 
         <div className="flex flex-col gap-1">
-          <h2 className="text-base md:text-lg font-bold text-(--text-primary) group-hover:text-[#a17a4a] dark:group-hover:text-[#dfc399] transition-colors">
+          <h2 className="text-base md:text-lg font-bold text-(--text-primary) group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
             {item.name}
           </h2>
           <p className="text-xs leading-relaxed text-(--text-secondary) line-clamp-2">
@@ -384,7 +384,7 @@ export default function GalleryCard({ item, onSelect }) {
           </span>
         </div>
 
-        <span className="text-xs font-semibold text-[#a17a4a] dark:text-[#dfc399] inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+        <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
           View Design
           <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
         </span>

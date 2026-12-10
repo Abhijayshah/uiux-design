@@ -45,15 +45,19 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
   return (
     <div className="flex flex-col gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
       {/* Gallery Header */}
-      <section aria-labelledby="gallery-heading" className="studio-panel p-6 md:p-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div className="flex flex-col gap-2 max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#a17a4a] dark:text-[#dfc399]">
+      <section aria-labelledby="gallery-heading" className="studio-panel p-6 md:p-8 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full blur-3xl opacity-25 bg-linear-to-br from-fuchsia-500 via-violet-500 to-indigo-500"
+        />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="flex flex-col gap-2.5 max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full w-fit border bg-fuchsia-500/10 text-fuchsia-700 border-fuchsia-500/25 dark:text-fuchsia-300 dark:border-fuchsia-500/35">
               <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
               Curated Interface Showcase
             </span>
-            <h1 id="gallery-heading" className="text-2xl sm:text-3xl md:text-4xl font-bold text-(--text-primary)">
-              UI Gallery
+            <h1 id="gallery-heading" className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-(--text-primary)">
+              <span className="studio-gradient-text">UI Gallery</span> &amp; Live Product Blueprints
             </h1>
             <p className="text-sm md:text-base text-(--text-secondary) leading-relaxed">
               Explore real-world website and software interface designs. Discover layouts,
@@ -110,9 +114,9 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategoryFilter(cat)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-medium rounded-lg cursor-pointer whitespace-nowrap transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-semibold rounded-xl cursor-pointer whitespace-nowrap transition-all ${
                   active
-                    ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                    ? 'btn-studio-primary'
                     : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                 }`}
               >
@@ -120,7 +124,7 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
                 <span
                   className={`text-[10px] px-1.5 rounded-full font-mono ${
                     active
-                      ? 'bg-[#171412]/15 text-[#171412]'
+                      ? 'bg-white/20 text-white'
                       : 'bg-(--surface-muted) text-(--text-muted)'
                   }`}
                 >
@@ -133,7 +137,7 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
 
         <div className="relative w-full md:w-80">
           <Search
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-(--text-muted) pointer-events-none"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-indigo-500 pointer-events-none"
             aria-hidden="true"
           />
           <input
@@ -184,7 +188,7 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
               setCategoryFilter('All');
               setSearchQuery('');
             }}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#c5a880] text-[#171412] cursor-pointer"
+            className="btn-studio-primary px-4 py-2 rounded-xl text-xs font-semibold cursor-pointer"
           >
             Reset Filters
           </button>
