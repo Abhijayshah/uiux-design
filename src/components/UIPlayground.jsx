@@ -15,6 +15,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { UI_STYLES } from '../data/designSystems';
+import DisplayAd from './ads/DisplayAd';
 
 const VIEWPORT_MODES = [
   { id: 'desktop', label: 'Desktop', icon: Monitor, maxWidthClass: 'max-w-2xl' },
@@ -464,7 +465,8 @@ export default function UIPlayground({
   const currentStats = ANALYTICS_SERIES[timeframe];
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 flex flex-col gap-6">
+      <div className="flex flex-col lg:flex-row gap-6">
       {/* Design System Selector Sidebar */}
       <aside aria-label="Design System Selector" className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
         <div className="studio-panel p-5 flex flex-col gap-2.5">
@@ -1083,6 +1085,10 @@ export default function UIPlayground({
           </div>
         </div>
       </section>
+      </div>
+
+      {/* Tool Page Display Ad Placement (Below Interactive Sandbox) */}
+      <DisplayAd slotKey="tools" />
     </div>
   );
 }

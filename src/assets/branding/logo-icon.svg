@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="studio-mark-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="studio-accent-grad" x1="34" y1="34" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#studio-mark-grad)" />
+  <!-- Modular UI Grid + Design Nodes -->
+  <rect x="15" y="15" width="14" height="14" rx="4" fill="#FFFFFF" />
+  <rect x="35" y="15" width="14" height="14" rx="7" stroke="#FFFFFF" stroke-width="3.2" />
+  <rect x="15" y="35" width="14" height="14" rx="7" stroke="#FFFFFF" stroke-width="3.2" />
+  <!-- Code / Creative Experimentation Node -->
+  <rect x="35" y="35" width="14" height="14" rx="4" fill="url(#studio-accent-grad)" />
+  <circle cx="42" cy="42" r="2.5" fill="#FFFFFF" />
+</svg>

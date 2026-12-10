@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" fill="none">
+  <defs>
+    <linearGradient id="logo-light-grad" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" />
+      <stop offset="55%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#EC4899" />
+    </linearGradient>
+    <linearGradient id="logo-light-accent" x1="35" y1="35" x2="49" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#logo-light-grad)" />
+  <rect x="15" y="15" width="14" height="14" rx="4" fill="#FFFFFF" />
+  <rect x="35" y="15" width="14" height="14" rx="7" stroke="#FFFFFF" stroke-width="3.2" />
+  <rect x="15" y="35" width="14" height="14" rx="7" stroke="#FFFFFF" stroke-width="3.2" />
+  <rect x="35" y="35" width="14" height="14" rx="4" fill="url(#logo-light-accent)" />
+  <circle cx="42" cy="42" r="2.5" fill="#FFFFFF" />
+  <text x="74" y="31" font-family="Outfit, system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" fill="#0F172A" letter-spacing="-0.4">UI/UX Studio Labs</text>
+  <text x="75" y="49" font-family="Outfit, system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#4F46E5" letter-spacing="1.8">DESIGN &amp; CODE TOOLKIT</text>
+</svg>

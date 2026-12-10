@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
-import { LayoutGrid, Sliders, Laptop, Compass, Sun, Moon, PanelsTopLeft } from 'lucide-react';
+import { LayoutGrid, Sliders, Laptop, Compass, Sun, Moon, PanelsTopLeft, Loader2 } from 'lucide-react';
 import Dashboard from './components/Dashboard';
-import UIPlayground from './components/UIPlayground';
-import UXSimulators from './components/UXSimulators';
-import CodeBuilder from './components/CodeBuilder';
-import Gallery from './components/gallery/Gallery';
+import BrandLogo from './components/branding/BrandLogo';
+import DisplayAd from './components/ads/DisplayAd';
+
+const UIPlayground = lazy(() => import('./components/UIPlayground'));
+const UXSimulators = lazy(() => import('./components/UXSimulators'));
+const CodeBuilder = lazy(() => import('./components/CodeBuilder'));
+const Gallery = lazy(() => import('./components/gallery/Gallery'));
 
 const NAV_ITEMS = [
   {
@@ -158,6 +161,16 @@ export default function App() {
     scrollToTop();
   };
 
+  const handleOpenUXSimulator = (simulatorTab, label) => {
+    setSelectedUXContext({
+      id: `quick-${simulatorTab}`,
+      name: label,
+      goal: 'Interactive UX verification lab launched from Dashboard discovery.',
+      simulatorTab
+    });
+    handleNavigate('ux-simulators');
+  };
+
   return (
     <MotionConfig reducedMotion="user">
       <div
@@ -179,37 +192,13 @@ export default function App() {
             <button
               type="button"
               onClick={() => handleNavigate('dashboard')}
-              className="flex items-center gap-2.5 text-left cursor-pointer rounded-xl pr-2 py-0.5 transition-transform hover:scale-[1.01]"
+              className="text-left cursor-pointer rounded-xl pr-2 py-0.5 transition-transform hover:scale-[1.01]"
               aria-label="Go to UI/UX Studio Labs Directory"
             >
-              <div className="w-9 h-9 rounded-xl bg-linear-to-tr from-indigo-600 via-violet-600 to-fuchsia-500 flex items-center justify-center text-white shadow-md shadow-indigo-500/25 shrink-0">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="3" y="3" width="8" height="8" rx="2" />
-                  <rect x="13" y="3" width="8" height="8" rx="4" />
-                  <rect x="3" y="13" width="8" height="8" rx="4" />
-                  <path d="M13 17h8M17 13v8" />
-                </svg>
-              </div>
-              <div>
-                <span className="font-bold text-sm md:text-base tracking-tight block leading-tight text-(--text-primary)">
-                  UI/UX Studio Labs
-                </span>
-                <span className="text-[10px] text-indigo-600 dark:text-indigo-400 block uppercase tracking-widest font-bold">
-                  VIT Bhopal University
-                </span>
-              </div>
+              <BrandLogo variant="horizontal" size="md" subtitle="VIT Bhopal University" />
             </button>
 
-            {/* Desktop Navigation */}
+            {/* Animated Desktop Navigation */}
             <nav
               aria-label="Primary Navigation"
               className="hidden md:flex items-center gap-1 p-1 rounded-2xl border shadow-xs"
@@ -227,17 +216,25 @@ export default function App() {
                     type="button"
                     onClick={() => handleNavigate(tab.id)}
                     aria-current={isActive ? 'page' : undefined}
-                    className={`flex items-center gap-2 px-3.5 py-2 text-xs lg:text-sm font-semibold rounded-xl transition-all cursor-pointer ${
+                    className={`relative flex items-center gap-2 px-3.5 py-2 text-xs lg:text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
                       isActive
-                        ? 'btn-studio-primary'
+                        ? 'text-white'
                         : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                     }`}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="desktop-nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-xl btn-studio-primary"
+                        aria-hidden="true"
+                      />
+                    )}
                     <Icon
-                      className={`w-4 h-4 shrink-0 ${isActive ? 'text-white' : tab.iconTint}`}
+                      className={`relative z-10 w-4 h-4 shrink-0 ${isActive ? 'text-white' : tab.iconTint}`}
                       aria-hidden="true"
                     />
-                    <span>{tab.label}</span>
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
@@ -297,42 +294,62 @@ export default function App() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.15, ease: 'easeOut' }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
             >
-              {currentView === 'dashboard' && (
-                <Dashboard
-                  onSelectCard={handleSelectCard}
-                  onQuickNavigate={handleNavigate}
-                  theme={theme}
-                />
-              )}
-              {currentView === 'gallery' && (
-                <Gallery
-                  selectedSampleId={gallerySampleId}
-                  onSelectSample={handleSelectGallerySample}
-                  onBackToGallery={handleBackToGallery}
-                />
-              )}
-              {currentView === 'ui-playground' && (
-                <UIPlayground
-                  selectedStyle={selectedUIStyle}
-                  onSelectStyle={setSelectedUIStyle}
-                  theme={theme}
-                />
-              )}
-              {currentView === 'ux-simulators' && (
-                <UXSimulators
-                  key={selectedUXContext?.id || 'default'}
-                  initialSimulator={selectedUXContext?.simulatorTab || 'ia'}
-                  selectedUXContext={selectedUXContext}
-                  onClearContext={() => setSelectedUXContext(null)}
-                  theme={theme}
-                />
-              )}
-              {currentView === 'code-builder' && <CodeBuilder theme={theme} />}
+              <Suspense
+                fallback={
+                  <div className="max-w-7xl mx-auto px-4 md:px-8 py-16 flex flex-col items-center justify-center gap-3 text-xs text-(--text-muted)">
+                    <Loader2 className="w-6 h-6 animate-spin text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
+                    <span>Loading studio module...</span>
+                  </div>
+                }
+              >
+                {currentView === 'dashboard' && (
+                  <Dashboard
+                    onSelectCard={handleSelectCard}
+                    onQuickNavigate={handleNavigate}
+                    onOpenGallerySample={handleSelectGallerySample}
+                    onOpenUIStyle={(styleId) => {
+                      setSelectedUIStyle(styleId);
+                      handleNavigate('ui-playground');
+                    }}
+                    onOpenUXSimulator={handleOpenUXSimulator}
+                    theme={theme}
+                  />
+                )}
+                {currentView === 'gallery' && (
+                  <Gallery
+                    selectedSampleId={gallerySampleId}
+                    onSelectSample={handleSelectGallerySample}
+                    onBackToGallery={handleBackToGallery}
+                  />
+                )}
+                {currentView === 'ui-playground' && (
+                  <UIPlayground
+                    selectedStyle={selectedUIStyle}
+                    onSelectStyle={setSelectedUIStyle}
+                    theme={theme}
+                  />
+                )}
+                {currentView === 'ux-simulators' && (
+                  <UXSimulators
+                    key={selectedUXContext?.id || 'default'}
+                    initialSimulator={selectedUXContext?.simulatorTab || 'ia'}
+                    selectedUXContext={selectedUXContext}
+                    onClearContext={() => setSelectedUXContext(null)}
+                    theme={theme}
+                  />
+                )}
+                {currentView === 'code-builder' && <CodeBuilder theme={theme} />}
+              </Suspense>
             </motion.div>
           </AnimatePresence>
         </main>
+
+        {/* Optional Pre-Footer Display Ad Placement */}
+        <div className="max-w-7xl mx-auto w-full px-4 md:px-8 mb-4">
+          <DisplayAd slotKey="footer" />
+        </div>
 
         {/* Global Footer */}
         <footer
@@ -342,14 +359,18 @@ export default function App() {
             backgroundColor: 'var(--surface-primary)'
           }}
         >
-          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--text-muted)">
-            <p>&copy; 2026 UI/UX Studio Labs &mdash; Interactive Design &amp; Prototyping Platform.</p>
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-(--text-muted)">
+            <div className="flex items-center gap-3">
+              <BrandLogo variant="horizontal" size="sm" subtitle="Design & Code Toolkit" />
+            </div>
             <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
               <span className="font-semibold text-(--text-primary)">AbhijayShah</span>
               <span aria-hidden="true">&middot;</span>
               <span className="text-indigo-600 dark:text-indigo-400 font-semibold">
                 VIT Bhopal University
               </span>
+              <span aria-hidden="true">&middot;</span>
+              <span>&copy; 2026</span>
             </div>
           </div>
         </footer>

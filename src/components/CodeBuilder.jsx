@@ -9,6 +9,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { copyTextToClipboard } from '../utils/clipboard';
+import DisplayAd from './ads/DisplayAd';
 
 const DEFAULTS = {
   borderRadius: 16,
@@ -201,7 +202,8 @@ export default function CodeBuilder({ theme }) {
     previewSurface !== 'auto';
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
+    <div className="max-w-7xl mx-auto px-4 md:px-8 py-6 flex flex-col gap-6">
+      <div className="flex flex-col lg:flex-row gap-6">
       {/* Configuration Controls Sidebar */}
       <aside aria-label="CSS Style Controls" className="w-full lg:w-80 flex flex-col gap-4 shrink-0">
         <div className="studio-panel p-5 flex flex-col gap-2.5">
@@ -557,6 +559,10 @@ export default function CodeBuilder({ theme }) {
           </div>
         </div>
       </section>
+      </div>
+
+      {/* Tool Page Display Ad Placement (Below Code Builder Workspace) */}
+      <DisplayAd slotKey="tools" />
     </div>
   );
 }

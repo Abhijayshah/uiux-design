@@ -1,12 +1,12 @@
 # Developer Documentation — UI/UX Studio Labs (`ui-ux-showcase`)
 
-> **Version:** `0.4.0` (Docs v5 — Colorful UI/UX Studio Design System & Icon Badges)  
-> **Last Updated:** `2026-12-10 23:16:00 +05:30`  
-> **Maintainer Note:** Keep this file synchronized whenever components, design tokens, gallery samples, dependencies, or deployment configurations change.
+> **Version:** `0.5.0` (Docs v6 — Brand Identity, Dynamic Toolkit Discovery & Display Ad System)  
+> **Last Updated:** `2026-12-10 23:28:00 +05:30`  
+> **Maintainer Note:** Keep this file synchronized whenever components, branding assets, advertising settings, design tokens, or gallery samples change.
 
 <!--
   ARCHITECTURAL & DOCUMENTATION MAINTAINER GUIDE:
-  - Add new top-level sections under Section 13 or promote them into the numbered index.
+  - Add new top-level sections under Section 15 or promote them into the numbered index.
   - Update the Table of Contents and cross-reference related sections when modifying modules.
   - Always reference exact file paths, symbol names, CSS custom properties, and script commands.
 -->
@@ -18,30 +18,26 @@
 1. [Project Overview](#1-project-overview)
 2. [Tech Stack](#2-tech-stack)
 3. [File Structure](#3-file-structure)
-4. [Key Components & Utilities](#4-key-components--utilities)
-5. [UI Gallery Architecture](#5-ui-gallery-architecture)
-6. [Routing Structure](#6-routing-structure)
-7. [API Endpoints](#7-api-endpoints)
-8. [Styling System](#8-styling-system)
-9. [Environment Variables](#9-environment-variables)
-10. [Scripts & Commands](#10-scripts--commands)
-11. [Dependencies](#11-dependencies)
-12. [Deployment Notes](#12-deployment-notes)
-13. [Testing, Limitations & Future Sections](#13-testing-limitations--future-sections)
+4. [Brand Identity & Logo Assets](#4-brand-identity--logo-assets)
+5. [Key Components & Utilities](#5-key-components--utilities)
+6. [UI Gallery Architecture](#6-ui-gallery-architecture)
+7. [Display Advertising & AdSense Architecture](#7-display-advertising--adsense-architecture)
+8. [Routing Structure](#8-routing-structure)
+9. [API Endpoints](#9-api-endpoints)
+10. [Styling System](#10-styling-system)
+11. [Environment Variables](#11-environment-variables)
+12. [Scripts & Commands](#12-scripts--commands)
+13. [Dependencies](#13-dependencies)
+14. [Deployment Notes](#14-deployment-notes)
+15. [Testing, Limitations & Future Sections](#15-testing-limitations--future-sections)
 
 ---
 
 ## 1. PROJECT OVERVIEW
 
-- **Project Name:** `ui-ux-showcase` (UI brand: **UI/UX Studio Labs** — VIT Bhopal University)
-- **Description:** An interactive, client-side UI/UX design experimentation platform built with React 19, Vite 8, and Tailwind CSS v4. It combines a searchable UI/UX directory, a live 14-style component sandbox, three UX simulators, a CSS/Tailwind code generator, and a **10-sample UI Gallery** spanning real-world websites and operational software interfaces.
-- **Main Purpose / Goal:**
-  - Catalog **14 UI aesthetics** (`UI_STYLES`) and **15 UX paradigms** (`UX_TYPES`) in an accessible Bento directory ([`Dashboard.jsx`](src/components/Dashboard.jsx)).
-  - Showcase **10 live interactive product interfaces** (30 total screens across 5 Websites and 5 Software tools) with isolated Light/Dark themes, Desktop/Tablet/Mobile previews, and token/source exports ([`Gallery.jsx`](src/components/gallery/Gallery.jsx)).
-  - Demonstrate how **14 UI design systems** transform components across 4 mockup views ([`UIPlayground.jsx`](src/components/UIPlayground.jsx)).
-  - Provide hands-on labs for Information Architecture trees, WCAG 2.1 color contrast & simulated screen-reader announcements, and simulated Conversational UX flows ([`UXSimulators.jsx`](src/components/UXSimulators.jsx)).
-  - Generate real-time Tailwind CSS v4 and raw CSS snippets synchronized to a live preview card ([`CodeBuilder.jsx`](src/components/CodeBuilder.jsx)).
-- **Target Audience:** UI/UX students, instructors, and frontend engineers exploring visual design systems, niche product UX patterns, accessibility contrast thresholds, and utility-first CSS tokens.
+- **Project Name:** `ui-ux-showcase` (Brand Name: **UI/UX Studio Labs** — VIT Bhopal University)
+- **Brand Positioning:** *"Explore. Experiment. Design. Build."* — an online toolkit for exploring UI design systems, testing UX principles, experimenting with live niche interfaces, and generating reusable frontend code.
+- **Target Audience:** Developers, UI/UX designers, students, startups, and business owners evaluating interface patterns, accessibility contrast compliance, and Tailwind/CSS implementations.
 
 ---
 
@@ -51,14 +47,12 @@
 | :--- | :--- |
 | **Frontend** | **React** (`^19.2.6`) + **React DOM** (`^19.2.6`), JSX, ES Modules (`"type": "module"`) |
 | **Styling** | **Tailwind CSS v4** (`^4.3.1`) via `@tailwindcss/vite`, **PostCSS** (`^8.5.15`), **Autoprefixer** (`^10.5.0`), global tokens in `src/index.css`, scoped CSS per gallery sample, and **Lucide React** (`^1.18.0`) |
-| **Motion** | **Framer Motion** (`^12.40.0`) — `<MotionConfig reducedMotion="user">` + `<AnimatePresence>` configured in `src/App.jsx` |
-| **Backend** | **None** — purely client-side SPA |
-| **Database** | **None** — canonical static datasets (`src/data/designSystems.js`, `src/data/gallery.js`) and local React state |
-| **Authentication** | **None (Simulated UI only)** |
-| **State Management** | **React Hooks (`useState`, `useMemo`, `useRef`, `useEffect`)** + browser hash routing (`hashchange` / `popstate`) |
+| **Motion** | **Framer Motion** (`^12.40.0`) — `<MotionConfig reducedMotion="user">`, `<AnimatePresence>`, `layoutId` active nav pill, and card hover/tap micro-interactions |
+| **Monetization / Ads** | Client-side configurable **Google AdSense** integration layer (`src/config/ads.js`, `src/components/ads/DisplayAd.jsx`), disabled by default (`enabled: false`) |
+| **Backend / Database** | **None** — purely client-side SPA using static datasets (`src/data/designSystems.js`, `src/data/gallery.js`) and local state |
 | **Build Tools** | **Vite** (`^8.0.12`, installed `8.0.16`) with `@vitejs/plugin-react` (`^6.0.1`) and ESLint (`^10.3.0`) |
 | **Package Manager** | **npm** (`package-lock.json`) |
-| **Deployment** | **Static build (`dist/`)** — ready for Vercel, Netlify, GitHub Pages, or Cloudflare Pages |
+| **Deployment** | **Static build (`dist/`)** with route-level and gallery-sample `React.lazy()` code splitting |
 
 ---
 
@@ -69,19 +63,28 @@ uiux-design/
 ├── .gitignore
 ├── details-for-developer.md    # Living architecture & developer documentation (this file)
 ├── eslint.config.js            # Flat ESLint 10 config (JS recommended, react-hooks, react-refresh)
-├── index.html                  # HTML entry point mounting #root via /src/main.jsx
+├── index.html                  # HTML entry point linking src/assets/branding/favicon.svg and mounting #root
 ├── package.json                # Manifest ("ui-ux-showcase"), scripts, and dependencies
 ├── package-lock.json           # Locked dependency tree
-├── README.md                   # Project overview, features, setup, and commands
+├── README.md                   # Project overview, features, branding, ads config, and commands
 ├── vite.config.js              # Vite 8 plugins (@vitejs/plugin-react, @tailwindcss/vite)
-├── public/                     # Template static assets (unused)
+├── public/                     # Unused template assets
 └── src/
     ├── main.jsx                # React 19 createRoot mount with StrictMode + index.css
-    ├── App.jsx                 # Root shell, MotionConfig, hash router, desktop/mobile nav, theme toggle
+    ├── App.jsx                 # Root shell, BrandLogo, animated layoutId nav, lazy module splitting, pre-footer ad
     ├── App.css                 # Cleared template stylesheet (unused)
-    ├── index.css               # Global design tokens, @custom-variant dark, utilities, reduced-motion
-    ├── favicon.svg             # App favicon
-    ├── assets/                 # Template static assets (unused)
+    ├── index.css                 # Studio design tokens, button classes, @custom-variant dark, reduced-motion
+    ├── favicon.svg             # Synced favicon SVG
+    ├── assets/
+    │   ├── branding/           # Original scalable SVG branding suite
+    │   │   ├── logo.svg        # Primary horizontal brand lockup
+    │   │   ├── logo-light.svg  # Light-background horizontal lockup
+    │   │   ├── logo-dark.svg   # Dark-background horizontal lockup
+    │   │   ├── logo-icon.svg   # Compact geometric icon mark
+    │   │   └── favicon.svg     # Browser favicon
+    │   └── ...                 # Legacy template media (unused)
+    ├── config/
+    │   └── ads.js              # Display ad configuration (disabled by default) & AdSense loader guardrails
     ├── data/
     │   ├── designSystems.js    # Canonical UI_STYLES (14) and UX_TYPES (15) datasets
     │   └── gallery.js          # Metadata & lazy loaders for all 10 UI Gallery entries
@@ -100,143 +103,165 @@ uiux-design/
     │   ├── hotel-management/   # HotelManagement.jsx + hotel-management.css
     │   └── pharmacy-inventory/ # PharmacyInventory.jsx + pharmacy-inventory.css
     └── components/
-        ├── Dashboard.jsx       # Directory view: hero with UI Gallery launch, 14 UI + 15 UX cards
-        ├── UIPlayground.jsx    # 14-style Design Sandbox with Desktop/Tablet/Mobile viewport toggles
-        ├── UXSimulators.jsx    # IA Explorer (with Node Inspector), WCAG Inspector, Simulated Chat UX
-        ├── CodeBuilder.jsx     # Live CSS/Tailwind card customizer with syntax-highlighted output
-        └── gallery/            # UI Gallery shell components
-            ├── Gallery.jsx           # Gallery landing page (filters, search) & detail router
-            ├── GalleryCard.jsx       # Card with niche CSS miniature preview, swatches & screen count
-            ├── GalleryDetail.jsx     # Detail header, Prev/Next sample switcher, screen tabs & Not Found state
-            ├── GalleryPreview.jsx    # Centered Desktop/Tablet/Mobile frame + Suspense + ErrorBoundary
-            ├── GalleryToolbar.jsx    # Device switcher & isolated Light/Dark preview theme switcher
-            ├── GalleryThemePanel.jsx # Design tokens, copyable HEX swatches, typography & usage guidance
-            └── GalleryCodeExport.jsx # Copy CSS Variables, Tailwind v4 @theme, and active Screen JSX
+        ├── Dashboard.jsx       # Hero ("Explore. Experiment. Design. Build."), tool discovery, Bento directory & ads
+        ├── UIPlayground.jsx    # 14-style Design Sandbox + tools DisplayAd
+        ├── UXSimulators.jsx    # IA Explorer, WCAG Inspector, Simulated Chat UX + tools DisplayAd
+        ├── CodeBuilder.jsx     # Live CSS/Tailwind card customizer + tools DisplayAd
+        ├── ads/
+        │   └── DisplayAd.jsx   # Responsive ad banner / placeholder / disabled container
+        ├── branding/
+        │   └── BrandLogo.jsx   # Reusable SVG logo mark & horizontal lockup component
+        └── gallery/            # UI Gallery shell components + gallery DisplayAd placements
 ```
 
 ---
 
-## 4. KEY COMPONENTS & UTILITIES
+## 4. BRAND IDENTITY & LOGO ASSETS
 
-### Core Application Components
-1. **`App`** (`src/App.jsx`): Manages `currentView`, `gallerySampleId`, `selectedUIStyle`, `selectedUXContext`, and global `theme` (`'light' | 'dark'`). Integrates `UI Gallery` into desktop header navigation and the 5-item mobile bottom navigation bar (`grid-cols-5`).
-2. **`Dashboard`** (`src/components/Dashboard.jsx`): Bento directory for 14 `UI_STYLES` and 15 `UX_TYPES`, hero quick-launch actions (including **Explore UI Gallery**), category counts, clearable search, and direct links into `UIPlayground` and `UXSimulators`.
-3. **`UIPlayground`** (`src/components/UIPlayground.jsx`): Interactive 4-page mockup (`home`, `analytics`, `pricing`, `contact`) styled across all 14 `UI_STYLES`, with Desktop/Tablet/Mobile viewport toggles.
-4. **`UXSimulators`** (`src/components/UXSimulators.jsx`): Information Architecture tree + Node Inspector, WCAG 2.1 Accessibility Inspector (`useMemo`-derived contrast ratios), and Simulated Conversational UX chat.
-5. **`CodeBuilder`** (`src/components/CodeBuilder.jsx`): Synchronized CSS/Tailwind card customizer with `CodeBlock` syntax highlighting and separate copy buttons.
-
-### Utilities (`src/utils/`)
-- **`clipboard.js`**: `copyTextToClipboard(text)` using `navigator.clipboard.writeText` with an off-screen `<textarea>` `execCommand('copy')` fallback. Reused across `CodeBuilder`, `GalleryThemePanel`, and `GalleryCodeExport`.
-- **`contrast.js`**: `normalizeHex`, `isValidHex`, `calculateContrastRatio`, and `getWcagCompliance` implementing WCAG 2.1 relative luminance and AA/AAA thresholds.
-
----
-
-## 5. UI GALLERY ARCHITECTURE
-
-### 5.1 Metadata Schema (`src/data/gallery.js`)
-`GALLERY_ITEMS` holds **10 implemented entries** (5 Websites, 5 Software; 30 interactive screens total):
-- **Websites:** `hospital`, `health-insurance`, `hotel`, `online-store`, `online-learning`.
-- **Software:** `restaurant-pos`, `gym-pos`, `billing`, `hotel-management`, `pharmacy-inventory`.
-- **Fields per entry:** `id`, `name`, `category`, `status`, `tagline`, `description`, `primaryColor`, `accentColor`, `lightBackground`, `darkBackground`, `fonts`, `typographyNotes`, `layoutNotes`, `useWhen`, `avoid`, `previewVariant`, `screens` (`{ id, label, summary }[]`), `component` (`React.lazy`), `rawComponentLoader`, and `rawCssLoader`.
-
-### 5.2 Lazy Loading, Navigation & Error Handling
-- Each sample is loaded on demand via `React.lazy(() => import('../gallery/...'))` and rendered inside `GalleryPreview.jsx` with `<Suspense>` and `GalleryErrorBoundary`.
-- `GalleryDetail.jsx` supports `Prev` / `Next` sample cycling, displays the active screen `summary` subtitle, and handles invalid hash IDs with a Not Found state.
-- `GalleryCard.jsx` renders a distinct CSS-generated miniature wireframe preview for all 10 `previewVariant`s with zero external images.
-
-### 5.3 Scoped Preview Theme Architecture
-- Each sample defines isolated CSS custom properties scoped under a dedicated root class (`.hospital-preview`, `.insurance-preview`, `.hotel-preview`, `.store-preview`, `.learning-preview`, `.pos-preview`, `.gym-preview`, `.billing-preview`, `.pms-preview`, `.pharmacy-preview`) with `[data-theme="light"]` and `[data-theme="dark"]` plus `[data-device="desktop" | "tablet" | "mobile"]`.
-- Samples never use Tailwind `dark:` classes and never mutate the global application theme.
-
-### 5.4 Implemented Samples Summary (All INR `₹` Data)
-
-| Sample ID | Brand | Screens | Key Interactive Workflows |
-| :--- | :--- | :--- | :--- |
-| `hospital` | Arogya Care Hospital | `home`, `find-doctor`, `book-appointment` | Specialty filters, doctor search, validated 10-digit mobile appointment form |
-| `health-insurance` | Suraksha Shield Health | `plans`, `compare`, `quote` | Family/sum-insured estimator, rider toggles, validated quote & hospital search |
-| `hotel` | Vana Heritage Retreat | `overview`, `rooms`, `reserve` | Nights/guests quick-bar, breakfast add-on, 12%/18% hospitality GST tariff |
-| `online-store` | KalaCraft Goods | `catalog`, `product`, `checkout` | Category/price filters, finish variants, pincode ETA, `FESTIVE10` 10% promo & bag |
-| `online-learning` | VidyaStack Academy | `courses`, `player`, `progress` | Topic filter, interactive syllabus completion % updates, bookmarks & certificate IDs |
-| `restaurant-pos` | SpiceRoute Kitchen POS | `tables`, `order`, `payment` | 8-table floor grid, cart quantity/discount/5% GST, KOT dispatch & payment settlement |
-| `gym-pos` | IronPulse Club Desk | `checkin`, `plans`, `renewals` | Member search, one-tap check-in, package selection & renewal status activation |
-| `billing` | KhataBooks GST | `invoice-list`, `create-invoice`, `gst-summary` | KPI ledger, GSTIN validation, intra-state CGST+SGST vs. inter-state IGST, GST report |
-| `hotel-management` | Atithi PMS Console | `rack`, `housekeeping`, `folios` | Check-in/out room drawer, housekeeping clean sync, incidental folio charge posting |
-| `pharmacy-inventory` | MedVault Dispensary | `stock`, `expiry`, `dispense` | Batch search/restock `+20`, expiry quarantine, counter billing deducting live stock |
-
-### 5.5 Code Export System (`GalleryCodeExport.jsx`)
-- Lazily loads `.jsx?raw` and `.css?raw` files via Vite `?raw` dynamic imports.
-- Exposes **Copy CSS Variables**, **Copy Tailwind v4 `@theme`**, and **Copy Screen Code** (extracting imports, `// [HELPERS_START]..// [HELPERS_END]`, and `// [SCREEN_START: <id>]..// [SCREEN_END: <id>]`).
+- **Concept:** Geometric UI grid + circular viewport/node forms + luminous code/experimentation accent tile rendered in the studio's Electric Indigo (`#4F46E5`) → Vibrant Violet (`#7C3AED`) → Fuchsia (`#EC4899`) gradient with a Cyan/Mint (`#38BDF8` → `#34D399`) experimentation node.
+- **Static SVG Files (`src/assets/branding/`):**
+  - `logo.svg`: Primary horizontal SVG lockup.
+  - `logo-light.svg`: High-contrast slate typography (`#0F172A`) for light surfaces.
+  - `logo-dark.svg`: High-contrast light typography (`#F8FAFC`) for dark surfaces.
+  - `logo-icon.svg`: Standalone compact geometric mark.
+  - `favicon.svg` (linked in `index.html`, mirrored in `src/favicon.svg`): Browser tab icon optimized for 16px–64px legibility.
+- **Reusable React Component (`src/components/branding/BrandLogo.jsx`):**
+  - Props: `variant` (`'horizontal' | 'icon'`), `size` (`'sm' | 'md' | 'lg'`), `subtitle`, `showSubtitle`, `className`.
+  - Uses `useId()` to generate unique SVG `<linearGradient>` IDs when multiple logos render concurrently (header, footer, empty states).
+  - Rendered across the desktop header, footer, `Dashboard` empty state, `Gallery` empty state, and `GalleryDetail` Not Found state.
 
 ---
 
-## 6. ROUTING STRUCTURE
+## 5. KEY COMPONENTS & UTILITIES
 
-Hash routing in `src/App.jsx` (`parseHashRoute`, `hashchange`, and `popstate`):
-- `#/` — `Dashboard` (or tool views pushed via `history.pushState` preserving browser Back/Forward history)
-- `#/gallery` — `Gallery` listing directory
-- `#/gallery/<sample-id>` — `GalleryDetail` for any of the 10 implemented IDs (preserved on refresh; unknown IDs display Not Found)
-
----
-
-## 7. API ENDPOINTS
-
-**Not applicable.** Zero backend or external API endpoints; all state runs locally in browser memory.
+1. **`App`** (`src/App.jsx`): Manages `currentView`, `gallerySampleId`, `selectedUIStyle`, `selectedUXContext`, and global `theme`. Uses `React.lazy()` + `<Suspense>` to code-split `Gallery`, `UIPlayground`, `UXSimulators`, and `CodeBuilder` (keeping the initial bundle at `366.35 kB` / `115.36 kB` gzipped), animated desktop nav pill (`layoutId="desktop-nav-active-pill"`), `<BrandLogo />`, and pre-footer `<DisplayAd slotKey="footer" />`.
+2. **`Dashboard`** (`src/components/Dashboard.jsx`): Features the *"Explore. Experiment. Design. Build."* hero with 4 action buttons, **Featured Studio Tools**, **Popular Tools & Presets**, **Recently Added to Platform**, `homepage` and `dashboard` `<DisplayAd />` placements, and the searchable 29-card directory.
+3. **`UIPlayground`**, **`UXSimulators`**, **`CodeBuilder`**: Interactive labs each terminating with a non-intrusive `<DisplayAd slotKey="tools" />` below the workspace.
+4. **Utilities (`src/utils/`):** `clipboard.js` (`copyTextToClipboard`) and `contrast.js` (`normalizeHex`, `isValidHex`, `calculateContrastRatio`, `getWcagCompliance`).
 
 ---
 
-## 8. STYLING SYSTEM
+## 6. UI GALLERY ARCHITECTURE
 
-- **Global App Theme (`src/index.css`):** Tokenized `.light-theme` (`#f5f7ff` studio mesh backdrop, pure white elevated cards) and `.dark-theme` (`#090d16` deep midnight slate, `#111827`/`#151e30` surfaces) with `@custom-variant dark (&:where(.dark-theme, .dark-theme *));`, global `:focus-visible` focus rings, and `@media (prefers-reduced-motion: reduce)`.
-- **Colorful UI/UX Studio Palette & Button System:** Primary actions and active tabs use `.btn-studio-primary` (Electric Indigo `#4f46e5` to Vibrant Violet `#7c3aed` gradient with white text and elevation shadow); secondary actions use `.btn-studio-secondary` paired with color-coded icon badges (`indigo` Directory, `fuchsia` UI Gallery, `violet` UI Sandbox, `cyan` UX Simulators, `emerald` Code Builder) and `.studio-gradient-text` hero highlights.
-- **Gallery Preview Isolation:** Gallery samples isolate their own CSS variables under scoped preview containers (`data-theme` and `data-device`).
-
----
-
-## 9. ENVIRONMENT VARIABLES
-
-**None required.** No `.env` files or `import.meta.env` keys are used.
+- **Metadata (`src/data/gallery.js`):** 10 implemented samples across **Websites** (`hospital`, `health-insurance`, `hotel`, `online-store`, `online-learning`) and **Software** (`restaurant-pos`, `gym-pos`, `billing`, `hotel-management`, `pharmacy-inventory`), totaling 30 interactive screens with INR `₹` data.
+- **Lazy Loading & Isolation:** Samples load on demand via `React.lazy()` and scope CSS custom properties under unique root classes with `[data-theme="light" | "dark"]` and `[data-device="desktop" | "tablet" | "mobile"]`.
+- **Code Export (`GalleryCodeExport.jsx`):** Uses Vite `?raw` dynamic imports to copy scoped CSS variables, Tailwind v4 `@theme` blocks, and active screen JSX + helpers.
+- **Ad Isolation:** `<DisplayAd slotKey="gallery" />` is placed strictly between gallery sections (`Gallery.jsx` and below `GalleryCodeExport` in `GalleryDetail.jsx`), never inside `GalleryPreview` or inside sample interfaces.
 
 ---
 
-## 10. SCRIPTS & COMMANDS
+## 7. DISPLAY ADVERTISING & ADSENSE ARCHITECTURE
+
+### 7.1 Configuration (`src/config/ads.js`)
+```js
+export const adsConfig = {
+  enabled: false,
+  mode: 'placeholder', // 'disabled' | 'placeholder' | 'live'
+  provider: 'adsense',
+  clientId: '', // e.g. 'ca-pub-xxxxxxxxxxxxxxxx'
+  requireConsent: true,
+  hasUserConsent: false,
+  slots: {
+    homepage: '',
+    dashboard: '',
+    gallery: '',
+    tools: '',
+    footer: ''
+  }
+};
+```
+- **Default Behavior:** `enabled` is `false` and no publisher/slot IDs are hardcoded. External advertising scripts are **never loaded** unless `canActivateLiveAds(adsConfig, slotKey)` passes.
+- **Guardrails (`canActivateLiveAds`):** Requires `enabled === true`, `mode === 'live'`, `provider === 'adsense'`, a valid `ca-pub-\d{10,}` `clientId`, a non-empty `slots[slotKey]`, and `(!requireConsent || hasUserConsent)`.
+- **Privacy & Consent:** `requireConsent: true` blocks personalized AdSense script injection (`loadAdSenseScriptOnce`) until a CMP / cookie consent integration sets `hasUserConsent: true`.
+
+### 7.2 Reusable Container (`src/components/ads/DisplayAd.jsx`)
+- **Props:** `slotKey` (`'homepage' | 'dashboard' | 'gallery' | 'tools' | 'footer'`), `className`.
+- **Modes:**
+  - **Disabled (`mode: 'disabled'`):** Renders `null`.
+  - **Placeholder (default):** Renders a clearly labeled, non-deceptive dashed container showing slot name, responsive size spec (`320×50 Mobile · 728×90 Desktop`), and configuration status with reserved `min-h-[84px] sm:min-h-[96px]` height to prevent CLS.
+  - **Live:** Shows a loading pulse skeleton while `loadAdSenseScriptOnce(clientId)` injects the official `adsbygoogle.js` script, handles blocked/offline errors gracefully, and renders `<ins className="adsbygoogle" />`.
+
+### 7.3 Active Placement Map
+1. `homepage` — Below the hero section in `Dashboard.jsx`
+2. `dashboard` — Between Tool Discovery (`Featured`/`Popular`/`Recent`) and the Bento Directory in `Dashboard.jsx`
+3. `gallery` — Between Filters and Card Grid in `Gallery.jsx`, and below `GalleryCodeExport` in `GalleryDetail.jsx`
+4. `tools` — Below the interactive workspace in `UIPlayground.jsx`, `UXSimulators.jsx`, and `CodeBuilder.jsx`
+5. `footer` — Pre-footer container in `App.jsx`
+
+---
+
+## 8. ROUTING STRUCTURE
+
+Hash routing in `src/App.jsx` (`parseHashRoute`, `hashchange`, `popstate`):
+- `#/` — `Dashboard` (or tool views pushed via `history.pushState`)
+- `#/gallery` — `Gallery` directory
+- `#/gallery/<sample-id>` — `GalleryDetail` for any of the 10 implemented samples (unknown IDs show Not Found with `<BrandLogo />`)
+
+---
+
+## 9. API ENDPOINTS
+
+**Not applicable.** Client-only SPA; optional future external script injection is strictly limited to `adsbygoogle.js` when explicitly enabled with valid AdSense IDs and user consent.
+
+---
+
+## 10. STYLING SYSTEM
+
+- **Global App Theme (`src/index.css`):** Tokenized `.light-theme` (`#f5f7ff` studio mesh backdrop, crisp white cards) and `.dark-theme` (`#090d16` deep midnight slate, `#111827`/`#151e30` surfaces) with `@custom-variant dark (&:where(.dark-theme, .dark-theme *));`, `:focus-visible` rings, and `@media (prefers-reduced-motion: reduce)`.
+- **Studio Button & Gradient Classes:** `.btn-studio-primary` (Indigo `#4f46e5` → Violet `#7c3aed`), `.btn-studio-secondary`, and `.studio-gradient-text`.
+
+---
+
+## 11. ENVIRONMENT VARIABLES
+
+**None required.** AdSense credentials can be wired via `VITE_` env variables inside `src/config/ads.js` if desired at deploy time.
+
+---
+
+## 12. SCRIPTS & COMMANDS
 
 ```bash
 npm install          # Install dependencies from package-lock.json
 npm run dev          # Start Vite dev server with HMR (default http://localhost:5173)
-npm run build        # Build production bundle & 10 lazy sample chunks into ./dist/
+npm run build        # Build production bundle & lazy chunks into ./dist/
 npm run lint         # Run ESLint across JS/JSX files (ignores ./dist/)
 npm run preview      # Serve ./dist/ locally to preview production output
 ```
 
 ---
 
-## 11. DEPENDENCIES
+## 13. DEPENDENCIES
 
 - **Runtime:** `react` (`^19.2.6`), `react-dom` (`^19.2.6`), `@tailwindcss/vite` (`^4.3.1`), `lucide-react` (`^1.18.0`), `framer-motion` (`^12.40.0`).
 - **DevDependencies:** `vite` (`^8.0.12`), `@vitejs/plugin-react` (`^6.0.1`), `tailwindcss` (`^4.3.1`), `postcss` (`^8.5.15`), `autoprefixer` (`^10.5.0`), `eslint` (`^10.3.0`), `@eslint/js` (`^10.0.1`), `eslint-plugin-react-hooks` (`^7.1.1`), `eslint-plugin-react-refresh` (`^0.5.2`), `@types/react` (`^19.2.14`), `@types/react-dom` (`^19.2.3`), `globals` (`^17.6.0`).
+- **Changes Made:** Zero dependencies added or removed.
 
 ---
 
-## 12. DEPLOYMENT NOTES
+## 14. DEPLOYMENT NOTES
 
-- Run `npm ci && npm run build` to generate `dist/` with lazy-loaded JS/CSS chunks for all 10 UI Gallery samples.
-- Hash routing (`#/gallery/...`) works natively on static hosts without URL rewrite configuration.
+- Run `npm ci && npm run build` to produce `dist/` with split route chunks (`Dashboard` entry `366.35 kB`, lazy chunks for `Gallery`, `UIPlayground`, `UXSimulators`, `CodeBuilder`, and all 10 UI Gallery samples).
+- Before enabling live ads in production:
+  1. Integrate a user privacy/consent banner setting `adsConfig.hasUserConsent`.
+  2. Supply a verified `ca-pub-...` `clientId` and slot IDs in `src/config/ads.js`.
+  3. Set `enabled: true` and `mode: 'live'`.
 
 ---
 
-## 13. TESTING, LIMITATIONS & FUTURE SECTIONS
+## 15. TESTING, LIMITATIONS & FUTURE SECTIONS
 
 ### Verification Results (`2026-12-10`)
 - **`npm run lint`:** **Passed** (`0` errors, `0` warnings).
-- **`npm run build`:** **Passed** (`vite build` transformed 2,199 modules in 284ms, emitting separate lazy chunks, scoped CSS chunks, and `?raw` chunks for all 10 gallery samples).
-- **WCAG AA Contrast Audit (`src/utils/contrast.js`):** Checked **69 total foreground/background pairs** across Light and Dark preview themes for all 10 gallery samples (27 initial + 42 added) — **0 AA Normal failures**.
-- **Raw Code Export Markers:** Verified `// [HELPERS_START]`/`[HELPERS_END]` and `// [SCREEN_START]`/`[SCREEN_END]` markers across all **10 samples and 30 screens**.
-- **Live Browser Visual QA:** **Not executed in this environment** because Chrome DevTools remote debugging was unavailable (`DevToolsActivePort` missing). Visual layout checks at `375px`–`1440px` remain pending browser verification.
+- **`npm run build`:** **Passed** (`vite build` transformed 2,202 modules in 427ms; zero >500 kB chunk warnings after lazy-splitting route modules).
+- **Branding & AdSense Guardrail Verification:** Verified all 6 SVG branding assets (`logo.svg`, `logo-light.svg`, `logo-dark.svg`, `logo-icon.svg`, `assets/branding/favicon.svg`, `src/favicon.svg`) and tested `canActivateLiveAds` across disabled, missing-consent, and valid live scenarios.
+- **WCAG AA Contrast & Raw Markers (from prior verification):** 69 Light/Dark color pairs across all 10 gallery samples passed AA Normal (`0` failures) and all 30 screens passed raw export marker validation.
+- **Live Browser Visual QA:** **Not executed in this environment** because Chrome DevTools remote debugging (`DevToolsActivePort`) was unavailable; visual checks across `375px`–`1440px` remain pending browser inspection.
 
 ### Known Limitations
-- All bookings, POS transactions, GST invoices, and dispensary sales run in local browser state (educational demonstrations, not certified medical, financial, or tax compliance software).
+- All interactive forms, POS transactions, GST invoices, and chat responses run locally in browser memory.
+- Display ad slots render development placeholders until real AdSense publisher/slot IDs and user consent are provided.
 - No automated Vitest / Playwright test suite is installed yet.
 
 ### [TODO] Future Enhancements
-- Add Vitest + React Testing Library unit tests for utility functions and interactive sample calculations.
-- Add optional Playwright E2E coverage across `#/gallery/*` routes and responsive breakpoints.
+- Integrate a Consent Management Platform (CMP) hook into `src/config/ads.js` before switching `mode` to `'live'`.
+- Add Vitest + Playwright tests covering route navigation, contrast checks, and ad configuration states.

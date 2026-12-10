@@ -24,6 +24,7 @@ import {
   isValidHex,
   normalizeHex
 } from '../utils/contrast';
+import DisplayAd from './ads/DisplayAd';
 
 const IA_TREE = {
   id: 'root',
@@ -1017,6 +1018,9 @@ export default function UXSimulators({
           </div>
         )}
       </div>
+
+      {/* Tool Page Display Ad Placement (Below Interactive Simulators) */}
+      <DisplayAd slotKey="tools" />
     </div>
   );
 }

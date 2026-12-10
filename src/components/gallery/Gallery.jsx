@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import { Search, Sparkles, X, LayoutGrid } from 'lucide-react';
+import { Search, Sparkles, X } from 'lucide-react';
 import { GALLERY_ITEMS } from '../../data/gallery';
 import GalleryCard from './GalleryCard';
 import GalleryDetail from './GalleryDetail';
+import BrandLogo from '../branding/BrandLogo';
+import DisplayAd from '../ads/DisplayAd';
 
 export default function Gallery({ selectedSampleId, onSelectSample, onBackToGallery }) {
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -168,6 +170,9 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
         </div>
       </div>
 
+      {/* Gallery Display Ad Placement (Between Filters and Gallery Grid, never inside samples) */}
+      <DisplayAd slotKey="gallery" />
+
       {/* Gallery Grid */}
       {filteredItems.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -177,7 +182,7 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
         </div>
       ) : (
         <div className="studio-panel p-12 text-center flex flex-col items-center gap-3">
-          <LayoutGrid className="w-8 h-8 text-(--text-muted)" aria-hidden="true" />
+          <BrandLogo variant="icon" size="lg" />
           <h2 className="text-base font-semibold text-(--text-primary)">No gallery samples match</h2>
           <p className="text-xs text-(--text-muted)">
             Try clearing your search or switching back to All categories.

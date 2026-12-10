@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Search,
   Sparkles,
@@ -9,13 +10,23 @@ import {
   Sliders,
   Layers,
   PanelsTopLeft,
-  Palette
+  Palette,
+  Flame,
+  Clock
 } from 'lucide-react';
 import { UI_STYLES, UX_TYPES } from '../data/designSystems';
+import BrandLogo from './branding/BrandLogo';
+import DisplayAd from './ads/DisplayAd';
 
 export { UI_STYLES, UX_TYPES };
 
-export default function Dashboard({ onSelectCard, onQuickNavigate }) {
+export default function Dashboard({
+  onSelectCard,
+  onQuickNavigate,
+  onOpenGallerySample,
+  onOpenUIStyle,
+  onOpenUXSimulator
+}) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
 
@@ -64,6 +75,86 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
     setActiveTab('all');
   };
 
+  const featuredTools = [
+    {
+      id: 'gallery',
+      title: 'UI Gallery',
+      tag: '10 Live Niches',
+      desc: 'Explore full multi-screen interfaces across Healthcare, POS, SaaS Billing, Storefronts & LMS.',
+      icon: PanelsTopLeft,
+      badge: 'bg-fuchsia-500/12 text-fuchsia-600 dark:text-fuchsia-300',
+      action: () => onQuickNavigate?.('gallery')
+    },
+    {
+      id: 'ui-playground',
+      title: 'UI Sandbox',
+      tag: '14 Design Systems',
+      desc: 'Switch Glassmorphism, Claymorphism, Brutalism, 3D UI & AI SaaS live across 4 mockup screens.',
+      icon: Laptop,
+      badge: 'bg-violet-500/12 text-violet-600 dark:text-violet-300',
+      action: () => onQuickNavigate?.('ui-playground')
+    },
+    {
+      id: 'ux-simulators',
+      title: 'UX Simulators',
+      tag: '3 Interactive Labs',
+      desc: 'Test IA route hierarchies, WCAG 2.1 AA/AAA color contrast ratios & simulated AI chat flows.',
+      icon: Compass,
+      badge: 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-300',
+      action: () => onQuickNavigate?.('ux-simulators')
+    },
+    {
+      id: 'code-builder',
+      title: 'Code Builder',
+      tag: 'CSS + Tailwind v4',
+      desc: 'Tune radius, blur, elevation & glow sliders while exporting live Tailwind & CSS code.',
+      icon: Sliders,
+      badge: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-300',
+      action: () => onQuickNavigate?.('code-builder')
+    }
+  ];
+
+  const popularShortcuts = [
+    {
+      label: 'Billing Software UI',
+      meta: 'UI Gallery · GST SaaS',
+      onClick: () => onOpenGallerySample?.('billing')
+    },
+    {
+      label: 'Restaurant POS Terminal',
+      meta: 'UI Gallery · Touch POS',
+      onClick: () => onOpenGallerySample?.('restaurant-pos')
+    },
+    {
+      label: 'Glassmorphism Sandbox',
+      meta: 'UI Sandbox · 2026 Trend',
+      onClick: () => onOpenUIStyle?.('glass')
+    },
+    {
+      label: 'WCAG Contrast Checker',
+      meta: 'UX Simulators · A11y',
+      onClick: () => onOpenUXSimulator?.('accessibility', 'Accessibility UX')
+    }
+  ];
+
+  const recentAdditions = [
+    {
+      label: 'Online Store & Learning LMS',
+      meta: 'New in UI Gallery',
+      onClick: () => onOpenGallerySample?.('online-store')
+    },
+    {
+      label: 'AI SaaS & 3D UI Presets',
+      meta: 'New in UI Sandbox',
+      onClick: () => onOpenUIStyle?.('ai-saas')
+    },
+    {
+      label: 'Pharmacy Batch Inventory',
+      meta: 'New Software Blueprint',
+      onClick: () => onOpenGallerySample?.('pharmacy-inventory')
+    }
+  ];
+
   return (
     <div className="flex flex-col gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
       {/* Hero Banner */}
@@ -84,23 +175,22 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
           <div className="flex flex-col gap-3.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full w-fit border bg-indigo-500/10 text-indigo-700 border-indigo-500/25 dark:text-indigo-300 dark:border-indigo-400/30">
               <Sparkles className="w-3.5 h-3.5 text-fuchsia-500" aria-hidden="true" />
-              <span>Interactive UI/UX Design &amp; Prototyping Studio</span>
+              <span>UI/UX Studio Labs &mdash; Interactive Online Toolkit</span>
             </div>
 
             <h1
               id="hero-heading"
               className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-[1.15] text-(--text-primary)"
             >
-              Craft Modern <span className="studio-gradient-text">Design Systems</span>, UX Flows &amp; Live Tokens
+              <span className="studio-gradient-text">Explore. Experiment.</span> Design. Build.
             </h1>
 
             <p className="text-sm md:text-base leading-relaxed text-(--text-secondary)">
-              Explore {UI_STYLES.length} visual interface aesthetics, {UX_TYPES.length} UX paradigms,
-              and 10 full-screen product gallery templates. Experiment live, verify WCAG contrast,
-              and export Tailwind CSS v4 tokens.
+              A practical toolkit for exploring UI design systems, testing UX principles, and
+              generating reusable frontend code.
             </p>
 
-            {/* Primary & Secondary Action Buttons with Professional Icon Badges */}
+            {/* Primary & Secondary Action Buttons */}
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
@@ -121,7 +211,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 <span className="w-6 h-6 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-300 flex items-center justify-center">
                   <Laptop className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span>UI Sandbox</span>
+                <span>Open UI Sandbox</span>
               </button>
 
               <button
@@ -132,7 +222,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 <span className="w-6 h-6 rounded-lg bg-cyan-500/12 text-cyan-600 dark:text-cyan-300 flex items-center justify-center">
                   <Compass className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span>UX Simulators</span>
+                <span>Try UX Simulators</span>
               </button>
 
               <button
@@ -143,7 +233,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                 <span className="w-6 h-6 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-300 flex items-center justify-center">
                   <Sliders className="w-3.5 h-3.5" aria-hidden="true" />
                 </span>
-                <span>Code Builder</span>
+                <span>Start Code Builder</span>
               </button>
             </div>
           </div>
@@ -211,6 +301,123 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
           </div>
         </div>
       </section>
+
+      {/* Homepage Display Ad Placement (Below Hero) */}
+      <DisplayAd slotKey="homepage" />
+
+      {/* Toolkit Discovery: Featured, Popular & Recently Added Tools */}
+      <section aria-label="Toolkit Discovery" className="flex flex-col gap-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-base md:text-lg font-bold text-(--text-primary) flex items-center gap-2">
+            <span className="w-7 h-7 rounded-lg bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
+              <Sparkles className="w-4 h-4" aria-hidden="true" />
+            </span>
+            Featured Studio Tools
+          </h2>
+          <span className="text-xs text-(--text-muted) hidden sm:inline">
+            Launch any workspace directly
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {featuredTools.map((tool) => {
+            const Icon = tool.icon;
+            return (
+              <motion.button
+                key={tool.id}
+                type="button"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.99 }}
+                onClick={tool.action}
+                className="studio-panel p-4 flex flex-col justify-between text-left cursor-pointer gap-3"
+              >
+                <div className="flex flex-col gap-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${tool.badge}`}>
+                      <Icon className="w-4.5 h-4.5" aria-hidden="true" />
+                    </span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-(--surface-muted) text-(--text-secondary)">
+                      {tool.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-bold text-(--text-primary)">{tool.title}</h3>
+                  <p className="text-xs text-(--text-secondary) leading-relaxed">{tool.desc}</p>
+                </div>
+                <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 inline-flex items-center gap-1">
+                  Launch Tool <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </motion.button>
+            );
+          })}
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {/* Popular Tools */}
+          <div className="studio-panel p-4 flex flex-col gap-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+              <Flame className="w-4 h-4" aria-hidden="true" />
+              Popular Tools &amp; Presets
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              {popularShortcuts.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  className="p-2.5 rounded-xl border text-left cursor-pointer transition-colors hover:bg-(--surface-muted) flex items-center justify-between gap-2"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-(--text-primary) truncate">
+                      {item.label}
+                    </div>
+                    <div className="text-[10px] text-(--text-muted) truncate">{item.meta}</div>
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-indigo-500 shrink-0" aria-hidden="true" />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Recently Added Tools */}
+          <div className="studio-panel p-4 flex flex-col gap-3">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+              <Clock className="w-4 h-4" aria-hidden="true" />
+              Recently Added to Platform
+            </div>
+            <div className="grid grid-cols-1 gap-2">
+              {recentAdditions.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={item.onClick}
+                  className="p-2.5 rounded-xl border text-left cursor-pointer transition-colors hover:bg-(--surface-muted) flex items-center justify-between gap-2"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 shrink-0">
+                      New
+                    </span>
+                    <span className="text-xs font-semibold text-(--text-primary) truncate">
+                      {item.label}
+                    </span>
+                  </div>
+                  <span className="text-[10px] text-(--text-muted) shrink-0">{item.meta}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Dashboard Display Ad Placement (Between Discovery & Directory Sections) */}
+      <DisplayAd slotKey="dashboard" />
 
       {/* Filter Tabs & Search Bar */}
       <section aria-label="Directory Filters" className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
@@ -299,7 +506,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
         <span className="flex items-center gap-1.5">
           <Layers className="w-3.5 h-3.5 text-indigo-500" aria-hidden="true" />
           Showing <strong className="text-(--text-primary)">{filteredItems.length}</strong> of{' '}
-          {allItems.length} items
+          {allItems.length} directory entries
         </span>
         {(searchQuery || activeTab !== 'all') && (
           <button
@@ -354,7 +561,6 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
                       )}
                     </div>
 
-                    {/* Visual Icon / Swatch Badge */}
                     {isUI && item.swatch ? (
                       <span
                         aria-hidden="true"
@@ -431,9 +637,7 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
         </div>
       ) : (
         <div className="studio-panel text-center py-14 px-6 flex flex-col items-center gap-3">
-          <span className="w-11 h-11 rounded-2xl bg-indigo-500/12 text-indigo-600 dark:text-indigo-300 flex items-center justify-center">
-            <Compass className="w-6 h-6" aria-hidden="true" />
-          </span>
+          <BrandLogo variant="icon" size="lg" />
           <div className="flex flex-col gap-1">
             <h2 className="text-base font-bold text-(--text-primary)">No matching systems found</h2>
             <p className="text-xs text-(--text-muted) max-w-md">

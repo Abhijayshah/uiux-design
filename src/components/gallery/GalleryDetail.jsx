@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { ArrowLeft, ChevronLeft, ChevronRight, Clock, Compass, Sparkles } from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock, Sparkles } from 'lucide-react';
 import { GALLERY_ITEMS, getGalleryItemById } from '../../data/gallery';
 import GalleryToolbar from './GalleryToolbar';
 import GalleryPreview from './GalleryPreview';
 import GalleryThemePanel from './GalleryThemePanel';
 import GalleryCodeExport from './GalleryCodeExport';
+import BrandLogo from '../branding/BrandLogo';
+import DisplayAd from '../ads/DisplayAd';
 
 export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
   const item = getGalleryItemById(sampleId);
@@ -27,7 +29,7 @@ export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
     return (
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-10">
         <div className="studio-panel p-8 text-center flex flex-col items-center gap-4">
-          <Compass className="w-10 h-10 text-(--text-muted)" aria-hidden="true" />
+          <BrandLogo variant="icon" size="lg" />
           <div className="flex flex-col gap-1">
             <h1 className="text-xl font-bold text-(--text-primary)">Gallery Sample Not Found</h1>
             <p className="text-xs sm:text-sm text-(--text-secondary)">
@@ -217,6 +219,9 @@ export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
 
           {/* Code Export System */}
           <GalleryCodeExport item={item} activeScreen={currentScreenId} />
+
+          {/* Gallery Display Ad Placement (Outside sample preview & controls) */}
+          <DisplayAd slotKey="gallery" />
         </>
       )}
     </div>
