@@ -2,8 +2,7 @@ import { lazy } from 'react';
 
 /**
  * Canonical metadata for all 10 UI Gallery entries.
- * Only 'hospital', 'restaurant-pos', and 'billing' are implemented in Phase 1;
- * remaining 7 entries are marked status: 'planned'.
+ * All 10 samples are lazy-loaded via React.lazy() and Vite ?raw imports.
  */
 export const GALLERY_ITEMS = [
   {
@@ -103,169 +102,218 @@ export const GALLERY_ITEMS = [
     id: 'health-insurance',
     name: 'Health Insurance',
     category: 'Websites',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Policy comparison, family floater estimator & cashless hospital lookup',
     description:
       'Interactive insurance comparison website with premium calculator, rider toggles, claim settlement stats, and hospital network search.',
     primaryColor: '#1E40AF',
-    accentColor: '#059669',
+    accentColor: '#047857',
     lightBackground: '#F8FAFC',
     darkBackground: '#0F172A',
     fonts: 'Outfit, system-ui, sans-serif',
-    typographyNotes: 'Clear benefit comparisons, scannable ₹ premium figures, and reassuring policy disclaimers.',
-    layoutNotes: 'Comparison hero with age/member estimator followed by side-by-side plan matrix cards.',
-    useWhen: 'Building financial protection marketplaces or policy onboarding funnels.',
-    avoid: 'Dense claims-adjuster internal CRM tools.',
+    typographyNotes:
+      'Clear benefit comparisons, scannable ₹ premium figures, and reassuring policy disclaimers.',
+    layoutNotes:
+      'Comparison hero with family size & cover estimator followed by side-by-side plan matrix cards and cashless hospital finder.',
+    useWhen:
+      'Building financial protection marketplaces, health policy estimators, or coverage comparison flows.',
+    avoid:
+      'Dense claims-adjuster internal CRM tools or clinical hospital records.',
     previewVariant: 'insurance',
     screens: [
-      { id: 'plans', label: 'Plan Finder', summary: 'Planned screen' },
-      { id: 'compare', label: 'Compare Cover', summary: 'Planned screen' },
-      { id: 'quote', label: 'Instant Quote', summary: 'Planned screen' }
-    ]
+      { id: 'plans', label: 'Plan Finder', summary: 'Interactive family size & ₹ sum insured premium estimator' },
+      { id: 'compare', label: 'Compare Cover', summary: 'Side-by-side benefit matrix with rider toggles' },
+      { id: 'quote', label: 'Instant Quote', summary: 'Validated quote generator & cashless hospital search' }
+    ],
+    component: lazy(() => import('../gallery/health-insurance/HealthInsurance.jsx')),
+    rawComponentLoader: () => import('../gallery/health-insurance/HealthInsurance.jsx?raw'),
+    rawCssLoader: () => import('../gallery/health-insurance/health-insurance.css?raw')
   },
   {
     id: 'hotel',
     name: 'Hotel Website',
     category: 'Websites',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Boutique hospitality showcase with room availability & stay booking',
     description:
-      'Warm luxury resort & hotel booking experience featuring suite tiers, dining highlights, guest reviews, and check-in date selection.',
+      'Warm luxury resort & hotel booking experience featuring suite tiers, dining highlights, breakfast add-ons, and GST-aware stay reservation.',
     primaryColor: '#7C2D12',
     accentColor: '#B45309',
     lightBackground: '#FAF7F2',
     darkBackground: '#181310',
     fonts: 'Georgia, Outfit, serif',
-    typographyNotes: 'Editorial display headings paired with clean booking bar metadata.',
-    layoutNotes: 'Full-bleed visual hero with docked date/guest bar and suite showcase cards.',
-    useWhen: 'Designing boutique resorts, heritage stays, or hospitality landing experiences.',
-    avoid: 'Back-office housekeeping or front-desk PMS check-in consoles.',
+    typographyNotes:
+      'Editorial serif display headings paired with clean booking bar metadata and clear ₹ tariff breakdowns.',
+    layoutNotes:
+      'Editorial hospitality hero with docked nights/guests selector, suite gallery, and stay tariff reservation panel.',
+    useWhen:
+      'Designing boutique resorts, heritage stays, or hospitality landing experiences.',
+    avoid:
+      'Back-office housekeeping or front-desk PMS check-in consoles.',
     previewVariant: 'hotel',
     screens: [
-      { id: 'overview', label: 'Overview', summary: 'Planned screen' },
-      { id: 'rooms', label: 'Suites & Rooms', summary: 'Planned screen' },
-      { id: 'reserve', label: 'Reserve Stay', summary: 'Planned screen' }
-    ]
+      { id: 'overview', label: 'Overview', summary: 'Editorial hero with stay duration & guest quick-bar' },
+      { id: 'rooms', label: 'Suites & Rooms', summary: 'Filterable suite tiers with breakfast toggle' },
+      { id: 'reserve', label: 'Reserve Stay', summary: 'Validated reservation checkout with hospitality GST' }
+    ],
+    component: lazy(() => import('../gallery/hotel/Hotel.jsx')),
+    rawComponentLoader: () => import('../gallery/hotel/Hotel.jsx?raw'),
+    rawCssLoader: () => import('../gallery/hotel/hotel.css?raw')
   },
   {
     id: 'online-store',
     name: 'Online Store',
     category: 'Websites',
-    status: 'planned',
-    tagline: 'Modern D2C storefront with facet filters, quick-add & ₹ cart drawer',
+    status: 'implemented',
+    tagline: 'Modern D2C storefront with facet filters, quick-add & ₹ cart',
     description:
-      'Direct-to-consumer e-commerce storefront with category merchandising, product variant selectors, ratings, and slide-over bag summary.',
+      'Direct-to-consumer e-commerce storefront with category & price filters, finish selectors, pincode ETA check, and promo-aware checkout.',
     primaryColor: '#18181B',
-    accentColor: '#D97706',
+    accentColor: '#B45309',
     lightBackground: '#FAFAFA',
     darkBackground: '#111113',
     fonts: 'Outfit, system-ui, sans-serif',
-    typographyNotes: 'Bold product titles, crisp ₹ pricing, and clear stock/discount badges.',
-    layoutNotes: 'Merchandising banner, left facet filter rail, 3-column catalog grid, and sticky bag drawer.',
-    useWhen: 'Building retail D2C storefronts, catalog marketplaces, or checkout flows.',
-    avoid: 'B2B ERP procurement or wholesale warehouse inventory screens.',
+    typographyNotes:
+      'Bold product titles, crisp ₹ pricing, and high-contrast monochrome CTAs.',
+    layoutNotes:
+      'Merchandising promo strip, left facet filter rail, 3-column catalog grid, and structured checkout summary.',
+    useWhen:
+      'Building retail D2C storefronts, catalog marketplaces, or checkout flows.',
+    avoid:
+      'B2B ERP procurement or wholesale warehouse inventory tables.',
     previewVariant: 'store',
     screens: [
-      { id: 'catalog', label: 'Storefront', summary: 'Planned screen' },
-      { id: 'product', label: 'Product Detail', summary: 'Planned screen' },
-      { id: 'checkout', label: 'Cart & Checkout', summary: 'Planned screen' }
-    ]
+      { id: 'catalog', label: 'Storefront', summary: 'Category & price filters with quick-add product cards' },
+      { id: 'product', label: 'Product Detail', summary: 'Finish variant picker, pincode ETA & bag actions' },
+      { id: 'checkout', label: 'Cart & Checkout', summary: 'Quantity controls, FESTIVE10 promo & order placement' }
+    ],
+    component: lazy(() => import('../gallery/online-store/OnlineStore.jsx')),
+    rawComponentLoader: () => import('../gallery/online-store/OnlineStore.jsx?raw'),
+    rawCssLoader: () => import('../gallery/online-store/online-store.css?raw')
   },
   {
     id: 'online-learning',
     name: 'Online Learning',
     category: 'Websites',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Cohort course catalog, lesson syllabus & progress tracker',
     description:
-      'EdTech learning platform combining course discovery cards, curriculum modules, mentor profiles, and student completion progress.',
+      'EdTech learning platform combining course discovery cards, interactive syllabus player, lesson completion tracking, and certificate issuance.',
     primaryColor: '#4338CA',
-    accentColor: '#0D9488',
+    accentColor: '#0F766E',
     lightBackground: '#F8FAFC',
     darkBackground: '#0F1322',
     fonts: 'Outfit, system-ui, sans-serif',
-    typographyNotes: 'Readable curriculum outlines, time-to-complete pills, and distraction-free lesson headers.',
-    layoutNotes: 'Course catalog grid transitioning into a split syllabus + lesson workspace.',
-    useWhen: 'Designing LMS portals, cohort bootcamps, or interactive developer tutorials.',
-    avoid: 'Transactional POS or single-page promotional flyers.',
+    typographyNotes:
+      'Readable curriculum outlines, time-to-complete pills, and distraction-free lesson headers.',
+    layoutNotes:
+      'Course catalog grid transitioning into a split syllabus + lesson player and certificate tracker.',
+    useWhen:
+      'Designing LMS portals, cohort bootcamps, or interactive developer tutorials.',
+    avoid:
+      'Transactional POS or single-page promotional flyers.',
     previewVariant: 'learning',
     screens: [
-      { id: 'courses', label: 'Courses', summary: 'Planned screen' },
-      { id: 'player', label: 'Lesson View', summary: 'Planned screen' },
-      { id: 'progress', label: 'Certificates', summary: 'Planned screen' }
-    ]
+      { id: 'courses', label: 'Courses', summary: 'Topic-filtered cohort catalog with progress bars' },
+      { id: 'player', label: 'Lesson View', summary: 'Interactive syllabus sidebar, lesson completion & bookmarks' },
+      { id: 'progress', label: 'Certificates', summary: 'Completion percentages & verified credential IDs' }
+    ],
+    component: lazy(() => import('../gallery/online-learning/OnlineLearning.jsx')),
+    rawComponentLoader: () => import('../gallery/online-learning/OnlineLearning.jsx?raw'),
+    rawCssLoader: () => import('../gallery/online-learning/online-learning.css?raw')
   },
   {
     id: 'gym-pos',
     name: 'Gym POS',
     category: 'Software',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Member check-in terminal, membership renewals & PT pass billing',
     description:
-      'Fitness club front-desk software tracking active memberships, expiry alerts, day-pass check-ins, and personal training package sales.',
+      'Fitness club front-desk software tracking active memberships, expiry alerts, one-tap check-ins, and renewal checkout workflows.',
     primaryColor: '#B91C1C',
     accentColor: '#0F766E',
     lightBackground: '#F4F4F5',
     darkBackground: '#141416',
     fonts: 'Outfit, ui-monospace, sans-serif',
-    typographyNotes: 'High-contrast status badges for Active / Expiring / Frozen memberships.',
-    layoutNotes: 'Fast lookup bar, member check-in roster, and quick-renewal checkout panel.',
-    useWhen: 'Building fitness club reception desks, studio pass kiosks, or sports complex terminals.',
-    avoid: 'Consumer workout tracking mobile apps.',
+    typographyNotes:
+      'High-contrast status badges for Active / Expiring / Frozen memberships paired with tabular fees.',
+    layoutNotes:
+      'Fast member ID search bar, KPI strip, check-in roster, and quick-renewal checkout panel.',
+    useWhen:
+      'Building fitness club reception desks, studio pass kiosks, or sports complex terminals.',
+    avoid:
+      'Consumer workout tracking mobile apps.',
     previewVariant: 'gym',
     screens: [
-      { id: 'checkin', label: 'Check-In Desk', summary: 'Planned screen' },
-      { id: 'plans', label: 'Memberships', summary: 'Planned screen' },
-      { id: 'renewals', label: 'Renewals', summary: 'Planned screen' }
-    ]
+      { id: 'checkin', label: 'Check-In Desk', summary: 'Member search, status filters & one-tap check-in' },
+      { id: 'plans', label: 'Memberships', summary: 'Monthly, quarterly, annual & PT pass packages' },
+      { id: 'renewals', label: 'Renewals', summary: 'Expiring queue checkout updating member status to Active' }
+    ],
+    component: lazy(() => import('../gallery/gym-pos/GymPOS.jsx')),
+    rawComponentLoader: () => import('../gallery/gym-pos/GymPOS.jsx?raw'),
+    rawCssLoader: () => import('../gallery/gym-pos/gym-pos.css?raw')
   },
   {
     id: 'hotel-management',
     name: 'Hotel Management',
     category: 'Software',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Front-desk room rack, housekeeping status & guest folio ledger',
     description:
-      'Property management system (PMS) for managing check-ins, room readiness, housekeeping assignments, and guest folio charges.',
+      'Property management system (PMS) for managing room check-ins, housekeeping turnovers, and in-house guest folio charges.',
     primaryColor: '#3730A3',
     accentColor: '#B45309',
     lightBackground: '#F8FAFC',
     darkBackground: '#11131F',
     fonts: 'Outfit, ui-monospace, sans-serif',
-    typographyNotes: 'Compact timeline labels, room number badges, and folio balance alignment.',
-    layoutNotes: 'Room status matrix + right-hand reservation & folio drawer.',
-    useWhen: 'Designing internal hotel reception consoles and hospitality operations tools.',
-    avoid: 'Guest-facing vacation inspiration websites.',
+    typographyNotes:
+      'Compact room number badges, priority tags, and folio balance alignment.',
+    layoutNotes:
+      'Room status rack + right-hand reservation drawer, paired with synced housekeeping and folio tabs.',
+    useWhen:
+      'Designing internal hotel reception consoles and hospitality operations tools.',
+    avoid:
+      'Guest-facing vacation inspiration websites.',
     previewVariant: 'pms',
     screens: [
-      { id: 'rack', label: 'Room Rack', summary: 'Planned screen' },
-      { id: 'housekeeping', label: 'Housekeeping', summary: 'Planned screen' },
-      { id: 'folios', label: 'Guest Folios', summary: 'Planned screen' }
-    ]
+      { id: 'rack', label: 'Room Rack', summary: 'Color-coded room matrix with guest check-in/out drawer' },
+      { id: 'housekeeping', label: 'Housekeeping', summary: 'Turnover queue syncing clean rooms back to rack' },
+      { id: 'folios', label: 'Guest Folios', summary: 'In-house room tariff + incidental charge posting' }
+    ],
+    component: lazy(() => import('../gallery/hotel-management/HotelManagement.jsx')),
+    rawComponentLoader: () => import('../gallery/hotel-management/HotelManagement.jsx?raw'),
+    rawCssLoader: () => import('../gallery/hotel-management/hotel-management.css?raw')
   },
   {
     id: 'pharmacy-inventory',
     name: 'Pharmacy Inventory',
     category: 'Software',
-    status: 'planned',
+    status: 'implemented',
     tagline: 'Batch expiry alerts, schedule drug stock & dispensary counter',
     description:
-      'Medical retail stock and dispensary tool tracking batch numbers, expiry dates, reorder thresholds, and prescription counter billing.',
+      'Medical retail stock and dispensary tool tracking batch numbers, expiry urgency, restock actions, and prescription counter dispensing.',
     primaryColor: '#047857',
     accentColor: '#B45309',
     lightBackground: '#F3FAF7',
     darkBackground: '#0D1915',
     fonts: 'Outfit, ui-monospace, sans-serif',
-    typographyNotes: 'Strict monospace batch codes, expiry warning chips, and tabular MRP/stock columns.',
-    layoutNotes: 'Alert KPI banner, searchable medicine ledger, and quick-dispense cart.',
-    useWhen: 'Building clinical dispensaries, pharmacy inventory trackers, or warehouse batch tools.',
-    avoid: 'Consumer wellness blogs or teleconsultation marketing pages.',
+    typographyNotes:
+      'Strict monospace batch codes, expiry warning chips, and tabular MRP/stock columns.',
+    layoutNotes:
+      'Alert KPI banner, searchable batch stock table, expiry watchlist, and quick-dispense cart.',
+    useWhen:
+      'Building clinical dispensaries, pharmacy inventory trackers, or warehouse batch tools.',
+    avoid:
+      'Consumer wellness blogs or teleconsultation marketing pages.',
     previewVariant: 'pharmacy',
     screens: [
-      { id: 'stock', label: 'Batch Stock', summary: 'Planned screen' },
-      { id: 'expiry', label: 'Expiry Alerts', summary: 'Planned screen' },
-      { id: 'dispense', label: 'Counter Sale', summary: 'Planned screen' }
-    ]
+      { id: 'stock', label: 'Batch Stock', summary: 'Batch table with low-stock/Rx filters and restocking' },
+      { id: 'expiry', label: 'Expiry Alerts', summary: 'Urgency-sorted batch timeline with quarantine action' },
+      { id: 'dispense', label: 'Counter Sale', summary: 'Prescription counter billing with live stock deduction' }
+    ],
+    component: lazy(() => import('../gallery/pharmacy-inventory/PharmacyInventory.jsx')),
+    rawComponentLoader: () => import('../gallery/pharmacy-inventory/PharmacyInventory.jsx?raw'),
+    rawCssLoader: () => import('../gallery/pharmacy-inventory/pharmacy-inventory.css?raw')
   }
 ];
 

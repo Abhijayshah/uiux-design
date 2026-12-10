@@ -164,7 +164,7 @@ export default function App() {
                   UI/UX Studio Labs
                 </span>
                 <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] block uppercase tracking-widest font-semibold">
-                  Chandigarh University
+                  VIT Bhopal University
                 </span>
               </div>
             </button>
@@ -228,8 +228,8 @@ export default function App() {
 
               <div className="flex items-center gap-2 pl-1">
                 <div className="hidden sm:flex flex-col text-right leading-tight">
-                  <span className="text-xs font-semibold text-(--text-primary)">Aman Kumar</span>
-                  <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] font-mono">21BCS11812</span>
+                  <span className="text-xs font-semibold text-(--text-primary)">AbhijayShah</span>
+                  <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] font-mono">VIT Bhopal University</span>
                 </div>
                 <div
                   className="w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs text-[#a17a4a] dark:text-[#dfc399]"
@@ -237,9 +237,9 @@ export default function App() {
                     backgroundColor: 'var(--surface-primary)',
                     borderColor: 'var(--border-color)'
                   }}
-                  aria-label="Developer avatar AK"
+                  aria-label="Developer avatar AS"
                 >
-                  AK
+                  AS
                 </div>
               </div>
             </div>
@@ -302,11 +302,9 @@ export default function App() {
           <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--text-muted)">
             <p>&copy; 2026 UI/UX Studio Labs &mdash; Interactive Design &amp; Prototyping Workbench.</p>
             <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
-              <span className="text-(--text-secondary)">Aman Kumar</span>
+              <span className="text-(--text-secondary)">AbhijayShah</span>
               <span aria-hidden="true">&middot;</span>
-              <span className="text-[#a17a4a] dark:text-[#dfc399]">21BCS11812</span>
-              <span aria-hidden="true">&middot;</span>
-              <span>Chandigarh University</span>
+              <span className="text-[#a17a4a] dark:text-[#dfc399]">VIT Bhopal University</span>
             </div>
           </div>
         </footer>

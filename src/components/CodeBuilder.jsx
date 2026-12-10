@@ -423,7 +423,7 @@ export default function CodeBuilder({ theme }) {
                 className="text-xs leading-relaxed mt-2"
                 style={{ color: isLightPreview ? '#5c5048' : '#c2b6aa' }}
               >
-                Aman Kumar &middot; 21BCS11812. Shadow blur is{' '}
+                AbhijayShah &middot; VIT Bhopal University. Shadow blur is{' '}
                 <strong style={{ color: isLightPreview ? '#26201c' : '#ffffff' }}>
                   {shadowBlur}px
                 </strong>
@@ -447,8 +447,8 @@ export default function CodeBuilder({ theme }) {
                   color: isLightPreview ? '#786a60' : '#9c9087'
                 }}
               >
-                <span>Chandigarh University</span>
-                <span>BE CSE</span>
+                <span>VIT Bhopal University</span>
+                <span>UI/UX Studio</span>
               </div>
             </div>
           </div>

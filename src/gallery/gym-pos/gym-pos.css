@@ -1,0 +1,96 @@
+/* Scoped CSS Variables for Gym POS Sample */
+.gym-preview {
+  --primary: #B91C1C;
+  --primary-hover: #991B1B;
+  --primary-text: #B91C1C;
+  --primary-soft: #FEE2E2;
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-text: #0F766E;
+  --accent-soft: #CCFBF1;
+  --page-background: #F4F4F5;
+  --surface: #FFFFFF;
+  --surface-subtle: #E4E4E7;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --border-color: #D4D4D8;
+  --on-primary: #FFFFFF;
+  --warn-bg: #FEF3C7;
+  --warn-text: #92400E;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', ui-monospace, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.gym-preview[data-theme="dark"] {
+  --primary: #B91C1C;
+  --primary-hover: #DC2626;
+  --primary-text: #FCA5A5;
+  --primary-soft: #450A0A;
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --accent-text: #5EEAD4;
+  --accent-soft: #134E4A;
+  --page-background: #141416;
+  --surface: #1C1C20;
+  --surface-subtle: #27272C;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --border-color: #323238;
+  --warn-bg: #3A2A0E;
+  --warn-text: #FDE68A;
+}
+
+.gym-preview * {
+  box-sizing: border-box;
+}
+
+.gym-topbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.gym-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.gym-preview[data-device="mobile"] .gym-kpi-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.gym-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.gym-preview[data-device="mobile"] .gym-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.gym-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.gym-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}

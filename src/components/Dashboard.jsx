@@ -7,7 +7,8 @@ import {
   X,
   Laptop,
   Sliders,
-  Layers
+  Layers,
+  PanelsTopLeft
 } from 'lucide-react';
 import { UI_STYLES, UX_TYPES } from '../data/designSystems';
 
@@ -97,10 +98,22 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
             <div className="flex flex-wrap items-center gap-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onQuickNavigate?.('ui-playground')}
+                onClick={() => onQuickNavigate?.('gallery')}
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] transition-colors cursor-pointer shadow-xs"
               >
-                <Laptop className="w-4 h-4" aria-hidden="true" />
+                <PanelsTopLeft className="w-4 h-4" aria-hidden="true" />
+                Explore UI Gallery
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickNavigate?.('ui-playground')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                <Laptop className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
                 Open UI Sandbox
               </button>
               <button
@@ -135,8 +148,8 @@ export default function Dashboard({ onSelectCard, onQuickNavigate }) {
             {[
               { label: 'UI Aesthetics', value: UI_STYLES.length, sub: 'Live in Sandbox' },
               { label: 'UX Paradigms', value: UX_TYPES.length, sub: 'Guided Labs' },
-              { label: 'Simulators', value: '3', sub: 'IA, WCAG, Chat' },
-              { label: 'Code Export', value: 'CSS + TW', sub: 'Real-time Studio' }
+              { label: 'UI Gallery', value: '10', sub: 'Niche Templates' },
+              { label: 'Code Export', value: 'CSS + TW', sub: 'Live Builders' }
             ].map((stat) => (
               <div
                 key={stat.label}

@@ -1,13 +1,20 @@
 import { useState } from 'react';
-import { ArrowLeft, Clock, Compass, Sparkles } from 'lucide-react';
-import { getGalleryItemById } from '../../data/gallery';
+import { ArrowLeft, ChevronLeft, ChevronRight, Clock, Compass, Sparkles } from 'lucide-react';
+import { GALLERY_ITEMS, getGalleryItemById } from '../../data/gallery';
 import GalleryToolbar from './GalleryToolbar';
 import GalleryPreview from './GalleryPreview';
 import GalleryThemePanel from './GalleryThemePanel';
 import GalleryCodeExport from './GalleryCodeExport';
 
-export default function GalleryDetail({ sampleId, onBack }) {
+export default function GalleryDetail({ sampleId, onSelectSample, onBack }) {
   const item = getGalleryItemById(sampleId);
+  const currentIndex = GALLERY_ITEMS.findIndex((i) => i.id === sampleId);
+  const prevItem =
+    currentIndex > 0 ? GALLERY_ITEMS[currentIndex - 1] : GALLERY_ITEMS[GALLERY_ITEMS.length - 1];
+  const nextItem =
+    currentIndex >= 0 && currentIndex < GALLERY_ITEMS.length - 1
+      ? GALLERY_ITEMS[currentIndex + 1]
+      : GALLERY_ITEMS[0];
 
   const [device, setDevice] = useState('desktop');
   const [previewTheme, setPreviewTheme] = useState('light');
@@ -41,8 +48,9 @@ export default function GalleryDetail({ sampleId, onBack }) {
   }
 
   const isPlanned = item.status === 'planned';
-  const currentScreenId =
-    item.screens.some((s) => s.id === activeScreen) ? activeScreen : item.screens[0].id;
+  const currentScreenObj =
+    item.screens.find((s) => s.id === activeScreen) || item.screens[0];
+  const currentScreenId = currentScreenObj.id;
 
   return (
     <div className="flex flex-col gap-5 py-6 max-w-7xl mx-auto px-4 md:px-8">
@@ -62,7 +70,39 @@ export default function GalleryDetail({ sampleId, onBack }) {
             Back to Gallery
           </button>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {onSelectSample && (
+              <div className="flex items-center gap-1 mr-1">
+                <button
+                  type="button"
+                  onClick={() => onSelectSample(prevItem.id)}
+                  aria-label={`Previous sample: ${prevItem.name}`}
+                  title={`Previous: ${prevItem.name}`}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <ChevronLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectSample(nextItem.id)}
+                  aria-label={`Next sample: ${nextItem.name}`}
+                  title={`Next: ${nextItem.name}`}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[11px] font-medium cursor-pointer text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  Next
+                  <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </button>
+              </div>
+            )}
             <span
               className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${
                 item.category === 'Websites'
@@ -127,34 +167,40 @@ export default function GalleryDetail({ sampleId, onBack }) {
           />
 
           {/* Dynamic Screen Selector Tabs */}
-          <div
-            role="tablist"
-            aria-label={`${item.name} screens`}
-            className="flex items-center gap-1.5 p-1.5 rounded-2xl border overflow-x-auto scrollbar-none"
-            style={{
-              backgroundColor: 'var(--surface-primary)',
-              borderColor: 'var(--border-color)'
-            }}
-          >
-            {item.screens.map((screen) => {
-              const active = currentScreenId === screen.id;
-              return (
-                <button
-                  key={screen.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setActiveScreen(screen.id)}
-                  className={`px-4 py-2 rounded-xl text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
-                    active
-                      ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
-                      : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
-                  }`}
-                >
-                  {screen.label}
-                </button>
-              );
-            })}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div
+              role="tablist"
+              aria-label={`${item.name} screens`}
+              className="flex items-center gap-1.5 p-1.5 rounded-2xl border overflow-x-auto scrollbar-none"
+              style={{
+                backgroundColor: 'var(--surface-primary)',
+                borderColor: 'var(--border-color)'
+              }}
+            >
+              {item.screens.map((screen) => {
+                const active = currentScreenId === screen.id;
+                return (
+                  <button
+                    key={screen.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveScreen(screen.id)}
+                    className={`px-4 py-2 rounded-xl text-xs md:text-sm font-medium whitespace-nowrap cursor-pointer transition-colors ${
+                      active
+                        ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                        : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
+                    }`}
+                  >
+                    {screen.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span className="text-xs text-(--text-muted) px-1">
+              {currentScreenObj.summary}
+            </span>
           </div>
 
           {/* Centered Responsive Preview Canvas */}

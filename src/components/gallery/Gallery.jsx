@@ -36,6 +36,7 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
       <GalleryDetail
         key={selectedSampleId}
         sampleId={selectedSampleId}
+        onSelectSample={onSelectSample}
         onBack={onBackToGallery}
       />
     );
@@ -81,9 +82,9 @@ export default function Gallery({ selectedSampleId, onSelectSample, onBackToGall
               }}
             >
               <span className="font-bold text-base text-(--text-primary) mr-1.5">
-                {GALLERY_ITEMS.filter((i) => i.status === 'planned').length}
+                {GALLERY_ITEMS.reduce((sum, i) => sum + i.screens.length, 0)}
               </span>
-              <span className="text-(--text-secondary)">Planned</span>
+              <span className="text-(--text-secondary)">Interactive Screens</span>
             </div>
           </div>
         </div>

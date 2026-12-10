@@ -43,8 +43,8 @@ export default function UIPlayground({
   // Interactive mockup state
   const [emailInput, setEmailInput] = useState('');
   const [newsletterAlert, setNewsletterAlert] = useState('');
-  const [username, setUsername] = useState('Aman Kumar');
-  const [rollNumber, setRollNumber] = useState('21BCS11812');
+  const [username, setUsername] = useState('AbhijayShah');
+  const [rollNumber, setRollNumber] = useState('VIT Bhopal University');
   const [loginAlert, setLoginAlert] = useState('');
   const [timeframe, setTimeframe] = useState('24h');
   const [selectedPlan, setSelectedPlan] = useState(null);
@@ -628,7 +628,7 @@ export default function UIPlayground({
               >
                 <div className="flex items-center gap-1.5 font-extrabold text-sm tracking-wider uppercase">
                   <Cpu className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
-                  <span>CU.Studio</span>
+                  <span>VIT.Studio</span>
                 </div>
 
                 <div className="flex flex-wrap gap-3 text-[11px] uppercase font-bold tracking-wider">
@@ -685,7 +685,7 @@ export default function UIPlayground({
                       aria-label="Newsletter email address"
                       value={emailInput}
                       onChange={(e) => setEmailInput(e.target.value)}
-                      placeholder="Aman@cuchd.in"
+                      placeholder="abhijay@vitbhopal.ac.in"
                       required
                       className={getInputStyle()}
                     />
@@ -768,7 +768,7 @@ export default function UIPlayground({
                       </div>
                       <h3 className="font-bold text-xs">Developer Identity</h3>
                       <p className="text-[11px] leading-relaxed opacity-80">
-                        Design system sandbox built by Aman Kumar (21BCS11812).
+                        Design system sandbox built by AbhijayShah (VIT Bhopal University).
                       </p>
                     </div>
                   </div>
@@ -782,7 +782,7 @@ export default function UIPlayground({
                     <div>
                       <h2 className="text-lg font-bold">Metrics Dashboard Analytics</h2>
                       <p className="text-[11px] opacity-75">
-                        Aman Kumar (21BCS11812) &mdash; Interactive Monitor
+                        AbhijayShah (VIT Bhopal University) &mdash; Interactive Monitor
                       </p>
                     </div>
                     <div className="flex gap-1">
@@ -989,7 +989,7 @@ export default function UIPlayground({
                         htmlFor="playground-uid"
                         className="text-[10px] uppercase font-bold tracking-wider opacity-70 flex items-center gap-1"
                       >
-                        <Lock className="w-3 h-3" aria-hidden="true" /> Roll Number / UID
+                        <Lock className="w-3 h-3" aria-hidden="true" /> University
                       </label>
                       <input
                         id="playground-uid"
@@ -1042,8 +1042,8 @@ export default function UIPlayground({
                     activeStyleId === 'brutalist' ? '#000000' : 'rgba(161, 122, 74, 0.18)'
                 }}
               >
-                <span>&copy; 2026 CU.Studio</span>
-                <span className="font-mono">Aman Kumar (21BCS11812)</span>
+                <span>&copy; 2026 VIT.Studio</span>
+                <span className="font-mono">AbhijayShah · VIT Bhopal University</span>
               </div>
             </div>
           </div>

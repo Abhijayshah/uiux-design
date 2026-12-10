@@ -1,0 +1,87 @@
+/* Scoped CSS Variables for Online Learning Sample */
+.learning-preview {
+  --primary: #4338CA;
+  --primary-hover: #3730A3;
+  --primary-text: #4338CA;
+  --primary-soft: #E0E7FF;
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --accent-text: #0F766E;
+  --accent-soft: #CCFBF1;
+  --page-background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-color: #CBD5E1;
+  --on-primary: #FFFFFF;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.learning-preview[data-theme="dark"] {
+  --primary: #4338CA;
+  --primary-hover: #4F46E5;
+  --primary-text: #A5B4FC;
+  --primary-soft: #1E1B4B;
+  --accent: #0F766E;
+  --accent-hover: #0D9488;
+  --accent-text: #5EEAD4;
+  --accent-soft: #134E4A;
+  --page-background: #0F1322;
+  --surface: #171D33;
+  --surface-subtle: #1F2744;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border-color: #2E3960;
+}
+
+.learning-preview * {
+  box-sizing: border-box;
+}
+
+.learning-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.learning-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.learning-preview[data-device="tablet"] .learning-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.learning-preview[data-device="mobile"] .learning-grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.learning-player-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.learning-preview[data-device="mobile"] .learning-player-layout,
+.learning-preview[data-device="tablet"] .learning-player-layout {
+  grid-template-columns: 1fr;
+}
+
+.learning-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 15px;
+}

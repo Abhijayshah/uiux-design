@@ -15,10 +15,7 @@ function renderMiniPreview(item) {
               <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: primaryColor }} />
               <span className="h-2 w-16 rounded bg-[#0F2732]/80" />
             </div>
-            <span
-              className="h-4 w-14 rounded-full"
-              style={{ backgroundColor: accentColor }}
-            />
+            <span className="h-4 w-14 rounded-full" style={{ backgroundColor: accentColor }} />
           </div>
           <div className="grid grid-cols-3 gap-2 items-center">
             <div className="col-span-2 flex flex-col gap-1.5">
@@ -120,32 +117,187 @@ function renderMiniPreview(item) {
         </div>
       );
 
-    default:
+    case 'insurance':
       return (
         <div
           className="h-36 rounded-xl border p-3 flex flex-col justify-between overflow-hidden"
-          style={{ backgroundColor: lightBackground, borderColor: 'rgba(120, 96, 68, 0.18)' }}
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(30, 64, 175, 0.2)' }}
         >
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: primaryColor }} />
-              <span className="h-2 w-16 rounded bg-black/25" />
-            </div>
-            <span className="h-3.5 w-10 rounded-full" style={{ backgroundColor: accentColor }} />
+            <span className="h-2.5 w-20 rounded" style={{ backgroundColor: primaryColor }} />
+            <span className="h-3 w-12 rounded-full" style={{ backgroundColor: accentColor }} />
           </div>
-          <div className="grid grid-cols-2 gap-2">
-            <div className="h-12 rounded-lg bg-white/90 border border-black/10 p-2 flex flex-col justify-between">
-              <span className="h-2 w-12 rounded" style={{ backgroundColor: primaryColor }} />
-              <span className="h-1.5 w-full rounded bg-black/15" />
+          <div className="grid grid-cols-3 gap-1.5">
+            {[0, 1, 2].map((col) => (
+              <div
+                key={col}
+                className="h-20 rounded-lg bg-white p-1.5 flex flex-col justify-between"
+                style={{
+                  border: col === 1 ? `2px solid ${primaryColor}` : '1px solid #CBD5E1'
+                }}
+              >
+                <span className="h-1.5 w-8 rounded bg-slate-300" />
+                <span className="h-3 w-10 rounded" style={{ backgroundColor: col === 1 ? accentColor : primaryColor }} />
+                <span className="h-1.5 w-full rounded bg-slate-200" />
+                <span className="h-3 w-full rounded" style={{ backgroundColor: primaryColor }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'hotel':
+      return (
+        <div
+          className="h-36 rounded-xl border p-3 flex flex-col justify-between overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(124, 45, 18, 0.2)' }}
+        >
+          <div className="flex items-center justify-between">
+            <span className="h-2.5 w-24 rounded" style={{ backgroundColor: primaryColor }} />
+            <span className="h-3 w-10 rounded" style={{ backgroundColor: accentColor }} />
+          </div>
+          <div className="rounded-lg bg-white border border-[#E3D6C6] p-2 flex items-center gap-2">
+            <span className="h-3 flex-1 rounded bg-[#F3ECE2]" />
+            <span className="h-3 flex-1 rounded bg-[#F3ECE2]" />
+            <span className="h-4 w-12 rounded" style={{ backgroundColor: primaryColor }} />
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            {[1, 2, 3].map((r) => (
+              <div key={r} className="h-10 rounded-lg bg-white border border-[#E3D6C6] p-1.5 flex flex-col justify-between">
+                <span className="h-1.5 w-10 rounded" style={{ backgroundColor: accentColor }} />
+                <span className="h-1.5 w-full rounded bg-black/15" />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'store':
+      return (
+        <div
+          className="h-36 rounded-xl border p-2.5 flex flex-col gap-2 overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(24, 24, 27, 0.16)' }}
+        >
+          <div className="h-4 rounded px-2 flex items-center justify-between" style={{ backgroundColor: '#FEF3C7' }}>
+            <span className="h-1.5 w-24 rounded" style={{ backgroundColor: accentColor }} />
+            <span className="h-2 w-6 rounded bg-black/70" />
+          </div>
+          <div className="flex gap-2 flex-1">
+            <div className="w-10 rounded bg-white border border-zinc-200 p-1 flex flex-col gap-1">
+              <span className="h-1.5 w-full rounded bg-zinc-800" />
+              <span className="h-1.5 w-full rounded bg-zinc-200" />
+              <span className="h-1.5 w-full rounded bg-zinc-200" />
             </div>
-            <div className="h-12 rounded-lg bg-white/90 border border-black/10 p-2 flex flex-col justify-between">
-              <span className="h-2 w-10 rounded" style={{ backgroundColor: accentColor }} />
-              <span className="h-1.5 w-4/5 rounded bg-black/15" />
+            <div className="flex-1 grid grid-cols-3 gap-1.5">
+              {[1, 2, 3].map((p) => (
+                <div key={p} className="rounded bg-white border border-zinc-200 p-1 flex flex-col justify-between">
+                  <span className="h-9 rounded bg-zinc-100" />
+                  <span className="h-1.5 w-8 rounded bg-zinc-800" />
+                  <span className="h-2.5 w-full rounded" style={{ backgroundColor: primaryColor }} />
+                </div>
+              ))}
             </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <span className="h-2 flex-1 rounded bg-black/10" />
+        </div>
+      );
+
+    case 'learning':
+      return (
+        <div
+          className="h-36 rounded-xl border p-2.5 grid grid-cols-3 gap-2 overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(67, 56, 202, 0.2)' }}
+        >
+          <div className="rounded-lg bg-white border border-slate-200 p-1.5 flex flex-col gap-1.5">
+            <span className="h-2 w-full rounded" style={{ backgroundColor: primaryColor }} />
+            <span className="h-1.5 w-full rounded bg-indigo-100" />
+            <span className="h-1.5 w-4/5 rounded bg-slate-200" />
+            <span className="h-1.5 w-full rounded bg-slate-200" />
+          </div>
+          <div className="col-span-2 flex flex-col gap-1.5">
+            <div className="flex-1 rounded-lg p-2 flex flex-col justify-between" style={{ backgroundColor: '#E0E7FF' }}>
+              <span className="h-2 w-24 rounded" style={{ backgroundColor: primaryColor }} />
+              <span className="h-1.5 w-32 rounded bg-slate-700/35" />
+            </div>
+            <div className="h-4 rounded bg-white border border-slate-200 px-2 flex items-center justify-between">
+              <span className="h-1.5 w-20 rounded" style={{ backgroundColor: accentColor }} />
+              <span className="h-2.5 w-10 rounded" style={{ backgroundColor: primaryColor }} />
+            </div>
+          </div>
+        </div>
+      );
+
+    case 'gym':
+      return (
+        <div
+          className="h-36 rounded-xl border p-2.5 flex flex-col gap-2 overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(185, 28, 28, 0.2)' }}
+        >
+          <div className="grid grid-cols-4 gap-1.5">
+            {[primaryColor, accentColor, accentColor, primaryColor].map((c, i) => (
+              <div key={i} className="h-7 rounded bg-white border border-zinc-200 p-1 flex flex-col justify-between">
+                <span className="h-1 w-6 rounded bg-zinc-300" />
+                <span className="h-2 w-5 rounded" style={{ backgroundColor: c }} />
+              </div>
+            ))}
+          </div>
+          <div className="flex-1 rounded bg-white border border-zinc-200 p-2 flex flex-col justify-between">
+            {[accentColor, '#B45309', primaryColor].map((tone, i) => (
+              <div key={i} className="flex items-center justify-between gap-2">
+                <span className="h-2 w-20 rounded bg-zinc-800/75" />
+                <span className="h-3 w-12 rounded-full" style={{ backgroundColor: tone }} />
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+
+    case 'pms':
+      return (
+        <div
+          className="h-36 rounded-xl border p-2.5 grid grid-cols-3 gap-2 overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(55, 48, 163, 0.2)' }}
+        >
+          <div className="col-span-2 grid grid-cols-3 gap-1.5">
+            {[primaryColor, '#166534', '#B91C1C', primaryColor, '#166534', '#B91C1C'].map(
+              (c, i) => (
+                <div key={i} className="rounded bg-white border border-slate-200 p-1.5 flex flex-col justify-between">
+                  <span className="h-1.5 w-7 rounded" style={{ backgroundColor: c }} />
+                  <span className="h-1.5 w-full rounded bg-slate-200" />
+                </div>
+              )
+            )}
+          </div>
+          <div className="rounded-lg bg-white border border-slate-200 p-1.5 flex flex-col justify-between">
             <span className="h-2 w-10 rounded" style={{ backgroundColor: primaryColor }} />
+            <span className="h-1.5 w-full rounded bg-slate-200" />
+            <span className="h-5 w-full rounded" style={{ backgroundColor: accentColor }} />
+          </div>
+        </div>
+      );
+
+    case 'pharmacy':
+    default:
+      return (
+        <div
+          className="h-36 rounded-xl border p-2.5 flex flex-col gap-2 overflow-hidden"
+          style={{ backgroundColor: lightBackground, borderColor: 'rgba(4, 120, 87, 0.2)' }}
+        >
+          <div className="grid grid-cols-3 gap-1.5">
+            {[primaryColor, accentColor, '#B91C1C'].map((c, i) => (
+              <div key={i} className="h-7 rounded bg-white border border-emerald-100 p-1 flex flex-col justify-between">
+                <span className="h-1 w-7 rounded bg-emerald-900/20" />
+                <span className="h-2 w-6 rounded" style={{ backgroundColor: c }} />
+              </div>
+            ))}
+          </div>
+          <div className="flex-1 rounded bg-white border border-emerald-100 p-2 flex flex-col justify-between">
+            {[1, 2, 3].map((r) => (
+              <div key={r} className="flex items-center justify-between gap-2">
+                <span className="h-1.5 w-8 rounded bg-emerald-900/50" />
+                <span className="h-1.5 flex-1 rounded bg-emerald-900/15" />
+                <span className="h-2.5 w-8 rounded" style={{ backgroundColor: r === 2 ? accentColor : primaryColor }} />
+              </div>
+            ))}
           </div>
         </div>
       );

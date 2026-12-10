@@ -1,0 +1,117 @@
+/* Scoped CSS Variables for Pharmacy Inventory Sample */
+.pharmacy-preview {
+  --primary: #047857;
+  --primary-hover: #065F46;
+  --primary-text: #047857;
+  --primary-soft: #D1FAE5;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-text: #92400E;
+  --accent-soft: #FEF3C7;
+  --page-background: #F3FAF7;
+  --surface: #FFFFFF;
+  --surface-subtle: #E6F4EE;
+  --text-primary: #0B241C;
+  --text-secondary: #3B5E52;
+  --border-color: #C2E0D4;
+  --on-primary: #FFFFFF;
+  --alert-bg: #FEE2E2;
+  --alert-text: #991B1B;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', ui-monospace, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.pharmacy-preview[data-theme="dark"] {
+  --primary: #047857;
+  --primary-hover: #059669;
+  --primary-text: #6EE7B7;
+  --primary-soft: #064E3B;
+  --accent: #B45309;
+  --accent-hover: #D97706;
+  --accent-text: #FCD34D;
+  --accent-soft: #3A250B;
+  --page-background: #0D1915;
+  --surface: #13251F;
+  --surface-subtle: #1B332B;
+  --text-primary: #ECFDF5;
+  --text-secondary: #B0D4C7;
+  --border-color: #274A3E;
+  --alert-bg: #3D1616;
+  --alert-text: #FCA5A5;
+}
+
+.pharmacy-preview * {
+  box-sizing: border-box;
+}
+
+.pharmacy-topbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pharmacy-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pharmacy-preview[data-device="mobile"] .pharmacy-kpi-grid {
+  grid-template-columns: 1fr;
+}
+
+.pharmacy-dispense-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.pharmacy-preview[data-device="mobile"] .pharmacy-dispense-layout,
+.pharmacy-preview[data-device="tablet"] .pharmacy-dispense-layout {
+  grid-template-columns: 1fr;
+}
+
+.pharmacy-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.pharmacy-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}
+
+.pharmacy-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.pharmacy-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  min-width: 520px;
+}
+
+.pharmacy-table th,
+.pharmacy-table td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border-color);
+}

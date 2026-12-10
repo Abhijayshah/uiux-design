@@ -104,7 +104,7 @@ const IA_TREE = {
     {
       id: 'credits-page',
       label: 'about_credits.html',
-      subtitle: 'Chandigarh University details',
+      subtitle: 'VIT Bhopal University details',
       kind: 'leaf',
       purpose: 'Project attribution, academic metadata, and changelog notes.'
     }
@@ -609,7 +609,7 @@ export default function UXSimulators({
                     className="text-sm text-center max-w-sm"
                     style={{ color: fgValid ? normalizedFgPicker : 'var(--text-primary)' }}
                   >
-                    Standard body copy readability check for UI/UX Studio Labs (21BCS11812).
+                    Standard body copy readability check for UI/UX Studio Labs (AbhijayShah).
                   </span>
                 </div>
 
@@ -921,7 +921,7 @@ export default function UXSimulators({
                               color: isAi ? 'var(--text-muted)' : '#3d2a16'
                             }}
                           >
-                            {isAi ? 'Simulated Assistant' : 'Aman (User)'}
+                            {isAi ? 'Simulated Assistant' : 'AbhijayShah (User)'}
                           </span>
                           <span
                             className="text-[10px]"

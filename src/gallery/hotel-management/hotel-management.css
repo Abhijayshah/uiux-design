@@ -1,0 +1,102 @@
+/* Scoped CSS Variables for Hotel Management (PMS) Sample */
+.pms-preview {
+  --primary: #3730A3;
+  --primary-hover: #312E81;
+  --primary-text: #3730A3;
+  --primary-soft: #E0E7FF;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-text: #92400E;
+  --accent-soft: #FEF3C7;
+  --page-background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-color: #CBD5E1;
+  --on-primary: #FFFFFF;
+  --clean-bg: #DCFCE7;
+  --clean-text: #166534;
+  --dirty-bg: #FEE2E2;
+  --dirty-text: #991B1B;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', ui-monospace, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.pms-preview[data-theme="dark"] {
+  --primary: #3730A3;
+  --primary-hover: #4338CA;
+  --primary-text: #A5B4FC;
+  --primary-soft: #1E1B4B;
+  --accent: #B45309;
+  --accent-hover: #D97706;
+  --accent-text: #FCD34D;
+  --accent-soft: #3A250B;
+  --page-background: #11131F;
+  --surface: #181B2C;
+  --surface-subtle: #22263C;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border-color: #323856;
+  --clean-bg: #133522;
+  --clean-text: #86EFAC;
+  --dirty-bg: #3D1616;
+  --dirty-text: #FCA5A5;
+}
+
+.pms-preview * {
+  box-sizing: border-box;
+}
+
+.pms-topbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 11px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.pms-rack-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.pms-preview[data-device="mobile"] .pms-rack-layout,
+.pms-preview[data-device="tablet"] .pms-rack-layout {
+  grid-template-columns: 1fr;
+}
+
+.pms-room-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pms-preview[data-device="mobile"] .pms-room-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pms-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 13px;
+}
+
+.pms-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12.5px;
+}

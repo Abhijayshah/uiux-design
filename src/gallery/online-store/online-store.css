@@ -1,0 +1,114 @@
+/* Scoped CSS Variables for Online Store Sample */
+.store-preview {
+  --primary: #18181B;
+  --primary-hover: #27272A;
+  --primary-text: #18181B;
+  --primary-soft: #E4E4E7;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-text: #B45309;
+  --accent-soft: #FEF3C7;
+  --page-background: #FAFAFA;
+  --surface: #FFFFFF;
+  --surface-subtle: #F4F4F5;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --border-color: #E4E4E7;
+  --on-primary: #FFFFFF;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --error-text: #B91C1C;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.store-preview[data-theme="dark"] {
+  --primary: #E4E4E7;
+  --primary-hover: #FFFFFF;
+  --primary-text: #F4F4F5;
+  --primary-soft: #27272A;
+  --accent: #D97706;
+  --accent-hover: #F59E0B;
+  --accent-text: #FCD34D;
+  --accent-soft: #3A270B;
+  --page-background: #111113;
+  --surface: #18181B;
+  --surface-subtle: #232327;
+  --text-primary: #FAFAFA;
+  --text-secondary: #A1A1AA;
+  --border-color: #2E2E33;
+  --on-primary: #18181B;
+  --success-bg: #133522;
+  --success-text: #86EFAC;
+  --error-text: #FCA5A5;
+}
+
+.store-preview * {
+  box-sizing: border-box;
+}
+
+.store-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.store-catalog-layout {
+  display: grid;
+  grid-template-columns: 175px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.store-preview[data-device="mobile"] .store-catalog-layout {
+  grid-template-columns: 1fr;
+}
+
+.store-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.store-preview[data-device="tablet"] .store-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.store-preview[data-device="mobile"] .store-grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.store-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.store-preview[data-device="mobile"] .store-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.store-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.store-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 13px;
+}

@@ -1,0 +1,105 @@
+/* Scoped CSS Variables for Boutique Hotel Website Sample */
+.hotel-preview {
+  --primary: #7C2D12;
+  --primary-hover: #63230E;
+  --primary-text: #7C2D12;
+  --primary-soft: #FDECE4;
+  --accent: #B45309;
+  --accent-hover: #92400E;
+  --accent-text: #92400E;
+  --accent-soft: #FEF3C7;
+  --page-background: #FAF7F2;
+  --surface: #FFFFFF;
+  --surface-subtle: #F3ECE2;
+  --text-primary: #291E17;
+  --text-secondary: #5E4E43;
+  --border-color: #E3D6C6;
+  --on-primary: #FFFFFF;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --error-text: #991B1B;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.hotel-preview[data-theme="dark"] {
+  --primary: #7C2D12;
+  --primary-hover: #9A3412;
+  --primary-text: #FDBA74;
+  --primary-soft: #3B190C;
+  --accent: #B45309;
+  --accent-hover: #D97706;
+  --accent-text: #FCD34D;
+  --accent-soft: #3A250B;
+  --page-background: #181310;
+  --surface: #221B17;
+  --surface-subtle: #2D241E;
+  --text-primary: #FAF7F2;
+  --text-secondary: #D4C8BC;
+  --border-color: #3F332B;
+  --success-bg: #133522;
+  --success-text: #86EFAC;
+  --error-text: #FCA5A5;
+}
+
+.hotel-preview * {
+  box-sizing: border-box;
+}
+
+.hotel-serif {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.hotel-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.hotel-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hotel-preview[data-device="tablet"] .hotel-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hotel-preview[data-device="mobile"] .hotel-grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.hotel-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hotel-preview[data-device="mobile"] .hotel-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.hotel-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.hotel-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+}

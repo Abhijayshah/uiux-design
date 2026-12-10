@@ -1,0 +1,118 @@
+/* Scoped CSS Variables for Health Insurance Sample */
+.insurance-preview {
+  --primary: #1E40AF;
+  --primary-hover: #1E3A8A;
+  --primary-text: #1E40AF;
+  --primary-soft: #DBEAFE;
+  --accent: #047857;
+  --accent-hover: #065F46;
+  --accent-text: #047857;
+  --accent-soft: #D1FAE5;
+  --page-background: #F8FAFC;
+  --surface: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --border-color: #CBD5E1;
+  --on-primary: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --error-text: #B91C1C;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.insurance-preview[data-theme="dark"] {
+  --primary: #1E40AF;
+  --primary-hover: #2563EB;
+  --primary-text: #93C5FD;
+  --primary-soft: #172554;
+  --accent: #047857;
+  --accent-hover: #059669;
+  --accent-text: #6EE7B7;
+  --accent-soft: #064E3B;
+  --page-background: #0F172A;
+  --surface: #162038;
+  --surface-subtle: #1E293B;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --border-color: #334155;
+  --error-text: #FCA5A5;
+}
+
+.insurance-preview * {
+  box-sizing: border-box;
+}
+
+.insurance-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.insurance-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.insurance-preview[data-device="tablet"] .insurance-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.insurance-preview[data-device="mobile"] .insurance-grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.insurance-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.insurance-preview[data-device="mobile"] .insurance-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.insurance-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.insurance-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  padding: 8px 11px;
+  font-size: 13px;
+}
+
+.insurance-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.insurance-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  min-width: 520px;
+}
+
+.insurance-table th,
+.insurance-table td {
+  padding: 10px;
+  border-bottom: 1px solid var(--border-color);
+  text-align: left;
+}
