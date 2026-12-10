@@ -1,0 +1,141 @@
+/* Scoped CSS Variables for Restaurant POS Sample */
+.pos-preview {
+  --primary: #9A3412;
+  --primary-hover: #7C2D12;
+  --primary-text: #9A3412;
+  --primary-soft: #FFEDD5;
+  --accent: #166534;
+  --accent-hover: #14532D;
+  --accent-text: #166534;
+  --accent-soft: #DCFCE7;
+  --page-background: #F5F5F4;
+  --surface: #FFFFFF;
+  --surface-subtle: #EAEAE7;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --border-color: #D6D3D1;
+  --on-primary: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --reserved-bg: #FEF3C7;
+  --reserved-text: #92400E;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Inter', 'Outfit', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.pos-preview[data-theme="dark"] {
+  --primary: #9A3412;
+  --primary-hover: #B44118;
+  --primary-text: #FDBA74;
+  --primary-soft: #3F1C0F;
+  --accent: #166534;
+  --accent-hover: #1C7C41;
+  --accent-text: #86EFAC;
+  --accent-soft: #13311F;
+  --page-background: #141210;
+  --surface: #1F1B18;
+  --surface-subtle: #2A2420;
+  --text-primary: #F5F5F4;
+  --text-secondary: #C7C2BE;
+  --border-color: #3B342F;
+  --reserved-bg: #3A2A10;
+  --reserved-text: #FDE68A;
+}
+
+.pos-preview * {
+  box-sizing: border-box;
+}
+
+.pos-topbar {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pos-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pos-preview[data-device="mobile"] .pos-kpi-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pos-table-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.pos-preview[data-device="tablet"] .pos-table-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pos-preview[data-device="mobile"] .pos-table-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pos-order-layout {
+  display: grid;
+  grid-template-columns: 140px 1fr 290px;
+  gap: 12px;
+  align-items: start;
+}
+
+.pos-preview[data-device="tablet"] .pos-order-layout {
+  grid-template-columns: 1fr 260px;
+}
+
+.pos-preview[data-device="mobile"] .pos-order-layout {
+  grid-template-columns: 1fr;
+}
+
+.pos-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pos-preview[data-device="mobile"] .pos-menu-grid {
+  grid-template-columns: 1fr;
+}
+
+.pos-payment-layout {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.pos-preview[data-device="mobile"] .pos-payment-layout {
+  grid-template-columns: 1fr;
+}
+
+.pos-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.pos-touch-btn {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+}

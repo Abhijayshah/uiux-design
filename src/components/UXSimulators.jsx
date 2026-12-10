@@ -1,8 +1,162 @@
-import React, { useState, useEffect } from 'react';
-import { Network, Eye, MessageSquare, Plus, Minus, CheckCircle, AlertCircle, Volume2, Sparkles, Send } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Network,
+  Eye,
+  MessageSquare,
+  Plus,
+  Minus,
+  CheckCircle,
+  AlertCircle,
+  Volume2,
+  Sparkles,
+  Send,
+  ArrowLeftRight,
+  RotateCcw,
+  Trash2,
+  FolderOpen,
+  FileText,
+  X
+} from 'lucide-react';
+import {
+  calculateContrastRatio,
+  getWcagCompliance,
+  isValidHex,
+  normalizeHex
+} from '../utils/contrast';
 
-export default function UXSimulators({ theme }) {
-  const [activeSimulator, setActiveSimulator] = useState('ia');
+const IA_TREE = {
+  id: 'root',
+  label: '/ root',
+  subtitle: 'Homepage Index',
+  kind: 'folder',
+  purpose: 'Primary landing entry point linking core product workflows and documentation.',
+  children: [
+    {
+      id: 'dashboard',
+      label: '/dashboard',
+      subtitle: 'User Portal Panel',
+      kind: 'folder',
+      purpose: 'Authenticated workspace housing live telemetry and design sandboxes.',
+      children: [
+        {
+          id: 'analytics-page',
+          label: 'analytics_overview.html',
+          subtitle: 'SaaS Chart Stats',
+          kind: 'leaf',
+          purpose: 'Displays product KPIs, latency trends, and funnel conversion metrics.'
+        },
+        {
+          id: 'analytics',
+          label: '/charts',
+          subtitle: 'Data Visualization Nodes',
+          kind: 'folder',
+          purpose: 'Sub-directory for raw chart datasets and downloadable reports.',
+          children: [
+            {
+              id: 'latency-json',
+              label: 'live_database_latency.json',
+              subtitle: 'Telemetry feed',
+              kind: 'leaf',
+              purpose: 'Structured JSON payload powering real-time latency widgets.'
+            },
+            {
+              id: 'cohort-csv',
+              label: 'cohort_retention_table.csv',
+              subtitle: 'Exportable metrics',
+              kind: 'leaf',
+              purpose: 'Weekly retention breakdown for product UX analysis.'
+            }
+          ]
+        },
+        {
+          id: 'sandbox-page',
+          label: 'component_sandbox.html',
+          subtitle: 'Style Sandbox UI',
+          kind: 'leaf',
+          purpose: 'Interactive design system switcher testing components across styles.'
+        }
+      ]
+    },
+    {
+      id: 'settings',
+      label: '/settings',
+      subtitle: 'Account Preferences',
+      kind: 'folder',
+      purpose: 'User profile, workspace theme, and security configuration.',
+      children: [
+        {
+          id: 'avatar-route',
+          label: 'profile_settings.html',
+          subtitle: 'Profile & avatar',
+          kind: 'leaf',
+          purpose: 'Manage display name, student UID, and notification defaults.'
+        },
+        {
+          id: 'security-route',
+          label: 'security_preferences.html',
+          subtitle: 'Access & sessions',
+          kind: 'leaf',
+          purpose: 'Configure active browser sessions and token preferences.'
+        }
+      ]
+    },
+    {
+      id: 'credits-page',
+      label: 'about_credits.html',
+      subtitle: 'Chandigarh University details',
+      kind: 'leaf',
+      purpose: 'Project attribution, academic metadata, and changelog notes.'
+    }
+  ]
+};
+
+const FOLDER_IDS = ['root', 'dashboard', 'analytics', 'settings'];
+
+const CONTRAST_PRESETS = [
+  { label: 'WCAG AAA Cream', bg: '#ffffff', fg: '#3a322d' },
+  { label: 'WCAG AA Warm Gold', bg: '#1e1a18', fg: '#dfc399' },
+  { label: 'Low Contrast (Fail)', bg: '#f4efe6', fg: '#c5a880' }
+];
+
+const QUICK_PROMPTS = [
+  'What is WCAG accessibility?',
+  'How to organize Figma layers?',
+  'UX designs suggestions'
+];
+
+function findNodePath(node, targetId, trail = []) {
+  const nextTrail = [...trail, node.label];
+  if (node.id === targetId) return { node, path: nextTrail };
+  if (!node.children) return null;
+  for (const child of node.children) {
+    const found = findNodePath(child, targetId, nextTrail);
+    if (found) return found;
+  }
+  return null;
+}
+
+function getMockAssistantReply(prompt) {
+  const normalized = prompt.toLowerCase();
+  if (normalized.includes('accessibility') || normalized.includes('wcag')) {
+    return 'Simulated UX Tip: Aim for at least 4.5:1 contrast for normal body text (WCAG AA) and 7:1 for enhanced readability (WCAG AAA), paired with semantic headings and visible focus rings.';
+  }
+  if (normalized.includes('figma') || normalized.includes('layer')) {
+    return 'Simulated UX Tip: Separate Figma files into Foundations (tokens), Components (variants), and Flows (prototypes), and use consistent auto-layout naming to avoid handoff ambiguity.';
+  }
+  if (normalized.includes('bento') || normalized.includes('layout') || normalized.includes('design')) {
+    return 'Simulated UX Tip: Group related metrics into predictable Bento grid modules, limit primary calls to action per viewport, and verify readability across 375px mobile and 1440px desktop screens.';
+  }
+  return 'Simulated UX Tip: Pair clear visual hierarchy with immediate interactive feedback (loading, empty, and confirmation states) so users always understand system status.';
+}
+
+export default function UXSimulators({
+  initialSimulator = 'ia',
+  selectedUXContext = null,
+  onClearContext,
+  theme
+}) {
+  const [activeSimulator, setActiveSimulator] = useState(initialSimulator);
 
   // 1. INFORMATION ARCHITECTURE STATE
   const [expandedNodes, setExpandedNodes] = useState({
@@ -11,449 +165,846 @@ export default function UXSimulators({ theme }) {
     settings: false,
     analytics: false
   });
+  const [selectedNodeId, setSelectedNodeId] = useState('dashboard');
 
   const toggleNode = (nodeId) => {
-    setExpandedNodes(prev => ({ ...prev, [nodeId]: !prev[nodeId] }));
+    setExpandedNodes((prev) => ({ ...prev, [nodeId]: !prev[nodeId] }));
   };
 
-  // 2. ACCESSIBILITY INSPECTOR STATE
-  const [bgColor, setBgColor] = useState(theme === 'light' ? '#ffffff' : '#1e1a18'); // Dynamic default background
-  const [textColor, setTextColor] = useState(theme === 'light' ? '#a17a4a' : '#f5e6d3'); // Dynamic default text
-  const [contrastRatio, setContrastRatio] = useState(14.5);
+  const setAllNodes = (expanded) => {
+    setExpandedNodes(
+      FOLDER_IDS.reduce((acc, id) => {
+        acc[id] = expanded;
+        return acc;
+      }, {})
+    );
+  };
+
+  const selectedNodeInfo = useMemo(
+    () => findNodePath(IA_TREE, selectedNodeId) || { node: IA_TREE, path: [IA_TREE.label] },
+    [selectedNodeId]
+  );
+  const selectedNode = selectedNodeInfo.node;
+
+  // 2. ACCESSIBILITY INSPECTOR STATE (derived defaults without setState in useEffect)
+  const themeDefaultColors = useMemo(
+    () =>
+      theme === 'light'
+        ? { bg: '#ffffff', fg: '#5a4226' }
+        : { bg: '#1e1a18', fg: '#f5e6d3' },
+    [theme]
+  );
+
+  const [customColors, setCustomColors] = useState(null);
   const [speakOutput, setSpeakOutput] = useState('');
 
-  // Update background and text when theme changes if they are defaults
-  useEffect(() => {
-    if (theme === 'light') {
-      setBgColor('#ffffff');
-      setTextColor('#a17a4a');
-    } else {
-      setBgColor('#1e1a18');
-      setTextColor('#f5e6d3');
-    }
-  }, [theme]);
+  const bgColor = customColors ? customColors.bg : themeDefaultColors.bg;
+  const textColor = customColors ? customColors.fg : themeDefaultColors.fg;
 
-  // Calculate approximate contrast ratio (L1/L2 calculation simplified for interactive UI)
-  useEffect(() => {
-    // Simple hex to RGB conversion
-    const hexToRgb = (hex) => {
-      const r = parseInt(hex.slice(1, 3), 16);
-      const g = parseInt(hex.slice(3, 5), 16);
-      const b = parseInt(hex.slice(5, 7), 16);
-      return { r, g, b };
-    };
-
-    const getLuminance = ({ r, g, b }) => {
-      const a = [r, g, b].map(v => {
-        v /= 255;
-        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
-      });
-      return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
-    };
-
-    try {
-      const l1 = getLuminance(hexToRgb(bgColor));
-      const l2 = getLuminance(hexToRgb(textColor));
-      const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-      setContrastRatio(parseFloat(ratio.toFixed(2)));
-    } catch (e) {
-      // fallback
-    }
-  }, [bgColor, textColor]);
-
-  const triggerScreenReader = () => {
-    setSpeakOutput("Screen Reader Voice: 'Warning! Dynamic card heading, font size 14 pixels. Background color slate-900, text color white. Contrast ratio is " + contrastRatio + " to 1. WCAG Double-A and Triple-A standards passed successfully.'");
+  const updateBgColor = (value) => {
+    setCustomColors({ bg: value, fg: textColor });
   };
 
-  // 3. CONVERSATIONAL AI CHAT STATE
+  const updateTextColor = (value) => {
+    setCustomColors({ bg: bgColor, fg: value });
+  };
+
+  const bgValid = isValidHex(bgColor);
+  const fgValid = isValidHex(textColor);
+  const contrastRatio = useMemo(
+    () => calculateContrastRatio(bgColor, textColor),
+    [bgColor, textColor]
+  );
+  const compliance = useMemo(() => getWcagCompliance(contrastRatio), [contrastRatio]);
+
+  const normalizedBgPicker = normalizeHex(bgColor) || '#ffffff';
+  const normalizedFgPicker = normalizeHex(textColor) || '#000000';
+
+  const swapColors = () => {
+    setCustomColors({ bg: textColor, fg: bgColor });
+  };
+
+  const triggerScreenReader = () => {
+    if (contrastRatio === null) {
+      setSpeakOutput(
+        'Simulated Screen Reader: Unable to evaluate contrast until both background and foreground hex colors are valid.'
+      );
+      return;
+    }
+    const levelLabel = compliance.aaaNormal
+      ? 'WCAG AA and AAA passed.'
+      : compliance.aaNormal
+        ? 'WCAG AA passed; AAA requires 7 to 1.'
+        : 'Contrast check failed for standard body text.';
+    setSpeakOutput(
+      `Simulated Screen Reader Announcement: "Sample card heading. Background ${normalizedBgPicker}, foreground ${normalizedFgPicker}. Contrast ratio ${contrastRatio} to 1. ${levelLabel}"`
+    );
+  };
+
+  // 3. CONVERSATIONAL UX SIMULATOR STATE
   const [messages, setMessages] = useState([
-    { sender: 'ai', text: 'Hello! I am your AI UX Assistant. How can I help you optimize your SaaS product or layout configurations today?' }
+    {
+      id: 1,
+      sender: 'ai',
+      time: 'Ready',
+      text: 'Hello! I am a simulated UX assistant using local mock responses. Pick a quick prompt below or enter a topic like accessibility or Figma layers.'
+    }
   ]);
   const [inputVal, setInputVal] = useState('');
   const [isTyping, setIsTyping] = useState(false);
+  const nextMsgIdRef = useRef(2);
+  const replyTimerRef = useRef(null);
+  const chatScrollRef = useRef(null);
 
-  const handleSendMessage = () => {
-    if (!inputVal.trim()) return;
-    const userMsg = { sender: 'user', text: inputVal };
-    setMessages(prev => [...prev, userMsg]);
+  useEffect(() => {
+    if (chatScrollRef.current) {
+      chatScrollRef.current.scrollTop = chatScrollRef.current.scrollHeight;
+    }
+  }, [messages, isTyping]);
+
+  useEffect(() => {
+    return () => {
+      if (replyTimerRef.current) {
+        clearTimeout(replyTimerRef.current);
+      }
+    };
+  }, []);
+
+  const sendMessageText = (rawText) => {
+    const trimmed = rawText.trim();
+    if (!trimmed || isTyping) return;
+
+    if (replyTimerRef.current) {
+      clearTimeout(replyTimerRef.current);
+    }
+
+    const userMsg = {
+      id: nextMsgIdRef.current++,
+      sender: 'user',
+      time: 'Just now',
+      text: trimmed
+    };
+
+    setMessages((prev) => [...prev, userMsg]);
     setInputVal('');
     setIsTyping(true);
 
-    // Simulated response timeout
-    setTimeout(() => {
-      let aiResponseText = "Based on UX best practices, you should adopt a Bento Grid structure for your dashboard analytics, combined with a dark mode base theme to reduce user eye fatigue.";
-      if (inputVal.toLowerCase().includes('accessibility')) {
-        aiResponseText = "For accessibility compliance, always maintain a contrast ratio above 4.5:1 for standard text (WCAG AA) and use semantic HTML header tags (h1-h6) to support screen readers.";
-      } else if (inputVal.toLowerCase().includes('figma')) {
-        aiResponseText = "When structuring Figma files, create separate pages for wireframes, component systems, and design tokens to avoid performance bottlenecks and page rendering lag.";
-      }
-      setMessages(prev => [...prev, { sender: 'ai', text: aiResponseText }]);
+    replyTimerRef.current = setTimeout(() => {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: nextMsgIdRef.current++,
+          sender: 'ai',
+          time: 'Simulated',
+          text: getMockAssistantReply(trimmed)
+        }
+      ]);
       setIsTyping(false);
-    }, 1200);
+    }, 550);
+  };
+
+  const handleClearChat = () => {
+    if (replyTimerRef.current) {
+      clearTimeout(replyTimerRef.current);
+    }
+    setIsTyping(false);
+    setMessages([]);
+  };
+
+  const renderTreeNode = (node, depth = 0) => {
+    const hasChildren = Array.isArray(node.children) && node.children.length > 0;
+    const isExpanded = Boolean(expandedNodes[node.id]);
+    const isSelected = selectedNodeId === node.id;
+
+    return (
+      <div key={node.id} className="flex flex-col">
+        <div
+          className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 transition-colors ${
+            isSelected
+              ? 'bg-[#c5a880]/20 text-(--text-primary)'
+              : 'hover:bg-(--surface-muted) text-(--text-secondary)'
+          }`}
+        >
+          <div className="flex items-center gap-1.5 min-w-0">
+            {hasChildren ? (
+              <button
+                type="button"
+                onClick={() => toggleNode(node.id)}
+                aria-expanded={isExpanded}
+                aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${node.label}`}
+                className="p-1 rounded border cursor-pointer shrink-0"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                {isExpanded ? (
+                  <Minus className="w-3 h-3 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                ) : (
+                  <Plus className="w-3 h-3 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                )}
+              </button>
+            ) : (
+              <span className="w-5 flex justify-center shrink-0">
+                <FileText className="w-3.5 h-3.5 text-(--text-muted)" aria-hidden="true" />
+              </span>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setSelectedNodeId(node.id)}
+              className="flex items-center gap-2 text-left min-w-0 cursor-pointer"
+            >
+              {hasChildren && (
+                <FolderOpen
+                  className="w-3.5 h-3.5 text-[#a17a4a] dark:text-[#dfc399] shrink-0"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="font-mono text-xs font-semibold truncate">{node.label}</span>
+              <span className="text-[11px] text-(--text-muted) hidden sm:inline truncate">
+                ({node.subtitle})
+              </span>
+            </button>
+          </div>
+
+          {hasChildren && (
+            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-(--surface-primary) text-(--text-muted) shrink-0">
+              {node.children.length}
+            </span>
+          )}
+        </div>
+
+        {hasChildren && isExpanded && (
+          <div
+            className="ml-4 pl-3 border-l flex flex-col gap-1 mt-1"
+            style={{ borderColor: 'var(--border-color)' }}
+          >
+            {node.children.map((child) => renderTreeNode(child, depth + 1))}
+          </div>
+        )}
+      </div>
+    );
   };
 
   return (
     <div className="flex flex-col gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
-      {/* Selector tab header */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between border-b pb-5"
-        style={{ borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)' }}>
+      {/* Selected UX Paradigm Context Banner (when launched from Dashboard) */}
+      {selectedUXContext && (
+        <div className="studio-panel px-4 py-3 flex items-center justify-between gap-3 text-xs">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-teal-600/10 text-teal-700 dark:text-teal-300 border border-teal-600/20">
+              Selected Paradigm
+            </span>
+            <strong className="text-(--text-primary)">{selectedUXContext.name}</strong>
+            <span className="text-(--text-secondary)">&mdash; {selectedUXContext.goal}</span>
+          </div>
+          {onClearContext && (
+            <button
+              type="button"
+              onClick={onClearContext}
+              aria-label="Dismiss paradigm banner"
+              className="p-1 rounded-lg text-(--text-muted) hover:text-(--text-primary) cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Header & Simulator Switcher */}
+      <div
+        className="flex flex-col md:flex-row gap-4 md:items-center justify-between border-b pb-5"
+        style={{ borderColor: 'var(--border-color)' }}
+      >
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>UX Paradigm Simulators</h1>
-          <p className="text-xs mt-1" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>Experience functional usability and accessibility tests in real-time.</p>
+          <h1 className="text-2xl font-bold text-(--text-primary)">UX Paradigm Simulators</h1>
+          <p className="text-xs md:text-sm mt-1 text-(--text-secondary)">
+            Hands-on labs for information architecture, WCAG color contrast, and conversational UX flows.
+          </p>
         </div>
 
-        <div className="flex p-1.5 rounded-xl border"
+        <div
+          role="tablist"
+          aria-label="UX Simulators"
+          className="flex p-1 rounded-xl border overflow-x-auto scrollbar-none"
           style={{
-            backgroundColor: theme === 'light' ? '#ffffff' : 'rgba(8, 7, 6, 0.8)',
-            borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)'
+            backgroundColor: 'var(--surface-primary)',
+            borderColor: 'var(--border-color)'
           }}
         >
           {[
             { id: 'ia', label: 'Information Architecture', icon: Network },
             { id: 'accessibility', label: 'Accessibility Inspector', icon: Eye },
-            { id: 'chat', label: 'Conversational UX AI', icon: MessageSquare }
-          ].map(item => {
+            { id: 'chat', label: 'Conversational UX', icon: MessageSquare }
+          ].map((item) => {
             const Icon = item.icon;
+            const active = activeSimulator === item.id;
             return (
               <button
                 key={item.id}
+                type="button"
+                role="tab"
+                aria-selected={active}
                 onClick={() => setActiveSimulator(item.id)}
-                className={`flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all cursor-pointer ${
-                  activeSimulator === item.id
-                    ? 'bg-[#c5a880] text-black shadow-md'
-                    : theme === 'light'
-                      ? 'text-gray-600 hover:text-black hover:bg-gray-100'
-                      : 'text-gray-400 hover:text-white hover:bg-[#1a1614]'
+                className={`flex items-center gap-2 px-3.5 py-2 text-xs md:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  active
+                    ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                    : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                <span className="hidden md:inline">{item.label}</span>
+                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{item.label}</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* Simulator viewports */}
-      <div className="glass-container rounded-2xl p-6 md:p-8 min-h-[450px] flex flex-col justify-between">
-        
-        {/* VIEWPORT 1: INFORMATION ARCHITECTURE TREE */}
+      {/* Active Simulator Panel */}
+      <div className="studio-panel p-5 md:p-8 min-h-[460px]">
+        {/* SIMULATOR 1: INFORMATION ARCHITECTURE */}
         {activeSimulator === 'ia' && (
-          <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>
-              <Network className="w-5 h-5 text-[#dfc399]" /> Web Taxonomy Navigation Tree
-            </h2>
-            <p className="text-xs max-w-xl leading-relaxed mb-4" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>
-              Explore how hierarchical folders align web routes. Expanding folders allows developers and search bots to map content paths without index leaks.
-            </p>
-
-            <div className="p-6 rounded-xl font-mono text-xs"
-              style={{
-                backgroundColor: theme === 'light' ? '#ffffff' : 'rgba(8, 7, 6, 0.5)',
-                borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.6)',
-                color: theme === 'light' ? '#3a322d' : '#d6cfc7'
-              }}
-            >
-              {/* Root Node */}
-              <div className="flex items-center gap-2 cursor-pointer py-1" onClick={() => toggleNode('root')}>
-                {expandedNodes.root ? <Minus className="w-3.5 h-3.5 text-gray-500" /> : <Plus className="w-3.5 h-3.5 text-gray-500" />}
-                <span className="text-[#dfc399] font-bold">/ root (Homepage Index)</span>
+          <div className="flex flex-col gap-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
+                  <Network className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                  Web Taxonomy Navigation Tree
+                </h2>
+                <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
+                  Expand or collapse hierarchy nodes and click any route to inspect its role and parent-child structure.
+                </p>
               </div>
 
-              {expandedNodes.root && (
-                <div className="pl-6 border-l flex flex-col gap-1.5 mt-1"
-                  style={{ borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
-                  
-                  {/* Dashboard Category */}
-                  <div className="flex items-center gap-2 cursor-pointer py-1" onClick={() => toggleNode('dashboard')}>
-                    {expandedNodes.dashboard ? <Minus className="w-3.5 h-3.5 text-gray-500" /> : <Plus className="w-3.5 h-3.5 text-gray-500" />}
-                    <span className="text-[#c5a880] font-bold">/dashboard (User Portal Panel)</span>
-                  </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setAllNodes(true)}
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg border cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  Expand All
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAllNodes(false)}
+                  className="px-3 py-1.5 text-xs font-medium rounded-lg border cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  Collapse All
+                </button>
+              </div>
+            </div>
 
-                  {expandedNodes.dashboard && (
-                    <div className="pl-6 border-l flex flex-col gap-1.5 mt-1"
-                      style={{ borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
-                      <div className="py-0.5" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>&bull; analytics_overview.html (SaaS Chart Stats)</div>
-                      
-                      {/* Sub-node Analytics */}
-                      <div className="flex items-center gap-2 cursor-pointer py-0.5" onClick={() => toggleNode('analytics')}>
-                        {expandedNodes.analytics ? <Minus className="w-3.5 h-3.5 text-gray-500" /> : <Plus className="w-3.5 h-3.5 text-gray-500" />}
-                        <span className="text-[#c5a880]/80 font-bold">/charts</span>
-                      </div>
-                      
-                      {expandedNodes.analytics && (
-                        <div className="pl-6 border-l text-gray-500 flex flex-col gap-1"
-                          style={{ borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)' }}>
-                          <div>&bull; live_database_latency.json</div>
-                          <div>&bull; cohort_retention_table.csv</div>
-                        </div>
-                      )}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+              <div
+                className="lg:col-span-2 p-4 rounded-2xl border"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                {renderTreeNode(IA_TREE)}
+              </div>
 
-                      <div className="py-0.5" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>&bull; component_sandbox.html (Style Sandbox UI)</div>
-                    </div>
-                  )}
-
-                  {/* Settings Category */}
-                  <div className="flex items-center gap-2 cursor-pointer py-1" onClick={() => toggleNode('settings')}>
-                    {expandedNodes.settings ? <Minus className="w-3.5 h-3.5 text-gray-500" /> : <Plus className="w-3.5 h-3.5 text-gray-500" />}
-                    <span className="text-[#c5a880] font-bold">/settings (Account Preferences)</span>
-                  </div>
-
-                  {expandedNodes.settings && (
-                    <div className="pl-6 border-l flex flex-col gap-1 mt-1"
-                      style={{
-                        borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                        color: theme === 'light' ? '#706259' : '#9c9087'
-                      }}
-                    >
-                      <div>&bull; profile_avatar_upload.php</div>
-                      <div>&bull; security_credentials.aspx</div>
-                    </div>
-                  )}
-
-                  <div className="py-1" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>&bull; about_credits.html (Chandigarh University details)</div>
+              <aside
+                aria-label="Selected Route Details"
+                className="p-4 rounded-2xl border flex flex-col gap-3"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                <span className="text-[10px] uppercase font-bold tracking-wider text-[#a17a4a] dark:text-[#dfc399]">
+                  Node Inspector
+                </span>
+                <div className="text-[11px] font-mono text-(--text-muted) break-words">
+                  {selectedNodeInfo.path.join(' > ')}
                 </div>
-              )}
+                <div>
+                  <div className="font-mono text-sm font-bold text-(--text-primary)">
+                    {selectedNode.label}
+                  </div>
+                  <div className="text-xs text-(--text-muted)">{selectedNode.subtitle}</div>
+                </div>
+                <p className="text-xs leading-relaxed text-(--text-secondary)">
+                  {selectedNode.purpose}
+                </p>
+                <div
+                  className="pt-3 border-t flex items-center justify-between text-xs"
+                  style={{ borderColor: 'var(--border-color)' }}
+                >
+                  <span className="text-(--text-muted)">Node Type</span>
+                  <span className="font-mono font-semibold text-(--text-primary)">
+                    {selectedNode.kind === 'folder' ? 'Directory Branch' : 'Leaf Endpoint'}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-(--text-muted)">Direct Children</span>
+                  <span className="font-mono font-semibold text-(--text-primary)">
+                    {selectedNode.children ? selectedNode.children.length : 0}
+                  </span>
+                </div>
+              </aside>
             </div>
           </div>
         )}
 
-        {/* VIEWPORT 2: ACCESSIBILITY INSPECTOR */}
+        {/* SIMULATOR 2: ACCESSIBILITY INSPECTOR */}
         {activeSimulator === 'accessibility' && (
           <div className="flex flex-col gap-5">
-            <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>
-              <Eye className="w-5 h-5 text-[#dfc399]" /> Color Contrast Contrast Testing Module
-            </h2>
-            <p className="text-xs max-w-xl leading-relaxed" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>
-              Adjust background and text colors to test WCAG AAA conformance compliance. Contrast values must exceed 4.5:1 for standard fonts, and 7:1 for AAA layouts.
-            </p>
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
+                  <Eye className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                  WCAG Color Contrast &amp; Screen Reader Inspector
+                </h2>
+                <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
+                  Test foreground and background color combinations against WCAG 2.1 thresholds (AA 4.5:1 normal, AA 3.0:1 large, AAA 7.0:1 normal).
+                </p>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start mt-2">
-              {/* Output Preview */}
-              <div className="flex flex-col gap-3">
-                <div 
-                  className="h-40 rounded-xl flex items-center justify-center p-6 border transition-all"
-                  style={{
-                    backgroundColor: bgColor,
-                    borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)'
-                  }}
-                >
-                  <span className="text-base font-bold text-center" style={{ color: textColor }}>
-                    Dynamic Sample UI Text (21BCS11812)
-                  </span>
-                </div>
-                
-                {speakOutput && (
-                  <div className="p-3 border rounded-lg text-xs font-mono leading-relaxed flex items-center gap-2 animate-pulse"
+              <div className="flex flex-wrap gap-1.5">
+                {CONTRAST_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setCustomColors({ bg: preset.bg, fg: preset.fg })}
+                    className="px-2.5 py-1 text-[11px] font-medium rounded-lg border cursor-pointer text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)"
                     style={{
-                      backgroundColor: theme === 'light' ? '#ffffff' : '#2a221b',
-                      borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.2)' : '#483726',
-                      color: theme === 'light' ? '#a17a4a' : '#dfc399'
+                      backgroundColor: 'var(--surface-primary)',
+                      borderColor: 'var(--border-color)'
                     }}
                   >
-                    <Volume2 className="w-4 h-4 shrink-0" />
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              {/* Preview Column */}
+              <div className="flex flex-col gap-3">
+                <div
+                  className="min-h-[180px] rounded-2xl flex flex-col items-center justify-center gap-2 p-6 border transition-colors"
+                  style={{
+                    backgroundColor: bgValid ? normalizedBgPicker : 'var(--surface-muted)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <span
+                    className="text-lg font-bold text-center"
+                    style={{ color: fgValid ? normalizedFgPicker : 'var(--text-primary)' }}
+                  >
+                    Large Bold Heading Sample (18px+)
+                  </span>
+                  <span
+                    className="text-sm text-center max-w-sm"
+                    style={{ color: fgValid ? normalizedFgPicker : 'var(--text-primary)' }}
+                  >
+                    Standard body copy readability check for UI/UX Studio Labs (21BCS11812).
+                  </span>
+                </div>
+
+                {/* Compliance Breakdown Badges */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { label: 'AA Normal', req: '4.5:1', pass: compliance.aaNormal },
+                    { label: 'AA Large', req: '3.0:1', pass: compliance.aaLarge },
+                    { label: 'AAA Normal', req: '7.0:1', pass: compliance.aaaNormal },
+                    { label: 'AAA Large', req: '4.5:1', pass: compliance.aaaLarge }
+                  ].map((rule) => (
+                    <div
+                      key={rule.label}
+                      className="p-2.5 rounded-xl border flex flex-col gap-1"
+                      style={{
+                        backgroundColor: 'var(--surface-primary)',
+                        borderColor: 'var(--border-color)'
+                      }}
+                    >
+                      <span className="text-[10px] font-semibold text-(--text-muted)">
+                        {rule.label} ({rule.req})
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 text-xs font-bold ${
+                          rule.pass
+                            ? 'text-emerald-600 dark:text-emerald-400'
+                            : 'text-red-600 dark:text-red-400'
+                        }`}
+                      >
+                        {rule.pass ? (
+                          <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                        ) : (
+                          <AlertCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                        )}
+                        {rule.pass ? 'PASS' : 'FAIL'}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {speakOutput && (
+                  <div
+                    role="status"
+                    aria-live="polite"
+                    className="p-3 border rounded-xl text-xs font-mono leading-relaxed flex items-start gap-2"
+                    style={{
+                      backgroundColor: 'var(--surface-primary)',
+                      borderColor: 'var(--border-strong)',
+                      color: 'var(--text-primary)'
+                    }}
+                  >
+                    <Volume2 className="w-4 h-4 shrink-0 mt-0.5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
                     <span>{speakOutput}</span>
                   </div>
                 )}
+
+                <p className="text-[11px] text-(--text-muted)">
+                  Note: Educational contrast and speech preview only &mdash; always verify production apps with real screen readers, keyboard navigation, and full WCAG audit tools.
+                </p>
               </div>
 
-              {/* Controls */}
-              <div className="flex flex-col gap-4 p-5 rounded-xl border"
+              {/* Controls Column */}
+              <div
+                className="flex flex-col gap-4 p-5 rounded-2xl border"
                 style={{
-                  backgroundColor: theme === 'light' ? '#ffffff' : 'rgba(8, 7, 6, 0.4)',
-                  borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)'
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
                 }}
               >
-                <div className="flex items-center justify-between border-b pb-3"
-                  style={{ borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)' }}>
-                  <span className="text-xs font-semibold" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>Contrast Score:</span>
+                <div
+                  className="flex items-center justify-between border-b pb-3"
+                  style={{ borderColor: 'var(--border-color)' }}
+                >
+                  <span className="text-xs font-semibold text-(--text-secondary)">
+                    Calculated Contrast Ratio
+                  </span>
                   <div className="flex items-center gap-2">
-                    <span className="text-base font-bold" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>{contrastRatio} : 1</span>
-                    {contrastRatio >= 4.5 ? (
-                      <span className="flex items-center gap-0.5 text-[10px] text-teal-400 font-bold bg-[#182321] px-2 py-0.5 rounded border border-[#23423e]">
-                        <CheckCircle className="w-3 h-3" /> PASS (AA)
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-0.5 text-[10px] text-red-400 font-bold bg-red-950/40 px-2 py-0.5 rounded border border-red-900/40">
-                        <AlertCircle className="w-3 h-3" /> FAIL
+                    <span className="text-lg font-bold font-mono text-(--text-primary)">
+                      {contrastRatio !== null ? `${contrastRatio} : 1` : 'Invalid Hex'}
+                    </span>
+                    {contrastRatio !== null && (
+                      <span
+                        className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded-full border ${
+                          compliance.aaNormal
+                            ? 'bg-emerald-500/10 text-emerald-700 border-emerald-500/30 dark:text-emerald-300'
+                            : 'bg-red-500/10 text-red-700 border-red-500/30 dark:text-red-300'
+                        }`}
+                      >
+                        {compliance.aaNormal ? 'AA Pass' : 'Below AA'}
                       </span>
                     )}
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-wider" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>Background Color (Hex)</label>
+                {/* Background Picker */}
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="a11y-bg-hex"
+                    className="text-[11px] uppercase font-bold tracking-wider text-(--text-muted)"
+                  >
+                    Background Color (Hex)
+                  </label>
                   <div className="flex gap-2">
-                    <input 
-                      type="color" 
-                      value={bgColor} 
-                      onChange={(e) => setBgColor(e.target.value)} 
-                      className="w-10 h-8 rounded border border-gray-800 bg-transparent cursor-pointer"
+                    <input
+                      type="color"
+                      aria-label="Background color picker"
+                      value={normalizedBgPicker}
+                      onChange={(e) => updateBgColor(e.target.value)}
+                      className="w-11 h-9 rounded-lg border cursor-pointer bg-transparent"
+                      style={{ borderColor: 'var(--border-color)' }}
                     />
-                    <input 
-                      type="text" 
-                      value={bgColor} 
-                      onChange={(e) => setBgColor(e.target.value)} 
-                      className="flex-grow text-xs px-3 border rounded focus:outline-none"
+                    <input
+                      id="a11y-bg-hex"
+                      type="text"
+                      value={bgColor}
+                      onChange={(e) => updateBgColor(e.target.value)}
+                      placeholder="#ffffff"
+                      aria-invalid={!bgValid}
+                      className="flex-1 text-xs font-mono px-3 h-9 border rounded-lg text-(--text-primary)"
                       style={{
-                        backgroundColor: theme === 'light' ? '#fbfaf8' : '#141210',
-                        borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                        color: theme === 'light' ? '#3a322d' : 'white'
+                        backgroundColor: 'var(--surface-elevated)',
+                        borderColor: bgValid ? 'var(--border-color)' : '#ef4444'
                       }}
                     />
                   </div>
+                  {!bgValid && (
+                    <span className="text-[11px] text-red-500">
+                      Enter a valid 3-digit or 6-digit hex color (e.g. #ffffff).
+                    </span>
+                  )}
                 </div>
 
-                <div className="flex flex-col gap-2">
-                  <label className="text-[10px] uppercase font-bold tracking-wider" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>Text Color (Hex)</label>
+                {/* Foreground Picker */}
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="a11y-fg-hex"
+                    className="text-[11px] uppercase font-bold tracking-wider text-(--text-muted)"
+                  >
+                    Foreground Text Color (Hex)
+                  </label>
                   <div className="flex gap-2">
-                    <input 
-                      type="color" 
-                      value={textColor} 
-                      onChange={(e) => setTextColor(e.target.value)} 
-                      className="w-10 h-8 rounded border border-gray-800 bg-transparent cursor-pointer"
+                    <input
+                      type="color"
+                      aria-label="Text color picker"
+                      value={normalizedFgPicker}
+                      onChange={(e) => updateTextColor(e.target.value)}
+                      className="w-11 h-9 rounded-lg border cursor-pointer bg-transparent"
+                      style={{ borderColor: 'var(--border-color)' }}
                     />
-                    <input 
-                      type="text" 
-                      value={textColor} 
-                      onChange={(e) => setTextColor(e.target.value)} 
-                      className="flex-grow text-xs px-3 border rounded focus:outline-none"
+                    <input
+                      id="a11y-fg-hex"
+                      type="text"
+                      value={textColor}
+                      onChange={(e) => updateTextColor(e.target.value)}
+                      placeholder="#3a322d"
+                      aria-invalid={!fgValid}
+                      className="flex-1 text-xs font-mono px-3 h-9 border rounded-lg text-(--text-primary)"
                       style={{
-                        backgroundColor: theme === 'light' ? '#fbfaf8' : '#141210',
-                        borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.08)',
-                        color: theme === 'light' ? '#3a322d' : 'white'
+                        backgroundColor: 'var(--surface-elevated)',
+                        borderColor: fgValid ? 'var(--border-color)' : '#ef4444'
                       }}
                     />
                   </div>
+                  {!fgValid && (
+                    <span className="text-[11px] text-red-500">
+                      Enter a valid 3-digit or 6-digit hex color (e.g. #3a322d).
+                    </span>
+                  )}
                 </div>
 
-                <button 
+                <div className="flex flex-wrap gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={swapColors}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                    style={{
+                      backgroundColor: 'var(--surface-elevated)',
+                      borderColor: 'var(--border-color)'
+                    }}
+                  >
+                    <ArrowLeftRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    Swap Colors
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setCustomColors(null);
+                      setSpeakOutput('');
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border cursor-pointer text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)"
+                    style={{
+                      backgroundColor: 'var(--surface-elevated)',
+                      borderColor: 'var(--border-color)'
+                    }}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                    Reset Defaults
+                  </button>
+                </div>
+
+                <button
+                  type="button"
                   onClick={triggerScreenReader}
-                  className="w-full mt-2 py-2 bg-[#a17a4a] hover:bg-[#b58c5c] text-xs text-black font-semibold rounded flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full py-2.5 bg-[#c5a880] hover:bg-[#b89a70] text-xs text-[#171412] font-semibold rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Volume2 className="w-4 h-4" /> Simulate Screen Reader Speech
+                  <Volume2 className="w-4 h-4" aria-hidden="true" />
+                  Simulate Screen Reader Announcement
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* VIEWPORT 3: CONVERSATIONAL AI CHAT SANDBOX */}
+        {/* SIMULATOR 3: CONVERSATIONAL UX */}
         {activeSimulator === 'chat' && (
           <div className="flex flex-col gap-4">
-            <h2 className="text-lg font-bold flex items-center gap-2" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>
-              <Sparkles className="w-5 h-5 text-[#dfc399]" /> Conversational AI UX Assistant
-            </h2>
-            <p className="text-xs max-w-xl leading-relaxed mb-2" style={{ color: theme === 'light' ? '#706259' : '#9c9087' }}>
-              Simulate modern dark-theme chatbot architectures, testing user interfaces and dialogue states.
-            </p>
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-lg font-bold flex items-center gap-2 text-(--text-primary)">
+                  <Sparkles className="w-5 h-5 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                  Conversational UX Pattern Simulator
+                </h2>
+                <p className="text-xs leading-relaxed text-(--text-secondary) mt-1 max-w-2xl">
+                  Explore conversational turn-taking, prompt chips, typing indicators, and empty-state recovery.
+                </p>
+              </div>
 
-            <div className="rounded-xl overflow-hidden flex flex-col h-[320px] border"
+              <div className="flex items-center gap-2">
+                <span className="text-[11px] font-medium px-2.5 py-1 rounded-full border bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300">
+                  Simulated Local Responses (No Live LLM)
+                </span>
+                <button
+                  type="button"
+                  onClick={handleClearChat}
+                  disabled={messages.length === 0 && !isTyping}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-medium cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-(--text-secondary) hover:text-(--text-primary)"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                >
+                  <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="rounded-2xl overflow-hidden flex flex-col h-[360px] border"
               style={{
-                backgroundColor: theme === 'light' ? '#ffffff' : 'rgba(8, 7, 6, 0.6)',
-                borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)'
+                backgroundColor: 'var(--surface-primary)',
+                borderColor: 'var(--border-color)'
               }}
             >
-              {/* Message History */}
-              <div className="flex-grow p-4 overflow-y-auto flex flex-col gap-3">
-                {messages.map((msg, i) => (
-                  <div 
-                    key={i} 
-                    className="flex flex-col max-w-[80%] p-3 rounded-xl text-xs leading-relaxed border"
-                    style={{
-                      alignSelf: msg.sender === 'ai' ? 'flex-start' : 'flex-end',
-                      backgroundColor: msg.sender === 'ai' 
-                        ? (theme === 'light' ? '#fcfbf9' : '#1c1816') 
-                        : '#a17a4a',
-                      color: msg.sender === 'ai'
-                        ? (theme === 'light' ? '#3a322d' : '#d6cfc7')
-                        : '#000000',
-                      borderColor: msg.sender === 'ai'
-                        ? (theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : '#302925')
-                        : '#a17a4a',
-                      fontWeight: msg.sender === 'user' ? '500' : 'normal'
-                    }}
-                  >
-                    <span className="font-bold text-[9px] uppercase tracking-wider mb-1"
-                      style={{
-                        color: msg.sender === 'ai'
-                          ? (theme === 'light' ? '#706259' : '#9c9087')
-                          : '#451a03'
-                      }}
-                    >
-                      {msg.sender === 'ai' ? 'AI Assistant' : 'User (Aman)'}
-                    </span>
-                    <span>{msg.text}</span>
+              {/* Message Feed */}
+              <div
+                ref={chatScrollRef}
+                aria-live="polite"
+                className="flex-1 p-4 overflow-y-auto flex flex-col gap-3"
+              >
+                {messages.length === 0 && !isTyping ? (
+                  <div className="m-auto text-center max-w-sm flex flex-col items-center gap-3 py-6">
+                    <MessageSquare className="w-8 h-8 text-(--text-muted)" aria-hidden="true" />
+                    <div className="text-sm font-semibold text-(--text-primary)">
+                      Conversation cleared
+                    </div>
+                    <p className="text-xs text-(--text-muted)">
+                      Start a simulated UX dialogue using a quick prompt below or type your own question.
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-1.5">
+                      {QUICK_PROMPTS.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => sendMessageText(prompt)}
+                          className="text-[11px] px-3 py-1 rounded-full border cursor-pointer text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)"
+                          style={{
+                            backgroundColor: 'var(--surface-elevated)',
+                            borderColor: 'var(--border-color)'
+                          }}
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                ))}
+                ) : (
+                  messages.map((msg) => {
+                    const isAi = msg.sender === 'ai';
+                    return (
+                      <motion.div
+                        key={msg.id}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.16, ease: 'easeOut' }}
+                        className={`flex flex-col max-w-[85%] sm:max-w-[75%] p-3.5 rounded-2xl text-xs leading-relaxed border ${
+                          isAi ? 'self-start' : 'self-end'
+                        }`}
+                        style={{
+                          backgroundColor: isAi ? 'var(--surface-elevated)' : '#c5a880',
+                          color: isAi ? 'var(--text-primary)' : '#171412',
+                          borderColor: isAi ? 'var(--border-color)' : '#a17a4a'
+                        }}
+                      >
+                        <div className="flex items-center justify-between gap-4 mb-1">
+                          <span
+                            className="font-bold text-[10px] uppercase tracking-wider"
+                            style={{
+                              color: isAi ? 'var(--text-muted)' : '#3d2a16'
+                            }}
+                          >
+                            {isAi ? 'Simulated Assistant' : 'Aman (User)'}
+                          </span>
+                          <span
+                            className="text-[10px]"
+                            style={{ color: isAi ? 'var(--text-muted)' : '#4d371e' }}
+                          >
+                            {msg.time}
+                          </span>
+                        </div>
+                        <span>{msg.text}</span>
+                      </motion.div>
+                    );
+                  })
+                )}
+
                 {isTyping && (
-                  <div className="text-[10px] p-2.5 rounded-xl self-start flex items-center gap-1.5 border"
+                  <div
+                    className="text-xs px-3 py-2 rounded-xl self-start flex items-center gap-2 border text-(--text-muted)"
                     style={{
-                      backgroundColor: theme === 'light' ? '#fcfbf9' : '#1c1816',
-                      borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : '#302925',
-                      color: theme === 'light' ? '#706259' : '#9c9087'
+                      backgroundColor: 'var(--surface-elevated)',
+                      borderColor: 'var(--border-color)'
                     }}
                   >
-                    <span className="animate-bounce">.</span>
-                    <span className="animate-bounce" style={{ animationDelay: '0.2s' }}>.</span>
-                    <span className="animate-bounce" style={{ animationDelay: '0.4s' }}>.</span>
-                    <span>Assistant typing...</span>
+                    <span className="inline-block w-2 h-2 rounded-full bg-[#c5a880] animate-pulse" />
+                    <span>Preparing simulated response...</span>
                   </div>
                 )}
               </div>
 
-              {/* Suggestions */}
-              <div className="flex gap-2 px-4 py-2 border-t overflow-x-auto scrollbar-none"
+              {/* Quick Prompts Bar */}
+              <div
+                className="flex gap-2 px-4 py-2 border-t overflow-x-auto scrollbar-none"
                 style={{
-                  borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)',
-                  backgroundColor: theme === 'light' ? '#fbfaf8' : 'rgba(8, 7, 6, 0.4)'
+                  borderColor: 'var(--border-color)',
+                  backgroundColor: 'var(--surface-elevated)'
                 }}
               >
-                {[
-                  'What is WCAG accessibility?',
-                  'How to organize Figma layers?',
-                  'UX designs suggestions'
-                ].map((sug, idx) => (
+                {QUICK_PROMPTS.map((prompt) => (
                   <button
-                    key={idx}
-                    onClick={() => setInputVal(sug)}
-                    className="text-[10px] px-3 py-1 rounded-full whitespace-nowrap cursor-pointer transition-colors border"
+                    key={prompt}
+                    type="button"
+                    onClick={() => sendMessageText(prompt)}
+                    disabled={isTyping}
+                    className="text-[11px] px-3 py-1 rounded-full whitespace-nowrap cursor-pointer transition-colors border text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted) disabled:opacity-50"
                     style={{
-                      backgroundColor: theme === 'light' ? '#ffffff' : '#141210',
-                      borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.15)' : 'rgba(255, 255, 255, 0.05)',
-                      color: theme === 'light' ? '#706259' : '#9c9087'
+                      backgroundColor: 'var(--surface-primary)',
+                      borderColor: 'var(--border-color)'
                     }}
                   >
-                    {sug}
+                    {prompt}
                   </button>
                 ))}
               </div>
 
-              {/* Chat Input */}
-              <div className="flex border-t p-2"
+              {/* Message Composer */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  sendMessageText(inputVal);
+                }}
+                className="flex items-center gap-2 border-t p-2.5"
                 style={{
-                  borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)',
-                  backgroundColor: theme === 'light' ? '#ffffff' : '#080706'
+                  borderColor: 'var(--border-color)',
+                  backgroundColor: 'var(--surface-primary)'
                 }}
               >
                 <input
                   type="text"
-                  placeholder="Ask about UI/UX principles..."
+                  aria-label="Message for simulated UX assistant"
+                  placeholder="Ask about WCAG contrast, Figma layers, or Bento grids..."
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleSendMessage()}
-                  className="flex-grow bg-transparent text-xs px-3 focus:outline-none"
-                  style={{
-                    color: theme === 'light' ? '#3a322d' : 'white',
-                  }}
+                  className="flex-1 bg-transparent text-xs px-3 py-1.5 text-(--text-primary) placeholder:text-(--text-muted) focus:outline-none"
                 />
                 <button
-                  onClick={handleSendMessage}
-                  className="p-2 bg-[#a17a4a] hover:bg-[#b58c5c] text-black rounded-lg cursor-pointer transition-colors"
+                  type="submit"
+                  disabled={!inputVal.trim() || isTyping}
+                  aria-label="Send message"
+                  className="px-3 py-2 bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] rounded-xl cursor-pointer transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 text-xs font-semibold"
                 >
-                  <Send className="w-3.5 h-3.5" />
+                  <Send className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Send</span>
                 </button>
-              </div>
+              </form>
             </div>
           </div>
         )}

@@ -1,172 +1,371 @@
-import React, { useState } from 'react';
-import { Search, Sparkles, Layout, Compass, ExternalLink } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import {
+  Search,
+  Sparkles,
+  Compass,
+  ArrowUpRight,
+  X,
+  Laptop,
+  Sliders,
+  Layers
+} from 'lucide-react';
+import { UI_STYLES, UX_TYPES } from '../data/designSystems';
 
-const UI_STYLES = [
-  { id: 'flat', name: 'Flat Design', type: 'ui', desc: 'Minimalist look using simple colors and no heavy shadows.', features: ['Zero depth/gradients', 'Solid accent colors', 'Clean typography'], examples: 'Early Google Material, modern flat webs.' },
-  { id: 'skeuo', name: 'Skeuomorphism', type: 'ui', desc: 'Imitates real-world textures, realistic buttons, and detailed bevels.', features: ['Leather/wood textures', 'Raised glossy buttons', 'Realistic drop shadows'], examples: 'Early iOS app designs.' },
-  { id: 'neu', name: 'Neumorphism', type: 'ui', desc: 'Soft UI using inset and outset double-shadows to look like extrusions.', features: ['Double soft shadows', 'Raised/sunken elements', 'Monochromatic tones'], examples: 'Smart home apps, calculators.' },
-  { id: 'glass', name: 'Glassmorphism', type: 'ui', desc: 'Frosted glass look with transparency, borders, and background blurs.', features: ['Backdrop-filter blur', 'Multi-layer transparency', 'Thin light borders'], examples: 'SaaS dashboards, tech startups.', trend: true },
-  { id: 'clay', name: 'Claymorphism', type: 'ui', desc: 'Playful soft 3D look with highly rounded corners and inner shadows.', features: ['Highly rounded corners', 'Light inner shadow glow', 'Vibrant pastel colors'], examples: 'Creative apps, landing pages.' },
-  { id: 'material', name: 'Material Design', type: 'ui', desc: 'Google design system focusing on paper sheet layering and motion.', features: ['Consistent guidelines', 'Grid-based system', 'Ripple tap animations'], examples: 'Android applications.' },
-  { id: 'bento', name: 'Bento UI', type: 'ui', desc: 'Grid-based card layouts grouping information into clean modules.', features: ['Modular card grids', 'Varying card sizes', 'AI dashboard blocks'], examples: 'Apple landing pages, AI tools.', trend: true },
-  { id: 'liq-glass', name: 'Liquid Glass UI', type: 'ui', desc: 'Futuristic glass effect with light refraction, glow, and animations.', features: ['Light refraction shaders', 'Bending backgrounds', 'VisionOS glass look'], examples: 'Futuristic spatial dashboards.', trend: true },
-  { id: 'brutalist', name: 'Brutalist UI', type: 'ui', desc: 'Raw, unpolished layouts with thick borders, bold headers, and high contrast.', features: ['Thick solid borders (4px)', 'Asymmetrical grid offsets', 'Neon colors (#FFFF00)'], examples: 'Portfolio websites, agency blogs.' },
-  { id: 'minimalist', name: 'Minimalist UI', type: 'ui', desc: 'Focus on content and negative space, eliminating unnecessary layout decorations.', features: ['Generous white space', 'Strict typographic hierarchy', 'Limited color palette'], examples: 'Business portfolios, luxury brands.' },
-  { id: '3d-ui', name: '3D UI', type: 'ui', desc: 'Incorporating interactive 3D elements and realistic lighting.', features: ['WebGL canvas layers', 'Parallax tilt elements', 'Floating depth grids'], examples: 'Product catalog showcases.' },
-  { id: 'cyberpunk', name: 'Cyberpunk / HUD UI', type: 'ui', desc: 'Sci-fi console aesthetic with neon lines, scanning patterns, and dark overlays.', features: ['Neon glows & outlines', 'Faux coordinate charts', 'Terminal prompt widgets'], examples: 'Gaming overlays, dashboard logs.' },
-  { id: 'dark-mode', name: 'Dark Mode UI', type: 'ui', desc: 'Dark background rendering optimized for eye strain and screen power savings.', features: ['Charcoal/navy base tones', 'High-contrast text labels', 'Luminous green/purple cues'], examples: 'Spotify, Discord, GitHub.', trend: true },
-  { id: 'ai-saas', name: 'AI SaaS UI', type: 'ui', desc: '2026 flagship style combining Bento cards, glass nodes, and AI prompts.', features: ['Floating prompt bars', 'Glass charts, dark backdrops', 'Interactive prompt blocks'], examples: 'OpenAI, Notion AI, Perplexity.', trend: true }
-];
+export { UI_STYLES, UX_TYPES };
 
-const UX_TYPES = [
-  { id: 'ia', name: 'Information Architecture (IA)', type: 'ux', desc: 'Organizing and structuring website content so information is easy to find.', features: ['Deep nested menu schemas', 'Clean structural index', 'Dynamic search taxonomy'], goal: 'Make database content discoverable.' },
-  { id: 'ixd', name: 'Interaction Design (IxD)', type: 'ux', desc: 'Designing the behavioral flow of interactive elements on the screen.', features: ['Hover animations', 'Swipe gestures', 'Drag & drop layouts'], goal: 'Make interaction models intuitive.' },
-  { id: 'research', name: 'User Research UX', desc: 'Gathering feedback and observing user trends before layout design.', features: ['Participant interviews', 'Usability questionnaires', 'Heatmap click tracking'], goal: 'Identify user pain points.' },
-  { id: 'visual-ux', name: 'Visual Experience UX', desc: 'Using layout styles and branding to build emotional user connections.', features: ['Emotional color schemes', 'Consistent typography sizing', 'Brand styling guidelines'], goal: 'Evoke confidence and trust.' },
-  { id: 'usability', name: 'Usability UX', desc: 'Testing interface flow to ensure users can complete tasks efficiently.', features: ['Friction-less forms', 'Shorter checkout paths', 'Clear navigation steps'], goal: 'Minimize task dropout rates.' },
-  { id: 'access', name: 'Accessibility UX', desc: 'Ensuring digital products work for everyone, including users with disabilities.', features: ['Screen reader labels', 'AAA contrast ratios', 'Full keyboard navigation'], goal: 'Ensure digital inclusion.', trend: true },
-  { id: 'mobile-ux', name: 'Mobile UX', desc: 'Designing interface layouts optimized specifically for mobile screens and thumbs.', features: ['Thumb-zone button placement', 'Bottom tab bar shortcuts', 'Fast lightweight images'], goal: 'Fast, on-the-go interactions.' },
-  { id: 'web-ux', name: 'Web UX', desc: 'Structuring desktop browser interfaces to maximize search discoverability and conversion.', features: ['F-pattern visual headers', 'High-impact CTA blocks', 'Grid-based layouts'], goal: 'Drive page conversions.' },
-  { id: 'product-ux', name: 'Product UX', desc: 'Managing the end-to-end user experience of digital application products.', features: ['Journey map logs', 'Continuous A/B design tests', 'Feature adoption logs'], goal: 'Increase user retention.' },
-  { id: 'service-ux', name: 'Service UX', desc: 'Designing experience flows across physical service and app touchpoints.', features: ['Food delivery order logs', 'GPS driver tracking maps', 'Help desks integration'], goal: 'Streamline customer journeys.' },
-  { id: 'cx', name: 'Conversational UX (CX)', desc: 'Designing natural speech and chatbot user flows.', features: ['Autocomplete prompt suggestions', 'Chat message bubbles', 'Audio speech buttons'], goal: 'Simulate natural discussions.', trend: true },
-  { id: 'game-ux', name: 'Gaming UX', desc: 'Designing layout widgets and systems specifically for gamer feedback loops.', features: ['Interactive HUD meters', 'Onboarding tutorial steps', 'Reward animation displays'], goal: 'Increase player engagement.' },
-  { id: 'ecom-ux', name: 'E-Commerce UX', desc: 'Optimizing product discovery and buying loops to increase checkout rates.', features: ['Product search filters', 'Express checkout forms', 'Rating stars sections'], goal: 'Reduce abandoned shopping carts.' },
-  { id: 'saas-ux', name: 'SaaS UX', desc: 'Optimizing work boards, dashboards, and data visualization tools for speed.', features: ['Drag-and-drop kanban boards', 'Dynamic charts & tables', 'Collapsible nav drawers'], goal: 'Maximize work efficiency.' },
-  { id: 'ai-ux', name: 'AI UX', desc: 'Designing interfaces optimized for human-to-AI collaboration.', features: ['Prompt templates shortcuts', 'Iterative prompt outputs', 'Inline AI text adjustments'], goal: 'Smooth AI assist workflows.', trend: true }
-];
-
-export default function Dashboard({ onSelectCard, theme }) {
+export default function Dashboard({ onSelectCard, onQuickNavigate }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('all');
 
-  const filteredItems = [
-    ...UI_STYLES.map(x => ({ ...x, category: 'ui' })),
-    ...UX_TYPES.map(x => ({ ...x, category: 'ux' }))
-  ].filter(item => {
-    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          item.desc.toLowerCase().includes(searchQuery.toLowerCase());
-    const matchesTab = activeTab === 'all' || 
-                       (activeTab === 'ui' && item.category === 'ui') || 
-                       (activeTab === 'ux' && item.category === 'ux') ||
-                       (activeTab === 'trend' && item.trend);
-    return matchesSearch && matchesTab;
-  });
+  const allItems = useMemo(
+    () => [
+      ...UI_STYLES.map((item) => ({ ...item, category: 'ui' })),
+      ...UX_TYPES.map((item) => ({ ...item, category: 'ux' }))
+    ],
+    []
+  );
+
+  const tabCounts = useMemo(
+    () => ({
+      all: allItems.length,
+      ui: UI_STYLES.length,
+      ux: UX_TYPES.length,
+      trend: allItems.filter((item) => item.trend).length
+    }),
+    [allItems]
+  );
+
+  const filteredItems = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    return allItems.filter((item) => {
+      const matchesTab =
+        activeTab === 'all' ||
+        (activeTab === 'ui' && item.category === 'ui') ||
+        (activeTab === 'ux' && item.category === 'ux') ||
+        (activeTab === 'trend' && item.trend);
+
+      if (!matchesTab) return false;
+      if (!query) return true;
+
+      return (
+        item.name.toLowerCase().includes(query) ||
+        item.desc.toLowerCase().includes(query) ||
+        item.features.some((f) => f.toLowerCase().includes(query)) ||
+        (item.examples && item.examples.toLowerCase().includes(query)) ||
+        (item.goal && item.goal.toLowerCase().includes(query))
+      );
+    });
+  }, [allItems, activeTab, searchQuery]);
+
+  const resetFilters = () => {
+    setSearchQuery('');
+    setActiveTab('all');
+  };
 
   return (
     <div className="flex flex-col gap-6 py-6 max-w-7xl mx-auto px-4 md:px-8">
       {/* Hero Banner */}
-      <div className="relative glass-container p-6 md:p-8 rounded-2xl overflow-hidden flex flex-col gap-3">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-[#a17a4a]/8 rounded-full blur-3xl -mr-20 -mt-20"></div>
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#dfc399]/6 rounded-full blur-3xl -ml-20 -mb-20"></div>
-        
-        <div className="flex items-center gap-2 text-[#a17a4a] font-semibold text-sm uppercase tracking-wider dark:text-[#dfc399]">
-          <Sparkles className="w-4 h-4 animate-pulse" /> 2026 UI/UX Showcase Directory
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight leading-tight" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>
-          Visualizing UI Styles & UX Principles
-        </h1>
-        <p className="text-gray-500 max-w-2xl text-sm md:text-base leading-relaxed dark:text-gray-400">
-          Explore the directory of visual interface aesthetics and functional design paradigms. Click on any card below to launch interactive previews and code builders.
-        </p>
-      </div>
+      <section
+        aria-labelledby="hero-heading"
+        className="studio-panel p-6 md:p-8 relative overflow-hidden"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full blur-3xl opacity-25 bg-linear-to-br from-[#dfc399] to-[#a17a4a]"
+        />
 
-      {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-4 items-center justify-between">
-        {/* Navigation Tabs */}
-        <div className="flex gap-1 bg-gray-950/5 p-1.5 rounded-xl border border-gray-800/10 w-full sm:w-auto overflow-x-auto dark:bg-gray-950/80 dark:border-gray-800/80">
-          {[
-            { id: 'all', label: 'All Styles' },
-            { id: 'ui', label: 'UI Aesthetics' },
-            { id: 'ux', label: 'UX Principles' },
-            { id: 'trend', label: '2026 Trends' }
-          ].map(tab => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              className={`px-4 py-2 text-xs md:text-sm font-medium rounded-lg transition-all whitespace-nowrap cursor-pointer ${
-                activeTab === tab.id
-                  ? 'bg-[#c5a880] text-black shadow-md'
-                  : theme === 'light'
-                    ? 'text-gray-600 hover:text-black hover:bg-gray-200'
-                    : 'text-gray-400 hover:text-white'
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-
-        {/* Search */}
-        <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 dark:text-gray-500" />
-          <input
-            type="text"
-            placeholder="Search UI/UX directory..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 bg-white border border-gray-800/12 rounded-xl text-sm text-black focus:outline-none focus:border-[#c5a880] focus:ring-1 focus:ring-[#c5a880] placeholder-gray-400 transition-all dark:bg-gray-950/80 dark:border-gray-850 dark:text-white dark:placeholder-gray-500"
-          />
-        </div>
-      </div>
-
-      {/* Bento Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {filteredItems.map(item => (
-          <div
-            key={item.id}
-            onClick={() => onSelectCard(item)}
-            className="group relative clay-card p-5 flex flex-col justify-between cursor-pointer overflow-hidden min-h-[170px]"
-          >
-            {/* Background Glow on Hover */}
-            <div className="absolute inset-0 bg-radial from-[#dfc399]/0 via-[#dfc399]/0 to-[#dfc399]/0 group-hover:from-[#dfc399]/4 group-hover:to-[#dfc399]/0 transition-all duration-300"></div>
-            
-            <div className="flex flex-col gap-2 relative z-10">
-              <div className="flex items-center justify-between">
-                <span className={`text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full ${
-                  item.category === 'ui' 
-                    ? 'bg-[#2a221b]/80 text-[#a17a4a] border border-[#a17a4a]/20 dark:bg-[#2a221b] dark:text-[#dfc399] dark:border-[#483726]' 
-                    : 'bg-[#182321]/80 text-teal-600 border border-teal-600/20 dark:bg-[#182321] dark:text-teal-400 dark:border-[#23423e]'
-                }`}>
-                  {item.category === 'ui' ? 'UI Style' : 'UX Paradigm'}
-                </span>
-                
-                {item.trend && (
-                  <span className="flex items-center gap-1 text-[10px] text-amber-600 font-bold bg-amber-950/5 px-2 py-0.5 rounded-full border border-amber-900/10 dark:text-amber-400 dark:bg-amber-950/30 dark:border-amber-900/40">
-                    <Sparkles className="w-3.5 h-3.5" /> Trend
-                  </span>
-                )}
-              </div>
-              
-              <h2 className="text-lg font-bold group-hover:text-[#a17a4a] dark:group-hover:text-[#dfc399] transition-colors mt-2 font-sans" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>
-                {item.name}
-              </h2>
-              <p className="text-gray-500 text-xs leading-relaxed line-clamp-2 dark:text-gray-400">
-                {item.desc}
-              </p>
+        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="flex flex-col gap-3 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#a17a4a] dark:text-[#dfc399]">
+              <Sparkles className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Interactive UI/UX Experimentation Platform</span>
             </div>
-            
-            <div className="flex items-center justify-between mt-4 border-t border-gray-800/10 dark:border-[#1c1816] pt-3 relative z-10">
-              <div className="flex gap-1.5 overflow-hidden">
-                {item.features.slice(0, 2).map((feat, i) => (
-                  <span key={i} className="text-[10px] text-gray-400 bg-gray-100 dark:bg-gray-950/40 px-2 py-0.5 rounded border border-gray-200 dark:border-gray-900 dark:text-gray-500">
-                    {feat}
-                  </span>
-                ))}
-              </div>
-              
-              <span className="text-[10px] text-[#a17a4a] dark:text-[#c5a880] flex items-center gap-1 group-hover:underline font-semibold">
-                Try Sandbox <ExternalLink className="w-3 h-3" />
-              </span>
+
+            <h1
+              id="hero-heading"
+              className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight text-(--text-primary)"
+            >
+              Explore Design Systems, UX Paradigms &amp; Live Tokens
+            </h1>
+
+            <p className="text-sm md:text-base leading-relaxed text-(--text-secondary)">
+              Compare {UI_STYLES.length} visual interface aesthetics and {UX_TYPES.length} functional UX
+              disciplines. Launch any card into the interactive sandbox, inspect accessibility contrast,
+              or export production-ready CSS and Tailwind classes.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => onQuickNavigate?.('ui-playground')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#c5a880] hover:bg-[#b89a70] text-[#171412] transition-colors cursor-pointer shadow-xs"
+              >
+                <Laptop className="w-4 h-4" aria-hidden="true" />
+                Open UI Sandbox
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickNavigate?.('ux-simulators')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                <Compass className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                Run UX Simulators
+              </button>
+              <button
+                type="button"
+                onClick={() => onQuickNavigate?.('code-builder')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-colors cursor-pointer text-(--text-primary) hover:bg-(--surface-muted)"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                <Sliders className="w-4 h-4 text-[#a17a4a] dark:text-[#dfc399]" aria-hidden="true" />
+                Code Builder
+              </button>
             </div>
           </div>
-        ))}
+
+          {/* Compact Platform Stats */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0">
+            {[
+              { label: 'UI Aesthetics', value: UI_STYLES.length, sub: 'Live in Sandbox' },
+              { label: 'UX Paradigms', value: UX_TYPES.length, sub: 'Guided Labs' },
+              { label: 'Simulators', value: '3', sub: 'IA, WCAG, Chat' },
+              { label: 'Code Export', value: 'CSS + TW', sub: 'Real-time Studio' }
+            ].map((stat) => (
+              <div
+                key={stat.label}
+                className="p-3.5 rounded-xl border min-w-[130px]"
+                style={{
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)'
+                }}
+              >
+                <div className="text-lg md:text-xl font-bold text-(--text-primary)">{stat.value}</div>
+                <div className="text-xs font-medium text-(--text-secondary)">{stat.label}</div>
+                <div className="text-[10px] text-(--text-muted) mt-0.5">{stat.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Filter Tabs & Search Bar */}
+      <section aria-label="Directory Filters" className="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+        <div
+          role="tablist"
+          aria-label="Category filter"
+          className="flex gap-1 p-1 rounded-xl border overflow-x-auto scrollbar-none"
+          style={{
+            backgroundColor: 'var(--surface-primary)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
+          {[
+            { id: 'all', label: 'All Systems', count: tabCounts.all },
+            { id: 'ui', label: 'UI Aesthetics', count: tabCounts.ui },
+            { id: 'ux', label: 'UX Principles', count: tabCounts.ux },
+            { id: 'trend', label: '2026 Trends', count: tabCounts.trend }
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                onClick={() => setActiveTab(tab.id)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs md:text-sm font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  isActive
+                    ? 'bg-[#c5a880] text-[#171412] font-semibold shadow-xs'
+                    : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
+                }`}
+              >
+                <span>{tab.label}</span>
+                <span
+                  className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                    isActive
+                      ? 'bg-[#171412]/15 text-[#171412]'
+                      : 'bg-(--surface-muted) text-(--text-muted)'
+                  }`}
+                >
+                  {tab.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search Input */}
+        <div className="relative w-full md:w-80">
+          <Search
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-(--text-muted) pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            aria-label="Search UI styles and UX principles"
+            placeholder="Search styles, features, goals..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape' && searchQuery) {
+                setSearchQuery('');
+              }
+            }}
+            className="w-full pl-10 pr-9 py-2.5 rounded-xl border text-sm text-(--text-primary) placeholder:text-(--text-muted) transition-colors"
+            style={{
+              backgroundColor: 'var(--surface-primary)',
+              borderColor: 'var(--border-color)'
+            }}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search query"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-(--text-muted) hover:text-(--text-primary) cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </section>
+
+      {/* Active Result Summary */}
+      <div className="flex items-center justify-between text-xs text-(--text-muted) px-0.5">
+        <span className="flex items-center gap-1.5">
+          <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+          Showing <strong className="text-(--text-primary)">{filteredItems.length}</strong> of{' '}
+          {allItems.length} items
+        </span>
+        {(searchQuery || activeTab !== 'all') && (
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="text-[#a17a4a] dark:text-[#dfc399] hover:underline font-medium cursor-pointer"
+          >
+            Reset filters
+          </button>
+        )}
       </div>
-      
-      {filteredItems.length === 0 && (
-        <div className="text-center py-12 glass-container rounded-xl">
-          <Compass className="w-8 h-8 text-gray-600 mx-auto mb-2" />
-          <p className="text-gray-400 text-sm">No UI styles or UX principles found matching "{searchQuery}"</p>
+
+      {/* Bento Directory Grid */}
+      {filteredItems.length > 0 ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+          {filteredItems.map((item) => {
+            const isUI = item.category === 'ui';
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onSelectCard(item)}
+                className="group studio-panel studio-panel-interactive p-5 flex flex-col justify-between text-left cursor-pointer min-h-[196px] w-full"
+              >
+                <div className="flex flex-col gap-2.5 w-full">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`text-[10px] uppercase font-bold tracking-wider px-2.5 py-0.5 rounded-full border ${
+                          isUI
+                            ? 'bg-[#a17a4a]/10 text-[#8a6539] border-[#a17a4a]/25 dark:bg-[#2a221b] dark:text-[#dfc399] dark:border-[#483726]'
+                            : 'bg-teal-600/10 text-teal-700 border-teal-600/25 dark:bg-[#142624] dark:text-teal-300 dark:border-teal-800/60'
+                        }`}
+                      >
+                        {isUI ? 'UI Style' : 'UX Paradigm'}
+                      </span>
+
+                      {item.trend && (
+                        <span className="inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full border bg-amber-500/10 text-amber-700 border-amber-500/25 dark:text-amber-300 dark:border-amber-700/40">
+                          <Sparkles className="w-3 h-3" aria-hidden="true" />
+                          2026 Trend
+                        </span>
+                      )}
+                    </div>
+
+                    {/* Visual Swatch for UI styles */}
+                    {isUI && item.swatch && (
+                      <span
+                        aria-hidden="true"
+                        className="w-6 h-6 rounded-lg border flex items-center justify-center shrink-0"
+                        style={{
+                          backgroundColor: item.swatch.bg,
+                          borderColor: item.swatch.border
+                        }}
+                      >
+                        <span
+                          className="w-2.5 h-2.5 rounded-full"
+                          style={{ backgroundColor: item.swatch.accent }}
+                        />
+                      </span>
+                    )}
+                  </div>
+
+                  <h2 className="text-base md:text-lg font-bold text-(--text-primary) group-hover:text-[#a17a4a] dark:group-hover:text-[#dfc399] transition-colors mt-1">
+                    {item.name}
+                  </h2>
+
+                  <p className="text-xs leading-relaxed text-(--text-secondary) line-clamp-2">
+                    {item.desc}
+                  </p>
+
+                  <p className="text-[11px] text-(--text-muted) line-clamp-1">
+                    <span className="font-semibold text-(--text-secondary)">
+                      {isUI ? 'Examples: ' : 'Goal: '}
+                    </span>
+                    {isUI ? item.examples : item.goal}
+                  </p>
+                </div>
+
+                <div
+                  className="flex items-center justify-between gap-2 mt-4 pt-3 border-t w-full"
+                  style={{ borderColor: 'var(--border-color)' }}
+                >
+                  <div className="flex flex-wrap gap-1.5 overflow-hidden">
+                    {item.features.slice(0, 2).map((feat) => (
+                      <span
+                        key={feat}
+                        className="text-[10px] px-2 py-0.5 rounded-md border text-(--text-muted)"
+                        style={{
+                          backgroundColor: 'var(--surface-muted)',
+                          borderColor: 'var(--border-color)'
+                        }}
+                      >
+                        {feat}
+                      </span>
+                    ))}
+                  </div>
+
+                  <span className="text-[11px] font-semibold text-[#a17a4a] dark:text-[#dfc399] inline-flex items-center gap-0.5 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                    {isUI ? 'Open Sandbox' : 'Open Lab'}
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="studio-panel text-center py-14 px-6 flex flex-col items-center gap-3">
+          <Compass className="w-8 h-8 text-(--text-muted)" aria-hidden="true" />
+          <div className="flex flex-col gap-1">
+            <h2 className="text-base font-semibold text-(--text-primary)">No matching systems found</h2>
+            <p className="text-xs text-(--text-muted) max-w-md">
+              No UI aesthetics or UX principles matched &ldquo;{searchQuery}&rdquo; in this category.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#c5a880] text-[#171412] hover:bg-[#b89a70] transition-colors cursor-pointer"
+          >
+            Reset search &amp; filters
+          </button>
         </div>
       )}
     </div>

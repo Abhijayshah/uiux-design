@@ -1,167 +1,343 @@
-import React, { useState } from 'react';
-import { LayoutGrid, Sliders, Settings, Heart, Laptop, Compass, Sparkles, BookOpen, Sun, Moon } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
+import { LayoutGrid, Sliders, Laptop, Compass, Sun, Moon, PanelsTopLeft } from 'lucide-react';
 import Dashboard from './components/Dashboard';
 import UIPlayground from './components/UIPlayground';
 import UXSimulators from './components/UXSimulators';
 import CodeBuilder from './components/CodeBuilder';
+import Gallery from './components/gallery/Gallery';
+
+const NAV_ITEMS = [
+  { id: 'dashboard', label: 'Directory', mobileLabel: 'Directory', icon: LayoutGrid },
+  { id: 'gallery', label: 'UI Gallery', mobileLabel: 'Gallery', icon: PanelsTopLeft },
+  { id: 'ui-playground', label: 'UI Sandbox', mobileLabel: 'Sandbox', icon: Laptop },
+  { id: 'ux-simulators', label: 'UX Simulators', mobileLabel: 'UX Labs', icon: Compass },
+  { id: 'code-builder', label: 'Code Builder', mobileLabel: 'Code', icon: Sliders }
+];
+
+function parseHashRoute(hash) {
+  const normalized = (hash || '').replace(/^#/, '');
+  if (normalized === '/gallery' || normalized === '/gallery/') {
+    return { view: 'gallery', sampleId: null };
+  }
+  if (normalized.startsWith('/gallery/')) {
+    const rawId = normalized.slice('/gallery/'.length).replace(/\/+$/, '');
+    return { view: 'gallery', sampleId: rawId ? decodeURIComponent(rawId) : null };
+  }
+  return { view: 'dashboard', sampleId: null };
+}
 
 export default function App() {
-  const [currentView, setCurrentView] = useState('dashboard');
+  const initialRoute =
+    typeof window !== 'undefined'
+      ? parseHashRoute(window.location.hash)
+      : { view: 'dashboard', sampleId: null };
+
+  const [currentView, setCurrentView] = useState(initialRoute.view);
+  const [gallerySampleId, setGallerySampleId] = useState(initialRoute.sampleId);
   const [selectedUIStyle, setSelectedUIStyle] = useState('glass');
-  const [theme, setTheme] = useState('light'); // Default light mode, toggleable
+  const [selectedUXContext, setSelectedUXContext] = useState(null);
+  const [theme, setTheme] = useState('light');
+
+  useEffect(() => {
+    const syncFromHash = (event) => {
+      if (event?.type === 'popstate' && event.state?.view) {
+        setCurrentView(event.state.view);
+        setGallerySampleId(null);
+        return;
+      }
+      const next = parseHashRoute(window.location.hash);
+      setCurrentView(next.view);
+      setGallerySampleId(next.sampleId);
+    };
+
+    window.addEventListener('hashchange', syncFromHash);
+    window.addEventListener('popstate', syncFromHash);
+    return () => {
+      window.removeEventListener('hashchange', syncFromHash);
+      window.removeEventListener('popstate', syncFromHash);
+    };
+  }, []);
 
   const toggleTheme = () => {
-    setTheme(prev => prev === 'light' ? 'dark' : 'light');
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   };
 
-  // Triggered when clicking a Bento Grid card
-  const handleSelectCard = (item) => {
-    if (item.category === 'ui') {
-      setSelectedUIStyle(item.id);
-      setCurrentView('ui-playground');
-    } else {
-      setCurrentView('ux-simulators');
+  const scrollToTop = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
+  const handleSelectCard = (item) => {
+    if (item.category === 'ui') {
+      setSelectedUIStyle(item.id);
+      handleNavigate('ui-playground');
+      return;
+    }
+
+    setSelectedUXContext({
+      id: item.id,
+      name: item.name,
+      goal: item.goal,
+      simulatorTab: item.simulatorTab || 'ia'
+    });
+    handleNavigate('ux-simulators');
+  };
+
+  const handleNavigate = (viewId) => {
+    if (viewId === 'gallery') {
+      if (window.location.hash !== '#/gallery') {
+        window.location.hash = '#/gallery';
+      } else {
+        setCurrentView('gallery');
+        setGallerySampleId(null);
+      }
+      scrollToTop();
+      return;
+    }
+
+    if (viewId === 'dashboard') {
+      if (window.location.hash && window.location.hash !== '#/') {
+        window.location.hash = '#/';
+      } else {
+        setCurrentView('dashboard');
+        setGallerySampleId(null);
+      }
+      scrollToTop();
+      return;
+    }
+
+    // Non-gallery tool views keep clean #/ hash while preserving Back history from #/gallery
+    if (window.location.hash.startsWith('#/gallery')) {
+      window.history.pushState({ view: viewId }, '', '#/');
+    } else {
+      window.history.pushState({ view: viewId }, '', window.location.hash || '#/');
+    }
+    setCurrentView(viewId);
+    setGallerySampleId(null);
+    scrollToTop();
+  };
+
+  const handleSelectGallerySample = (sampleId) => {
+    window.location.hash = `#/gallery/${encodeURIComponent(sampleId)}`;
+    scrollToTop();
+  };
+
+  const handleBackToGallery = () => {
+    window.location.hash = '#/gallery';
+    scrollToTop();
+  };
+
   return (
-    <div className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-300 ${
-      theme === 'light' ? 'light-theme bg-[#f7f4ee] text-[#3a322d]' : 'dark-theme bg-[#0f0d0c] text-[#d6cfc7]'
-    }`}>
-      
-      {/* Global Navigation Header */}
-      <header className="sticky top-0 z-50 bg-[#0f0d0c]/70 backdrop-blur-md border-b border-[#231f1d] px-4 md:px-8 py-4 light-theme:bg-[#f7f4ee]/70 light-theme:border-[#a17a4a]/10"
+    <MotionConfig reducedMotion="user">
+      <div
+        className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-200 ${
+          theme === 'light' ? 'light-theme' : 'dark-theme'
+        }`}
         style={{
-          backgroundColor: theme === 'light' ? 'rgba(247, 244, 238, 0.75)' : 'rgba(15, 13, 12, 0.75)',
-          borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)'
+          backgroundColor: 'var(--bg-color)',
+          color: 'var(--text-primary)'
         }}
       >
-        <div className="max-w-7xl mx-auto flex items-center justify-between">
-          {/* Logo Branding */}
-          <div className="flex items-center gap-2.5 cursor-pointer" onClick={() => setCurrentView('dashboard')}>
-            <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-[#a17a4a] to-[#dfc399] flex items-center justify-center text-black font-bold text-sm shadow-[0_0_15px_rgba(223,195,153,0.3)]">
-              Ω
-            </div>
-            <div>
-              <span className="font-bold text-sm md:text-base" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>UI/UX Studio Labs</span>
-              <span className="text-[9px] text-[#a17a4a] block uppercase tracking-widest font-bold">Chandigarh University</span>
-            </div>
-          </div>
-
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1.5">
-            {[
-              { id: 'dashboard', label: 'Bento Grid', icon: LayoutGrid },
-              { id: 'ui-playground', label: 'UI Sandbox', icon: Laptop },
-              { id: 'ux-simulators', label: 'UX Simulators', icon: Compass },
-              { id: 'code-builder', label: 'Code Builder', icon: Sliders }
-            ].map(tab => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => setCurrentView(tab.id)}
-                  className={`flex items-center gap-1.5 px-4 py-2 text-xs md:text-sm font-semibold rounded-xl transition-all cursor-pointer ${
-                    currentView === tab.id
-                      ? 'bg-[#c5a880] text-black shadow-md'
-                      : theme === 'light'
-                        ? 'text-gray-600 hover:text-black hover:bg-gray-200'
-                        : 'text-gray-400 hover:text-white hover:bg-[#1a1614]'
-                  }`}
-                >
-                  <Icon className="w-4 h-4" />
-                  {tab.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Controls Menu */}
-          <div className="flex items-center gap-2.5">
-            {/* Theme Toggle Button */}
+        {/* Global Navigation Header */}
+        <header
+          className="sticky top-0 z-50 backdrop-blur-md border-b px-4 md:px-8 py-3.5 transition-colors"
+          style={{
+            backgroundColor: 'var(--header-bg)',
+            borderColor: 'var(--border-color)'
+          }}
+        >
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
+            {/* Logo Branding */}
             <button
-              onClick={toggleTheme}
-              className="p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center"
+              type="button"
+              onClick={() => handleNavigate('dashboard')}
+              className="flex items-center gap-2.5 text-left cursor-pointer rounded-xl pr-2 py-0.5 transition-opacity hover:opacity-90"
+              aria-label="Go to UI/UX Studio Labs Directory"
+            >
+              <div className="w-8 h-8 rounded-lg bg-linear-to-tr from-[#a17a4a] to-[#dfc399] flex items-center justify-center text-[#171412] font-bold text-sm shadow-sm">
+                Ω
+              </div>
+              <div>
+                <span className="font-bold text-sm md:text-base tracking-tight block leading-tight text-(--text-primary)">
+                  UI/UX Studio Labs
+                </span>
+                <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] block uppercase tracking-widest font-semibold">
+                  Chandigarh University
+                </span>
+              </div>
+            </button>
+
+            {/* Desktop Navigation */}
+            <nav aria-label="Primary Navigation" className="hidden md:flex items-center gap-1 p-1 rounded-xl border"
               style={{
-                backgroundColor: theme === 'light' ? '#ffffff' : '#1c1816',
-                borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.2)' : 'rgba(255,255,255,0.05)',
-                color: theme === 'light' ? '#a17a4a' : '#dfc399'
+                backgroundColor: 'var(--surface-primary)',
+                borderColor: 'var(--border-color)'
               }}
             >
-              {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-            </button>
+              {NAV_ITEMS.map((tab) => {
+                const Icon = tab.icon;
+                const isActive = currentView === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => handleNavigate(tab.id)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 text-xs lg:text-sm font-medium rounded-lg transition-all cursor-pointer ${
+                      isActive
+                        ? 'bg-[#c5a880] text-[#171412] shadow-xs font-semibold'
+                        : 'text-(--text-secondary) hover:text-(--text-primary) hover:bg-(--surface-muted)'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </nav>
 
-            {/* Student Profile Identity Panel */}
-            <div className="flex items-center gap-2">
-              <div className="hidden sm:flex flex-col text-right">
-                <span className="text-xs font-semibold" style={{ color: theme === 'light' ? '#3a322d' : 'white' }}>Aman Kumar</span>
-                <span className="text-[10px] text-[#a17a4a] font-mono">21BCS11812</span>
-              </div>
-              <div className="w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs text-[#dfc399]"
+            {/* Controls & Profile */}
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+                aria-pressed={theme === 'dark'}
+                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                className="h-9 px-2.5 rounded-xl border transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-medium"
                 style={{
-                  backgroundColor: theme === 'light' ? '#ffffff' : '#1c1816',
-                  borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.2)' : 'rgba(35, 31, 29, 0.8)'
+                  backgroundColor: 'var(--surface-primary)',
+                  borderColor: 'var(--border-color)',
+                  color: theme === 'light' ? '#a17a4a' : '#dfc399'
                 }}
               >
-                AK
+                {theme === 'light' ? (
+                  <>
+                    <Moon className="w-4 h-4" aria-hidden="true" />
+                    <span className="hidden lg:inline text-(--text-secondary)">Dark</span>
+                  </>
+                ) : (
+                  <>
+                    <Sun className="w-4 h-4" aria-hidden="true" />
+                    <span className="hidden lg:inline text-(--text-secondary)">Light</span>
+                  </>
+                )}
+              </button>
+
+              <div className="flex items-center gap-2 pl-1">
+                <div className="hidden sm:flex flex-col text-right leading-tight">
+                  <span className="text-xs font-semibold text-(--text-primary)">Aman Kumar</span>
+                  <span className="text-[10px] text-[#a17a4a] dark:text-[#dfc399] font-mono">21BCS11812</span>
+                </div>
+                <div
+                  className="w-8 h-8 rounded-full border flex items-center justify-center font-bold text-xs text-[#a17a4a] dark:text-[#dfc399]"
+                  style={{
+                    backgroundColor: 'var(--surface-primary)',
+                    borderColor: 'var(--border-color)'
+                  }}
+                  aria-label="Developer avatar AK"
+                >
+                  AK
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </header>
+        </header>
 
-      {/* Main Container Views Rendering */}
-      <main className="flex-grow">
-        {currentView === 'dashboard' && <Dashboard onSelectCard={handleSelectCard} theme={theme} />}
-        {currentView === 'ui-playground' && <UIPlayground initialStyle={selectedUIStyle} theme={theme} />}
-        {currentView === 'ux-simulators' && <UXSimulators theme={theme} />}
-        {currentView === 'code-builder' && <CodeBuilder theme={theme} />}
-      </main>
-
-      {/* Global Footer */}
-      <footer className="border-t py-8 px-4 md:px-8 mt-12"
-        style={{
-          borderColor: theme === 'light' ? 'rgba(161, 122, 74, 0.12)' : 'rgba(35, 31, 29, 0.8)',
-          backgroundColor: theme === 'light' ? 'rgba(255, 255, 255, 0.3)' : 'rgba(12, 10, 9, 0.5)'
-        }}
-      >
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
-          <div>
-            &copy; 2026 UI/UX (GET STARTED WITH FIGMA) Project Report System.
-          </div>
-          <div className="flex items-center gap-1.5 font-mono text-[10px]">
-            <span className="text-gray-400">Developer Profile: Aman Kumar</span>
-            <span className="text-gray-800">|</span>
-            <span className="text-[#a17a4a]">21BCS11812</span>
-            <span className="text-gray-800">|</span>
-            <span> Chandigarh University</span>
-          </div>
-        </div>
-      </footer>
-
-      {/* Bottom Sticky Mobile Menu (Visible only on mobile viewports) */}
-      <div className="md:hidden fixed bottom-4 left-4 right-4 z-50 glass-container p-2 rounded-xl flex items-center justify-around">
-        {[
-          { id: 'dashboard', icon: LayoutGrid, label: 'Bento' },
-          { id: 'ui-playground', icon: Laptop, label: 'UI' },
-          { id: 'ux-simulators', icon: Compass, label: 'UX' },
-          { id: 'code-builder', icon: Sliders, label: 'Code' }
-        ].map(tab => {
-          const Icon = tab.icon;
-          return (
-            <button
-              key={tab.id}
-              onClick={() => setCurrentView(tab.id)}
-              className={`flex flex-col items-center p-2 rounded-lg gap-0.5 cursor-pointer ${
-                currentView === tab.id ? 'text-[#dfc399]' : 'text-gray-500'
-              }`}
+        {/* Main Content */}
+        <main className="flex-1 pb-24 md:pb-8">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={currentView}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              transition={{ duration: 0.15, ease: 'easeOut' }}
             >
-              <Icon className="w-4 h-4" />
-              <span className="text-[8px] uppercase tracking-wider font-bold">{tab.label}</span>
-            </button>
-          );
-        })}
+              {currentView === 'dashboard' && (
+                <Dashboard
+                  onSelectCard={handleSelectCard}
+                  onQuickNavigate={handleNavigate}
+                  theme={theme}
+                />
+              )}
+              {currentView === 'gallery' && (
+                <Gallery
+                  selectedSampleId={gallerySampleId}
+                  onSelectSample={handleSelectGallerySample}
+                  onBackToGallery={handleBackToGallery}
+                />
+              )}
+              {currentView === 'ui-playground' && (
+                <UIPlayground
+                  selectedStyle={selectedUIStyle}
+                  onSelectStyle={setSelectedUIStyle}
+                  theme={theme}
+                />
+              )}
+              {currentView === 'ux-simulators' && (
+                <UXSimulators
+                  key={selectedUXContext?.id || 'default'}
+                  initialSimulator={selectedUXContext?.simulatorTab || 'ia'}
+                  selectedUXContext={selectedUXContext}
+                  onClearContext={() => setSelectedUXContext(null)}
+                  theme={theme}
+                />
+              )}
+              {currentView === 'code-builder' && <CodeBuilder theme={theme} />}
+            </motion.div>
+          </AnimatePresence>
+        </main>
+
+        {/* Global Footer */}
+        <footer
+          className="border-t py-6 px-4 md:px-8 mb-16 md:mb-0"
+          style={{
+            borderColor: 'var(--border-color)',
+            backgroundColor: 'var(--surface-primary)'
+          }}
+        >
+          <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-(--text-muted)">
+            <p>&copy; 2026 UI/UX Studio Labs &mdash; Interactive Design &amp; Prototyping Workbench.</p>
+            <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-[11px]">
+              <span className="text-(--text-secondary)">Aman Kumar</span>
+              <span aria-hidden="true">&middot;</span>
+              <span className="text-[#a17a4a] dark:text-[#dfc399]">21BCS11812</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Chandigarh University</span>
+            </div>
+          </div>
+        </footer>
+
+        {/* Bottom Sticky Mobile Navigation */}
+        <nav
+          aria-label="Mobile Navigation"
+          className="md:hidden fixed bottom-3 left-3 right-3 z-50 glass-container px-1.5 py-1.5 rounded-2xl grid grid-cols-5 gap-1"
+        >
+          {NAV_ITEMS.map((tab) => {
+            const Icon = tab.icon;
+            const isActive = currentView === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => handleNavigate(tab.id)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl gap-0.5 cursor-pointer transition-colors ${
+                  isActive
+                    ? 'bg-[#c5a880]/20 text-[#a17a4a] dark:text-[#dfc399] font-semibold'
+                    : 'text-(--text-muted) hover:text-(--text-primary)'
+                }`}
+              >
+                <Icon className="w-4 h-4" aria-hidden="true" />
+                <span className="text-[10px] tracking-tight">{tab.mobileLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
       </div>
-    </div>
+    </MotionConfig>
   );
 }

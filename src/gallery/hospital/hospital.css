@@ -1,0 +1,194 @@
+/* Scoped CSS Variables for Hospital Website Sample */
+.hospital-preview {
+  --primary: #0F6E8C;
+  --primary-hover: #0B566E;
+  --primary-text: #0B566E;
+  --primary-soft: #E0F2F7;
+  --accent: #C2410C;
+  --accent-hover: #9A3412;
+  --accent-soft: #FFEDD5;
+  --accent-text: #9A3412;
+  --page-background: #F5FAFB;
+  --surface: #FFFFFF;
+  --surface-subtle: #EDF6F8;
+  --text-primary: #102A35;
+  --text-secondary: #3E5A66;
+  --border-color: #CCE0E6;
+  --on-primary: #FFFFFF;
+  --on-accent: #FFFFFF;
+  --success-bg: #DCFCE7;
+  --success-text: #166534;
+  --error-bg: #FEE2E2;
+  --error-text: #991B1B;
+
+  background-color: var(--page-background);
+  color: var(--text-primary);
+  font-family: 'Plus Jakarta Sans', 'Outfit', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.hospital-preview[data-theme="dark"] {
+  --primary: #0F6E8C;
+  --primary-hover: #1484A8;
+  --primary-text: #7DD3FC;
+  --primary-soft: #173645;
+  --accent: #C2410C;
+  --accent-hover: #DC4E14;
+  --accent-soft: #3D1D12;
+  --accent-text: #FDBA74;
+  --page-background: #101D25;
+  --surface: #172B35;
+  --surface-subtle: #1D3542;
+  --text-primary: #F5FAFB;
+  --text-secondary: #BDD6E0;
+  --border-color: #2A4756;
+  --success-bg: #143322;
+  --success-text: #86EFAC;
+  --error-bg: #3E1818;
+  --error-text: #FCA5A5;
+}
+
+.hospital-preview * {
+  box-sizing: border-box;
+}
+
+.hospital-nav {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border-color);
+  padding: 14px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hospital-hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--primary-soft) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
+  padding: 28px 24px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: center;
+}
+
+.hospital-preview[data-device="mobile"] .hospital-hero,
+.hospital-preview[data-device="tablet"] .hospital-hero {
+  grid-template-columns: 1fr;
+  padding: 20px 16px;
+}
+
+.hospital-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hospital-preview[data-device="tablet"] .hospital-grid-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hospital-preview[data-device="mobile"] .hospital-grid-4 {
+  grid-template-columns: 1fr;
+}
+
+.hospital-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hospital-preview[data-device="mobile"] .hospital-grid-2 {
+  grid-template-columns: 1fr;
+}
+
+.hospital-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.hospital-preview[data-device="tablet"] .hospital-grid-3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hospital-preview[data-device="mobile"] .hospital-grid-3 {
+  grid-template-columns: 1fr;
+}
+
+.hospital-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.hospital-btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hospital-btn-primary:hover {
+  background-color: var(--primary-hover);
+}
+
+.hospital-btn-accent {
+  background-color: var(--accent);
+  color: var(--on-accent);
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hospital-btn-accent:hover {
+  background-color: var(--accent-hover);
+}
+
+.hospital-btn-outline {
+  background-color: var(--surface);
+  color: var(--primary-text);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.hospital-input {
+  width: 100%;
+  background-color: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.hospital-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
